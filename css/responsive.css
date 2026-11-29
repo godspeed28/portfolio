@@ -1,0 +1,44 @@
+@media (max-width: 860px) {
+  .skills { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .contact { grid-template-columns: 1fr; }
+  .avatar { width: 100%; }
+}
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.5rem clamp(16px, 5vw, 40px) 1rem; display: none; }
+  nav.open { display: block; }
+  nav ul { flex-direction: column; }
+  .nav-link { padding: 0.8rem 0.25rem; }
+  .nav-link.active::after { left: 0.25rem; right: auto; width: 24px; }
+  .hero { grid-template-columns: 1fr; text-align: left; }
+  .avatar { order: -1; width: 130px; display:none; }
+  .projects { grid-template-columns: 1fr; }
+  .project { flex-direction: column; align-items: flex-start; }
+  .dialog { font-size: 0.95rem; }
+  .who { flex-basis: 3.2rem; }
+  .project-img { width: 100%; height: 180px; }
+}
+@media (max-width: 420px) {
+  .actions .btn { flex: 1 1 100%; justify-content: center; }
+  .skill-icon { width: 80px; height: 80px; }
+.ring { width: 62px; height: 62px; right: -18px; bottom: -12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .typed { width: auto; border-right: 0; }
+}
+
+@media (max-width: 480px) {
+  .project-img { width: 100%; height: 180px; }
+}
+
+@media (hover: none) {
+  .project-overlay { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 60%); align-items: flex-end; padding-bottom: 0.9rem; }
+}
+
+@media (max-width: 768px) { .projects { grid-template-columns: 1fr; } .avatar { width: 100%; } }
+
+@media (max-width: 960px) { .avatar { width: 100%; } }
+@media (max-width: 1032px) { .avatar { width: 100%; } }

@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     submitButton.disabled = true;
 
     emailjs
-      .sendForm("service_m1s0aee", "template_2dqg7x5", form)
+      .sendForm("service_6y398um", "template_2dqg7x5", form)
       .then(() => {
         Swal.fire({
           title: "Pesan Terkirim",
