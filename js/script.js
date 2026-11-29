@@ -165,3 +165,55 @@ $("#musicBtn").addEventListener("click", () => {
 $("#musicClose").addEventListener("click", () => musicModal.close());
 // Klik area gelap di luar modal untuk menutup
 musicModal.addEventListener("click", (e) => e.target === musicModal && musicModal.close());
+
+(() => {
+  if (!matchMedia('(hover: hover)').matches) return;
+  const root = document.documentElement;
+  let x = 0, y = 0, queued = false;
+  addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      root.style.setProperty('--mx', x + 'px');
+      root.style.setProperty('--my', y + 'px');
+      queued = false;
+    });
+  });
+})();
+
+(() => {
+  const root = document.documentElement;
+  let queued = false;
+  function update() {
+    const max = root.scrollHeight - innerHeight;
+    root.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    queued = false;
+  }
+  addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+
+(() => {
+  const root = document.documentElement;
+  const links = [...document.querySelectorAll('nav .nav-link')];
+  const n = links.length;
+  let queued = false;
+
+  function update() {
+    const max = root.scrollHeight - innerHeight;
+    const p = max > 0 ? scrollY / max : 0;
+    root.style.setProperty('--p', p.toFixed(4));
+    links.forEach((a, i) => a.classList.toggle('show', p >= i / n));
+    queued = false;
+  }
+
+  addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
