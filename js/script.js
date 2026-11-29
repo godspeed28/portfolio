@@ -216,4 +216,91 @@ musicModal.addEventListener("click", (e) => e.target === musicModal && musicModa
   }, { passive: true });
   addEventListener('resize', update);
   update();
+})();   
+
+
+(() => {
+  const img = document.querySelector('.avatar');
+  if (!img || img.parentElement.classList.contains('orbit')) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'orbit';
+  const ring = document.createElement('span');
+  ring.className = 'orbit-ring';
+  ring.setAttribute('aria-hidden', 'true');
+
+  img.replaceWith(wrap);
+  wrap.append(img, ring);
+})();
+const burst = (() => {
+  // const SRC = 'img/explosion.gif';
+  const SRC = 'img/ex.gif';
+  const DURATION = 5000;
+
+  const pre = new Image();
+  pre.onerror = () => console.warn('GIF ledakan tidak ditemukan:', SRC);
+  pre.src = SRC;
+
+  return function burst(x, y) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const img = new Image();
+    img.className = 'burst-gif';
+    img.alt = '';
+    img.src = SRC + '?' + Date.now();
+    img.style.transform = `translate(${x}px, ${y}px)`;
+    document.body.appendChild(img);
+    setTimeout(() => img.remove(), DURATION);
+  };
+})();
+
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function spawn() {
+    if (document.hidden) return;
+    const el = document.createElement('div');
+    el.className = 'meteor';
+    const len = rand(120, 220);
+    el.style.setProperty('--len', len + 'px');
+    document.body.appendChild(el);
+
+    const angle = rand(24, 40);
+    const rad = angle * Math.PI / 180;
+    const cos = Math.cos(rad), sin = Math.sin(rad);
+
+    // koordinat KEPALA meteor (ujung kanan elemen)
+    const hx0 = rand(len, innerWidth * 0.8);
+    const hy0 = rand(0, innerHeight * 0.4);
+    const dist = Math.max(120, Math.min(
+      rand(350, 700),
+      (innerWidth - 30 - hx0) / cos,
+      (innerHeight - 30 - hy0) / sin
+    ));
+    const hx1 = hx0 + cos * dist;
+    const hy1 = hy0 + sin * dist;
+
+    // elemen diposisikan dari sisi kiri, jadi kurangi len dan setengah tinggi
+    el.animate([
+      { opacity: 0, transform: `translate(${hx0 - len}px, ${hy0 - 1}px) rotate(${angle}deg) scaleX(0.4)` },
+      { opacity: 1, offset: 0.12 },
+      { opacity: 1, offset: 0.8 },
+      { opacity: 0, transform: `translate(${hx1 - len}px, ${hy1 - 1}px) rotate(${angle}deg) scaleX(1)` }
+    ], { duration: rand(900, 1400), easing: 'cubic-bezier(0.4, 0, 0.7, 1)' })
+      .onfinish = () => {
+        el.remove();
+        burst(hx1, hy1);
+      };
+  }
+
+  (function loop() {
+    setTimeout(() => {
+      spawn();
+      if (Math.random() < 0.3) setTimeout(spawn, rand(150, 400));
+      loop();
+    }, rand(5000, 11000));
+  })();
+
+  setTimeout(spawn, 1500);
 })();
