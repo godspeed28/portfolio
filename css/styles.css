@@ -57,6 +57,7 @@ nav ul { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
 .icon-link { color: var(--muted); padding: 0.4rem; transition: color 0.2s; }
 .icon-link:hover { color: #fff; }
 .icon-link.ig:hover { color: var(--red); }
+.icon-link.wa:hover {color: var(--green);}
 
 /* Dialog (TheaterJS) */
 .dialog { grid-column: 1 / -1; width: min(100%, 560px); padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 12px; background: var(--surface); font: 1.05rem/1.5 "Cutive Mono", monospace; min-height: 6.5rem; transition: border-color 0.4s; }
@@ -117,7 +118,7 @@ body.dark .dialog { border-left-color: var(--red); }
 .project:hover { border-color: rgba(229, 48, 63, 0.6); transform: translateY(-4px); }
 
 .project-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); }
-.project-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.project-media img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.5s ease; }
 .project:hover .project-media img { transform: scale(1.06); }
 
 /* Overlay tombol muncul saat hover (desktop) */
@@ -153,9 +154,9 @@ body.dark .dialog { border-left-color: var(--red); }
 }
 .project:hover { border-color: rgba(229, 48, 63, 0.6); transform: translateY(-4px); }
 
-.project-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); }
-.project-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
-.project:hover .project-media img { transform: scale(1.06); }
+.project-media { aspect-ratio: auto; }
+.project-media img { height: auto; object-fit: contain; }
+.project:hover .project-media img { transform: none; }
 
 /* Overlay tombol muncul saat hover (desktop) */
 .project-overlay {
@@ -224,3 +225,18 @@ input:focus, textarea:focus { outline: none; }
 .ring .pct { position: absolute; inset: 0; display: grid; place-items: center; font: 700 0.85rem Arial, sans-serif; color: var(--c); font-variant-numeric: tabular-nums; }
 
 .skill .bar { display: none; }
+
+/* Music button + modal */
+.music-fab { position: fixed; right: clamp(16px, 3vw, 28px); bottom: clamp(16px, 3vw, 28px); z-index: 40; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--red); border-radius: 50%; background: var(--surface); color: var(--red); cursor: pointer; box-shadow: 0 0 20px rgba(229, 48, 63, 0.35); transition: transform 0.2s, background 0.2s, color 0.2s; }
+.music-fab:hover { background: var(--red); color: #fff; transform: translateY(-3px); }
+
+.music-modal { width: min(92vw, 520px); padding: 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); }
+.music-modal[open] { animation: pop 0.25s ease; }
+.music-modal::backdrop { background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(3px); }
+.music-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.music-head h2 { font: 700 0.85rem var(--head); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.music-close { width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 1.6rem; line-height: 1; cursor: pointer; transition: color 0.2s; }
+.music-close:hover { color: #fff; }
+.music-modal img { width: 100%; height: auto; min-height: 120px; border-radius: 12px; }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .music-modal[open] { animation: none; } }

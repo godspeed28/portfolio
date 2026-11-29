@@ -50,14 +50,29 @@ let langData = null;
 let skillsSeen = false;
 
 function paintSkills() {
-  if (!langData || !skillsSeen) return;
-  const total = Object.values(langData).reduce((a, b) => a + b, 0);
-  if (!total) return;
+  if (!skillsSeen) return;
+  const total = langData ? Object.values(langData).reduce((a, b) => a + b, 0) : 0;
+
   $$(".skill").forEach((el) => {
-    const value = Math.round(((langData[el.dataset.lang] || 0) / total) * 100);
+    if (el.dataset.painted) return; // jangan animasi dua kali
+
+    let value;
+    if (el.dataset.value !== undefined) {
+      value = Number(el.dataset.value);            // manual
+    } else if (total) {
+      value = Math.round(((langData[el.dataset.lang] || 0) / total) * 100); // dari API
+    } else {
+      return; // menunggu data API
+    }
+    if (isNaN(value)) return;
+    value = Math.min(100, Math.max(0, value));
+    el.dataset.painted = "1";
+
     const pct = $(".pct", el);
-    $(".bar i", el).style.width = value + "%";
+    const bar = $(".bar i", el);
+    if (bar) bar.style.width = value + "%";
     if (reduceMotion) return (pct.textContent = value + "%");
+
     const start = performance.now();
     (function tick(now) {
       const t = Math.min((now - start) / 1400, 1);
@@ -137,3 +152,16 @@ document.querySelectorAll(".skill").forEach((li) => {
   new MutationObserver(update).observe(pct, { childList: true, characterData: true, subtree: true });
   update();
 });
+
+// Spotify modal
+const musicModal = $("#musicModal");
+const musicImg = $("#musicImg");
+
+$("#musicBtn").addEventListener("click", () => {
+  // Cache-buster supaya lagu yang tampil selalu yang terbaru
+  musicImg.src = `${musicImg.dataset.src}&t=${Date.now()}`;
+  musicModal.showModal();
+});
+$("#musicClose").addEventListener("click", () => musicModal.close());
+// Klik area gelap di luar modal untuk menutup
+musicModal.addEventListener("click", (e) => e.target === musicModal && musicModal.close());
