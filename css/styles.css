@@ -240,3 +240,41 @@ input:focus, textarea:focus { outline: none; }
 .music-modal img { width: 100%; height: auto; min-height: 120px; border-radius: 12px; }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
 @media (prefers-reduced-motion: reduce) { .music-modal[open] { animation: none; } }
+
+/* Experience timeline */
+.timeline { list-style: none; margin: 2.5rem 0 0; padding: 0 0 0 1.75rem; border-left: 2px solid var(--line); display: grid; gap: 2rem; }
+.tl-item { position: relative; }
+.tl-item::before { content: ""; position: absolute; left: calc(-1.75rem - 7px); top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--bg), 0 0 12px rgba(229, 48, 63, 0.6); }
+.tl-date { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; color: var(--red); }
+.tl-item h3 { font-size: 1.15rem; margin-top: 0.2rem; }
+.tl-org { color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+.tl-item .desc { margin-top: 0.5rem; font-size: 0.95rem; color: #d6cfcf; max-width: 60ch; }
+
+/* Certificates */
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+.cert { display: flex; flex-direction: column; gap: 0.25rem; padding: 1.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color 0.25s, transform 0.25s; }
+.cert:hover { border-color: rgba(229, 48, 63, 0.6); transform: translateY(-4px); }
+.cert-icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 0.6rem; border-radius: 12px; background: rgba(229, 48, 63, 0.12); color: var(--red); }
+.cert h3 { font-size: 1.05rem; }
+.cert-issuer { color: var(--muted); font-size: 0.9rem; }
+.cert-year { font-size: 0.8rem; color: var(--blue); font-weight: 700; }
+.cert-link { margin-top: auto; padding-top: 0.9rem; font-size: 0.9rem; font-weight: 700; color: var(--text); transition: color 0.2s; }
+.cert-link:hover { color: var(--red); }
+
+/* Certificate thumbnail + lightbox */
+.cert-thumb { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; margin-bottom: 0.9rem; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #000; cursor: zoom-in; }
+.cert-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cert-zoom { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: rgba(0, 0, 0, 0.65); color: #fff; opacity: 0; transition: opacity 0.2s; }
+.cert-thumb:hover .cert-zoom, .cert-thumb:focus-visible .cert-zoom { opacity: 1; }
+@media (hover: none) { .cert-zoom { opacity: 1; } }
+
+.cert-modal { width: min(94vw, 960px); padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); }
+.cert-modal[open] { animation: pop 0.25s ease; }
+.cert-modal::backdrop { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(3px); }
+.cert-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.cert-modal-head h2 { font: 700 1rem var(--head); }
+.cert-modal img { display: block; width: 100%; max-height: 78vh; object-fit: cover; border-radius: 10px; background: #000; }
+@media (prefers-reduced-motion: reduce) { .cert-modal[open] { animation: none; } }
+
+@media (max-width: 900px) { .certs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .certs { grid-template-columns: 1fr; } }

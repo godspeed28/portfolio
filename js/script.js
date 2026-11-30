@@ -233,8 +233,7 @@ musicModal.addEventListener("click", (e) => e.target === musicModal && musicModa
   wrap.append(img, ring);
 })();
 const burst = (() => {
-  // const SRC = 'img/explosion.gif';
-  const SRC = 'img/ex.gif';
+  const SRC = 'img/gif/explosion.gif';
   const DURATION = 5000;
 
   const pre = new Image();
@@ -304,3 +303,21 @@ const burst = (() => {
 
   setTimeout(spawn, 1500);
 })();
+
+// Certificate lightbox
+const certModal = $("#certModal");
+const certModalImg = $("#certModalImg");
+const certModalTitle = $("#certModalTitle");
+
+if (certModal) {
+  $$(".cert-thumb").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      certModalImg.src = btn.dataset.full;
+      certModalImg.alt = btn.dataset.title || "Sertifikat";
+      certModalTitle.textContent = btn.dataset.title || "Sertifikat";
+      certModal.showModal();
+    });
+  });
+  $("#certClose").addEventListener("click", () => certModal.close());
+  certModal.addEventListener("click", (e) => e.target === certModal && certModal.close());
+}
