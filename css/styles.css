@@ -234,7 +234,7 @@ input:focus, textarea:focus { outline: none; }
 .music-modal[open] { animation: pop 0.25s ease; }
 .music-modal::backdrop { background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(3px); }
 .music-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-.music-head h2 { font: 700 0.85rem var(--head); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.music-head h2 {color: var(--muted); }
 .music-close { width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 1.6rem; line-height: 1; cursor: pointer; transition: color 0.2s; }
 .music-close:hover { color: #fff; }
 .music-modal img { width: 100%; height: auto; min-height: 120px; border-radius: 12px; }
@@ -278,3 +278,13 @@ input:focus, textarea:focus { outline: none; }
 
 @media (max-width: 900px) { .certs { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .certs { grid-template-columns: 1fr; } }
+
+.cert-thumb img {
+  filter: none;
+  transition: filter 0.35s ease;
+}
+
+.cert-thumb:hover img,
+.cert-thumb:focus-visible img {
+  filter: grayscale(1) brightness(0.6);
+}
