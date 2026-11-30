@@ -99,7 +99,7 @@ main > section.active.hero { padding-block: clamp(1rem, 4vh, 2.5rem); }
 .typed { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; color: #fff; border-right: 2px solid #fff; animation: typing 3s steps(8) 1.4s infinite alternate, blink-caret 0.75s step-end infinite; }
 .bio { max-width: 60ch; margin-top: 0.75rem; color: #d6cfcf; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
-.avatar { width: clamp(150px, 26vw, 280px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 1px var(--red), 0 0 0 8px var(--bg), 0 0 0 9px var(--line), 0 0 60px rgba(229, 48, 63, 0.3); }
+/* .avatar { width: clamp(150px, 26vw, 280px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 1px var(--red), 0 0 0 8px var(--bg), 0 0 0 9px var(--line), 0 0 60px rgba(229, 48, 63, 0.3); } */
 
 /* ===== Buttons & icon links ===== */
 .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.2rem; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); font: 700 0.95rem var(--body); cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.2s; }
@@ -249,7 +249,7 @@ input:focus, textarea:focus { outline: none; }
   right: max(calc(clamp(16px, 5vw, 40px) + 24px), calc((100vw - 1100px) / 2 + 24px));
   transform: translateY(-50%);
   width: clamp(150px, 22vw, 280px);
-  aspect-ratio: 1;
+  aspect-ratio:1;
   z-index: 5;
   pointer-events: none;
 }
