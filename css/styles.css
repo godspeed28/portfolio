@@ -44,7 +44,8 @@ nav ul { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
 .hero { display: grid; grid-template-columns: 1fr auto; gap: 2rem 3rem; align-items: center; padding-block: clamp(2.5rem, 8vw, 6rem) 2rem; }
 .hero h1 { font-size: clamp(1.9rem, 5.2vw, 3.6rem); font-weight: 800; letter-spacing: 0.01em; }
 .role { display: flex; align-items: center; margin-top: 0.5rem; font: 600 clamp(1.2rem, 3vw, 1.8rem) var(--head); }
-.typed { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; border-right: 2px solid var(--red); animation: typing 3s steps(8) 1.4s infinite alternate, blink 0.75s step-end infinite; }
+.typed {display: inline-block;overflow: hidden;white-space: nowrap;width: 0;color: #fff;border-right: 2px solid #fff;animation: typing 3s steps(8) 1.4s infinite alternate, blink-caret 0.75s step-end infinite;}
+@keyframes blink-caret { 50% { border-color: transparent; } }
 .bio { max-width: 60ch; margin-top: 0.75rem; color: #d6cfcf; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
 .avatar { width: clamp(150px, 26vw, 280px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 1px var(--red), 0 0 0 8px var(--bg), 0 0 0 9px var(--line), 0 0 60px rgba(229, 48, 63, 0.3); }
