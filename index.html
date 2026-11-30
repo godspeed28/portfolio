@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/starwars.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/effects.css" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.2/dist/sweetalert2.all.min.js" defer></script>
   </head>
   <body>
@@ -45,19 +46,24 @@
         </nav>
       </div>
     </header>
-
+    
+    <div id="avatarFixed" class="orbit">
+  <img class="avatar" src="img/avatar/abe.jpg" alt="Albert Kolin" width="280" height="280" />
+  <span class="orbit-ring" aria-hidden="true"></span>
+</div>
+    
     <main>
       <section id="home" class="hero wrap">
         <div class="hero-text">
           <h1>Hi, I’m Albert Kolin</h1>
-          <div class="role">
+          <div class="role" style="margin-top: 30px; margin-bottom: 30px;">
             <div class="scene">
               <div class="cube" aria-hidden="true">
                 <span class="face back"></span><span class="face right"></span><span class="face left"></span>
-                <span class="face top"></span><span class="face bottom"></span><span class="face front">Back</span>
+                <span class="face top"></span><span class="face bottom"></span><span class="face front" style="font-size: medium;">Full</span>
               </div>
             </div>
-            <span class="typed">End Dev.</span>
+            <span class="typed" style="margin-left: 10px;">Stack Developer.</span>
           </div>
           <p class="bio">
             I’m originally from East Nusa Tenggara and I’m
@@ -73,8 +79,7 @@
         
           </div>
         </div>
-        <img class="avatar" src="img/avatar/abe.jpg" alt="Albert Kolin" width="280" height="280" />
-        <div class="dialog" aria-hidden="true">
+        <div class="dialog" aria-hidden="true" style="margin-top: 30px;">
           <div class="line vader"><span class="who">Vader</span><div id="vader" class="actor__content"></div></div>
           <div class="line luke"><span class="who">Luke</span><div id="luke" class="actor__content"></div></div>
         </div>
@@ -168,7 +173,7 @@
   </ol>
 </section>
 
-<section id="project" class="section wrap" style="border-top:none;">
+<section id="project" class="section wrap">
   <h2>Project showcase</h2>
   <p class="muted">Explore my recent web development projects.</p>
   <div class="projects">
@@ -213,7 +218,7 @@
       </div>
       <div class="project-body">
         <h3>Humas PTSP</h3>
-        <p class="muted">Portal Humas &amp; Siaran Pers DPMPTSP</p>
+        <p class="muted">Portal Humas &amp; Siaran Pers DPMPTSP Jawa Tengah</p>
         <p class="desc">Sistem manajemen warta dan siaran pers.</p>
         <ul class="tags"><li>Laravel</li><li>Filament</li><li>Livewire</li><li>Tailwind CSS</li></ul>
       </div>
@@ -227,32 +232,40 @@
   <p class="muted">Sertifikat kursus, pelatihan, dan pencapaian.</p>
 
   <div class="certs">
-  <article class="cert">
-    <button type="button" class="cert-thumb" data-full="img/certs/sertifikat-1.png" data-title="IBM Machine Learning Professional Certificate" aria-label="Perbesar sertifikat: Nama Sertifikat">
-      <img src="img/certs/sertifikat-1.png" alt="Sertifikat Nama Sertifikat" loading="lazy" />
-      <span class="cert-zoom" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-      </span>
-    </button>
-    <h3>IBM Machine Learning Professional Certificate</h3>
-    <p class="cert-issuer">IBM via Coursera · 6 Courses</p>
-    <p class="cert-year">29 Nov 2025</p>
-    <a class="cert-link" href="https://www.coursera.org/account/accomplishments/professional-cert/H6EQODYLBT5J" target="_blank" rel="noopener">Verifikasi sertifikat →</a>
-  </article>
-  
-  <article class="cert">
-    <button type="button" class="cert-thumb" data-full="img/certs/sertifikat-2.png" data-title="Sertifikat Member Resmi IMPHNEN 😂😂" aria-label="Perbesar sertifikat: Nama Sertifikat Lain">
-      <img src="img/certs/sertifikat-2.png" alt="Sertifikat Nama Sertifikat Lain" loading="lazy" />
-      <span class="cert-zoom" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-      </span>
-    </button>
-    <h3>Sertifikat Member Resmi IMPHNEN</h3>
-    <p class="cert-issuer">Komunitas IMPHNEN, Nusa Tenggara Timur</p>
-    <p class="cert-year">30 Nov 2026</p>
-    <a class="cert-link" href="https://imphnen.dev/sertifikat/abe_kolin" target="_blank" rel="noopener">Verifikasi sertifikat →</a>
-  </article>
-</div>
+    <article class="cert">
+      <button type="button" class="cert-thumb"
+              data-full="img/certs/sertifikat-1.png"
+              data-title="IBM Machine Learning Professional Certificate"
+              aria-haspopup="dialog"
+              aria-label="Perbesar sertifikat: IBM Machine Learning Professional Certificate">
+        <img src="img/certs/sertifikat-1.png" alt="Sertifikat IBM Machine Learning Professional Certificate" loading="lazy" />
+        <span class="cert-zoom" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+        </span>
+      </button>
+      <h3>IBM Machine Learning Professional Certificate</h3>
+      <p class="cert-issuer">IBM via Coursera · 6 Courses</p>
+      <p class="cert-year">29 Nov 2025</p>
+      <a class="cert-link" href="https://www.coursera.org/account/accomplishments/professional-cert/H6EQODYLBT5J" target="_blank" rel="noopener">Verifikasi sertifikat →</a>
+    </article>
+
+    <article class="cert">
+      <button type="button" class="cert-thumb"
+              data-full="img/certs/sertifikat-2.png"
+              data-title="Sertifikat Member Resmi IMPHNEN"
+              aria-haspopup="dialog"
+              aria-label="Perbesar sertifikat: Sertifikat Member Resmi IMPHNEN">
+        <img src="img/certs/sertifikat-2.png" alt="Sertifikat Member Resmi IMPHNEN" loading="lazy" />
+        <span class="cert-zoom" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+        </span>
+      </button>
+      <h3>Sertifikat Member Resmi IMPHNEN</h3>
+      <p class="cert-issuer">Komunitas IMPHNEN, Nusa Tenggara Timur</p>
+      <p class="cert-year">30 Nov 2026</p>
+      <a class="cert-link" href="https://imphnen.dev/sertifikat/abe_kolin" target="_blank" rel="noopener">Verifikasi sertifikat →</a>
+    </article>
+  </div>
 </section>
 
       <section id="contact" class="section wrap contact">
@@ -311,5 +324,6 @@
     <script src="https://unpkg.com/theaterjs@latest/dist/theater.min.js"></script>
     <script src="js/script.js"></script>
     <script src="js/email.js"></script>
+    <script src="js/efffects.js"></script>
   </body>
 </html>

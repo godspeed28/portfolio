@@ -2,7 +2,6 @@
   .skills { grid-template-columns: 1fr; }
   .skills { grid-template-columns: repeat(2, 1fr); }
   .contact { grid-template-columns: 1fr; }
-  .avatar { width: 100%; }
 }
 @media (max-width: 760px) {
   .menu-btn { display: block; }
@@ -12,7 +11,6 @@
   .nav-link { padding: 0.8rem 0.25rem; }
   .nav-link.active::after { left: 0.25rem; right: auto; width: 24px; }
   .hero { grid-template-columns: 1fr; text-align: left; }
-  .avatar { order: -1; width: 130px; display:none; }
   .projects { grid-template-columns: 1fr; }
   .project { flex-direction: column; align-items: flex-start; }
   .dialog { font-size: 0.95rem; }
@@ -38,7 +36,10 @@
   .project-overlay { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 60%); align-items: flex-end; padding-bottom: 0.9rem; }
 }
 
-@media (max-width: 768px) { .projects { grid-template-columns: 1fr; } .avatar { width: 100%; } }
+@media (max-width: 768px) { .projects { grid-template-columns: 1fr; } 
+.skill{
+  align-items: center;
+  text-align: center;
+}
+}
 
-@media (max-width: 960px) { .avatar { width: 100%; } }
-@media (max-width: 1032px) { .avatar { width: 100%; } }
