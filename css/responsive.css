@@ -1,9 +1,8 @@
-/* ===== responsive.css — muat PALING AKHIR setelah styles/starwars/effects ===== */
-/* Urutan: layar besar → kecil. Breakpoint 760px dipakai juga oleh effects.css (lightsaber) */
+/* ===== responsive.css — muat setelah styles/starwars, sebelum effects ===== */
+/* Urutan: layar besar → kecil. Breakpoint 760px dipakai juga oleh effects.css (lightsaber).
+   Ruang kanan untuk avatar: ≥1200px = 340px (styles.css) · 1033–1199px = ikut lebar avatar · ≤1032px = avatar disembunyikan. */
 
-/* ---------- Desktop sempit: 1033–1199px ----------
-   Avatar masih tampil di kanan, jadi ruang kanan dibuat mengikuti lebar avatar
-   (22vw) dan grid dibuat lebih longgar agar kartu tidak sempit. */
+/* ---------- Desktop sempit: 1033–1199px ---------- */
 @media (min-width: 1033px) and (max-width: 1199px) {
   main > section.active,
   main > section.active.hero { padding-right: calc(22vw + 80px); }
@@ -11,17 +10,16 @@
   .skills { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ---------- ≤1032px: konten penuh layar ----------
-   Avatar disembunyikan dan ruang kanan dihapus, jadi konten memakai seluruh lebar. */
+/* ---------- ≤1032px: konten penuh layar, avatar disembunyikan ---------- */
 @media (max-width: 1032px) {
   #avatarFixed { display: none; }
   main > section.active,
   main > section.active.hero { padding-right: 0; }
+  .skill { align-items: center; text-align: center; }
 }
 
 /* ---------- Tablet / iPad: 761–1032px ----------
-   iPad portrait (768/810/820/834) dan landscape 1024. Menu tetap horizontal
-   (lightsaber aktif), jadi dipadatkan; konten diberi ukuran sentuh yang nyaman. */
+   Menu tetap horizontal (lightsaber aktif), jadi dipadatkan; konten diberi ukuran sentuh yang nyaman. */
 @media (min-width: 761px) and (max-width: 1032px) {
   :root { --header-h: 68px; }
   body { font-size: 1.0625rem; }
@@ -35,7 +33,6 @@
   .dialog { width: 100%; height: 9rem; font-size: 1.1rem; }
 
   .skills { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.25rem; }
-  .skill { align-items: center; text-align: center; }
   .skill-icon { width: 92px; height: 92px; }
 
   .projects { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
@@ -53,8 +50,6 @@
 /* ---------- Tablet: ≤860px ---------- */
 @media (max-width: 860px) {
   .skills { grid-template-columns: repeat(2, 1fr); }
-  .hero { grid-template-columns: 1fr; text-align: left; }
-  .contact { grid-template-columns: 1fr; }
 }
 
 /* ---------- Mobile: ≤760px ---------- */
@@ -85,19 +80,10 @@
   .dialog { height: 9.5rem; font-size: 0.95rem; }
   .who { flex-basis: 3.2rem; }
 
-  /* Skills */
   .skills { gap: 2rem 1rem; }
-  .skill { align-items: center; text-align: center; }
+  .projects { grid-template-columns: 1fr; }   /* project sudah flex-column; JANGAN beri align-items: flex-start (gambar menyusut) */
 
-  /* Projects (project sudah flex-column; JANGAN beri align-items: flex-start
-     karena membuat gambar menyusut) */
-  .projects { grid-template-columns: 1fr; }
-  .project-media img { width: 100%; height: auto; }
-
-  /* Footer */
   .foot { justify-content: center; text-align: center; }
-
-  /* Form: tombol selebar layar */
   .form .btn { justify-self: stretch; justify-content: center; }
 }
 
@@ -140,6 +126,7 @@
     align-items: flex-end;
     padding-bottom: 0.9rem;
   }
+  .cert-zoom { opacity: 1; }
   /* hindari efek hover "nyangkut" setelah disentuh */
   .project:hover, .cert:hover, .music-fab:hover { transform: none; }
   /* target sentuh minimal ±44px */
@@ -147,9 +134,11 @@
   .icon-link { padding: 0.65rem; }
 }
 
-/* ---------- Kurangi gerak (harus paling bawah) ---------- */
+/* ---------- Kurangi gerak (harus paling bawah) ----------
+   Mematikan SEMUA animasi & transisi di seluruh situs, jadi tidak perlu blok
+   reduced-motion terpisah di file CSS lain. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .typed { width: auto; border-right: 0; }
+  .meteor { display: none; }   /* meteor digerakkan JS, bukan animasi CSS */
 }

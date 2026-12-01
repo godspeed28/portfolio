@@ -1,17 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="vader">
+<html lang="id" data-theme="vader">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Albert Kolin, informatics engineering student focused on back-end web development." />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Albert Kolin, mahasiswa Teknik Informatika yang fokus pada pengembangan web back-end." />
     <meta name="theme-color" content="#191414" />
-    <script>try{var t=localStorage.getItem("theme");if(["vader","luke","rey","ben"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}</script>
+    <script>try{var L=["vader","luke","rey","ben"],p=new URLSearchParams(location.search).get("theme"),v=localStorage.getItem("theme"),t=L.indexOf(p)>-1?p:(L.indexOf(v)>-1?v:null);if(!t){var h=new Date().getHours();t=(h>=20||h<5)?"vader":h<10?"luke":h<17?"rey":"ben"}document.documentElement.dataset.theme=t}catch(e){}</script>
     <title>Albert.codes</title>
     <link rel="shortcut icon" href="img/cube.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Manrope:wght@400;500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Manrope:wght@400;500;700&family=Orbitron:wght@600;800&family=DynaPuff:wght@400..700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/starwars.css" />
@@ -20,68 +18,142 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.2/dist/sweetalert2.all.min.js" defer></script>
   </head>
   <body>
-    
-    
+
+    <!-- Sprite ikon -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
       <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
-      <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M26.576 5.363c-2.69-2.69-6.406-4.354-10.511-4.354-8.209 0-14.865 6.655-14.865 14.865 0 2.732 0.737 5.291 2.022 7.491l-0.038-0.070-2.109 7.702 7.879-2.067c2.051 1.139 4.498 1.809 7.102 1.809h0.006c8.209-0.003 14.862-6.659 14.862-14.868 0-4.103-1.662-7.817-4.349-10.507l0 0zM16.062 28.228h-0.005c-0 0-0.001 0-0.001 0-2.319 0-4.489-0.64-6.342-1.753l0.056 0.031-0.451-0.267-4.675 1.227 1.247-4.559-0.294-0.467c-1.185-1.862-1.889-4.131-1.889-6.565 0-6.822 5.531-12.353 12.353-12.353s12.353 5.531 12.353 12.353c0 6.822-5.53 12.353-12.353 12.353h-0zM22.838 18.977c-0.371-0.186-2.197-1.083-2.537-1.208-0.341-0.124-0.589-0.185-0.837 0.187-0.246 0.371-0.958 1.207-1.175 1.455-0.216 0.249-0.434 0.279-0.805 0.094-1.15-0.466-2.138-1.087-2.997-1.852l0.010 0.009c-0.799-0.74-1.484-1.587-2.037-2.521l-0.028-0.052c-0.216-0.371-0.023-0.572 0.162-0.757 0.167-0.166 0.372-0.434 0.557-0.65 0.146-0.179 0.271-0.384 0.366-0.604l0.006-0.017c0.043-0.087 0.068-0.188 0.068-0.296 0-0.131-0.037-0.253-0.101-0.357l0.002 0.003c-0.094-0.186-0.836-2.014-1.145-2.758-0.302-0.724-0.609-0.625-0.836-0.637-0.216-0.010-0.464-0.012-0.712-0.012-0.395 0.010-0.746 0.188-0.988 0.463l-0.001 0.002c-0.802 0.761-1.3 1.834-1.3 3.023 0 0.026 0 0.053 0.001 0.079l-0-0.004c0.131 1.467 0.681 2.784 1.527 3.857l-0.012-0.015c1.604 2.379 3.742 4.282 6.251 5.564l0.094 0.043c0.548 0.248 1.25 0.513 1.968 0.74l0.149 0.041c0.442 0.14 0.951 0.221 1.479 0.221 0.303 0 0.601-0.027 0.889-0.078l-0.031 0.004c1.069-0.223 1.956-0.868 2.497-1.749l0.009-0.017c0.165-0.366 0.261-0.793 0.261-1.242 0-0.185-0.016-0.366-0.047-0.542l0.003 0.019c-0.092-0.155-0.34-0.247-0.712-0.434z"></path></symbol> 
+      <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M26.576 5.363c-2.69-2.69-6.406-4.354-10.511-4.354-8.209 0-14.865 6.655-14.865 14.865 0 2.732 0.737 5.291 2.022 7.491l-0.038-0.070-2.109 7.702 7.879-2.067c2.051 1.139 4.498 1.809 7.102 1.809h0.006c8.209-0.003 14.862-6.659 14.862-14.868 0-4.103-1.662-7.817-4.349-10.507l0 0zM16.062 28.228h-0.005c-0 0-0.001 0-0.001 0-2.319 0-4.489-0.64-6.342-1.753l0.056 0.031-0.451-0.267-4.675 1.227 1.247-4.559-0.294-0.467c-1.185-1.862-1.889-4.131-1.889-6.565 0-6.822 5.531-12.353 12.353-12.353s12.353 5.531 12.353 12.353c0 6.822-5.53 12.353-12.353 12.353h-0zM22.838 18.977c-0.371-0.186-2.197-1.083-2.537-1.208-0.341-0.124-0.589-0.185-0.837 0.187-0.246 0.371-0.958 1.207-1.175 1.455-0.216 0.249-0.434 0.279-0.805 0.094-1.15-0.466-2.138-1.087-2.997-1.852l0.010 0.009c-0.799-0.74-1.484-1.587-2.037-2.521l-0.028-0.052c-0.216-0.371-0.023-0.572 0.162-0.757 0.167-0.166 0.372-0.434 0.557-0.65 0.146-0.179 0.271-0.384 0.366-0.604l0.006-0.017c0.043-0.087 0.068-0.188 0.068-0.296 0-0.131-0.037-0.253-0.101-0.357l0.002 0.003c-0.094-0.186-0.836-2.014-1.145-2.758-0.302-0.724-0.609-0.625-0.836-0.637-0.216-0.010-0.464-0.012-0.712-0.012-0.395 0.010-0.746 0.188-0.988 0.463l-0.001 0.002c-0.802 0.761-1.3 1.834-1.3 3.023 0 0.026 0 0.053 0.001 0.079l-0-0.004c0.131 1.467 0.681 2.784 1.527 3.857l-0.012-0.015c1.604 2.379 3.742 4.282 6.251 5.564l0.094 0.043c0.548 0.248 1.25 0.513 1.968 0.74l0.149 0.041c0.442 0.14 0.951 0.221 1.479 0.221 0.303 0 0.601-0.027 0.889-0.078l-0.031 0.004c1.069-0.223 1.956-0.868 2.497-1.749l0.009-0.017c0.165-0.366 0.261-0.793 0.261-1.242 0-0.185-0.016-0.366-0.047-0.542l0.003 0.019c-0.092-0.155-0.34-0.247-0.712-0.434z"/></symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></g></symbol>
     </svg>
 
     <header class="site-header">
       <div class="wrap header-bar">
-        <div style="display: flex; align-items: center; gap: 1.3rem;">
-          <img class="logo" style="border-radius: 50px;" data-vader="img/gif/your-force-is-strong.gif" data-luke="img/avatar/luke.png" data-rey="img/avatar/rey.png" data-ben="img/avatar/ben.png" src="img/gif/your-force-is-strong.gif" alt="Albert.codes" width="32" height="32" />
-          <a class="brand star-wars" href="#home">STAR WARS
-          </a>
+        <div class="header-brand">
+          <img class="logo" data-vader="img/gif/your-force-is-strong.gif" data-luke="img/avatar/luke.png" data-rey="img/avatar/rey.png" data-ben="img/avatar/ben.png" src="img/gif/your-force-is-strong.gif" alt="Albert.codes" width="32" height="32" />
+          <a class="brand star-wars" href="#home">STAR WARS</a>
           <button id="themeBtn" class="theme-btn" type="button" aria-label="Ganti tema" title="Ganti tema"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">Vader</span></button>
         </div>
-        <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
-        <nav id="nav" aria-label="Main">
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><span></span></button>
+        <nav id="nav" aria-label="Utama">
           <ul>
-            <li><a href="#home" class="nav-link">Home</a></li>
-            <li><a href="#about" class="nav-link">Skills</a></li>
-            <li><a href="#experience" class="nav-link">Experience</a></li>
-            <li><a href="#project" class="nav-link">Projects</a></li>
-            <li><a href="#certificates" class="nav-link">Certificates</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li><a href="#home" class="nav-link">Beranda</a></li>
+            <li><a href="#about" class="nav-link">Keahlian</a></li>
+            <li><a href="#experience" class="nav-link">Pengalaman</a></li>
+            <li><a href="#project" class="nav-link">Proyek</a></li>
+            <li><a href="#certificates" class="nav-link">Sertifikat</a></li>
+            <li><a href="#contact" class="nav-link">Kontak</a></li>
           </ul>
         </nav>
       </div>
     </header>
-    
+
     <div id="avatarFixed">
-  <img class="avatar1" style="object-fit: contain;" data-vader="img/avatar/darthvader-removebg-preview.png" data-luke="img/avatar/luke.png" data-rey="img/avatar/rey.png" data-ben="img/avatar/ben.png" src="img/avatar/darthvader-removebg-preview.png" alt="Albert Kolin" width="500" height="500" />
-</div>
-    
+      <img class="avatar1" data-vader="img/avatar/darthvader-removebg-preview.png" data-luke="img/avatar/luke.png" data-rey="img/avatar/rey.png" data-ben="img/avatar/ben.png" src="img/avatar/darthvader-removebg-preview.png" alt="Albert Kolin" width="500" height="500" />
+    </div>
+
     <main>
       <section id="home" class="hero wrap">
-        <div class="hero-text" style="margin-top: 40px;">
-          <h1>Hi, I’m Albert Kolin</h1>
-          <div class="role" style="margin-top: 30px; margin-bottom: 30px;">
-            <div class="scene">
-              <div class="cube" aria-hidden="true">
-                <span class="face back"></span><span class="face right"></span><span class="face left"></span>
-                <span class="face top"></span><span class="face bottom"></span><span class="face front" style="font-size: medium;">Full</span>
-              </div>
-            </div>
-            <span class="typed" style="margin-left: 10px;">Stack Developer.</span>
+        <div class="hero-text">
+          <h1>Halo, saya Albert Kolin</h1>
+          <div class="role">
+            <span class="role-icon" aria-hidden="true">
+
+              <!-- Vader: Death Star -->
+              <svg class="ico ico-vader" viewBox="0 0 64 64">
+                <defs>
+                  <radialGradient id="dsG" cx="35%" cy="30%" r="80%">
+                    <stop offset="0" stop-color="#ececec"/>
+                    <stop offset=".55" stop-color="#9a9a9a"/>
+                    <stop offset="1" stop-color="#383838"/>
+                  </radialGradient>
+                  <clipPath id="dsC"><circle cx="32" cy="32" r="28"/></clipPath>
+                </defs>
+                <g class="ds-spin">
+                  <circle cx="32" cy="32" r="28" fill="url(#dsG)"/>
+                  <g clip-path="url(#dsC)" fill="none" stroke="#222" stroke-opacity=".55">
+                    <path d="M4 37 Q32 41 60 37" stroke-width="2.4"/>
+                    <path d="M4 44 Q32 48 60 44" stroke-width=".8"/>
+                    <path d="M4 30 Q32 34 60 30" stroke-width=".8"/>
+                    <path d="M4 51 Q32 55 60 51" stroke-width=".6"/>
+                    <path d="M16 6 Q24 32 16 60" stroke-width=".7"/>
+                    <path d="M30 4 Q34 32 30 62" stroke-width=".7"/>
+                    <path d="M46 8 Q40 36 48 58" stroke-width=".7"/>
+                  </g>
+                  <!-- piringan super-laser -->
+                  <circle cx="43" cy="19" r="9.5" fill="#808080" stroke="#3a3a3a" stroke-width="1.5"/>
+                  <circle cx="43" cy="19" r="6.2" fill="#555" stroke="#2f2f2f" stroke-width="1"/>
+                  <circle class="ds-laser" cx="43" cy="19" r="2.8"/>
+                </g>
+              </svg>
+
+              <!-- Luke: lightsaber -->
+              <svg class="ico ico-luke" viewBox="0 0 24 64">
+                <rect class="saber-blade" x="9" y="2" width="6" height="35" rx="3"/>
+                <rect x="7"  y="37" width="10" height="4" rx="1" fill="#9a9a9a"/>
+                <rect x="8"  y="41" width="8"  height="16" fill="#3d3d3d"/>
+                <g stroke="#b5b5b5" stroke-width="1">
+                  <path d="M8 44h8M8 48h8M8 52h8"/>
+                </g>
+                <rect x="10.5" y="45" width="3" height="3" rx=".8" fill="#c0392b"/>
+                <rect x="7"  y="57" width="10" height="4" rx="1" fill="#9a9a9a"/>
+              </svg>
+
+              <!-- Rey: BB-8 -->
+              <svg class="ico ico-rey" viewBox="0 0 64 64">
+                <g class="bb8-body">
+                  <circle cx="32" cy="42" r="20" fill="#f5f5f5" stroke="#d6d6d6" stroke-width="1"/>
+                  <circle cx="32" cy="42" r="13" fill="none" stroke="#e8741a" stroke-width="3"/>
+                  <circle cx="32" cy="42" r="7"  fill="#e8741a"/>
+                  <circle cx="32" cy="42" r="3.2" fill="#f5f5f5"/>
+                  <circle cx="32" cy="26.5" r="3.2" fill="#e8741a"/>
+                  <circle cx="47.5" cy="42" r="3.2" fill="#e8741a"/>
+                  <circle cx="32" cy="57.5" r="3.2" fill="#e8741a"/>
+                  <circle cx="16.5" cy="42" r="3.2" fill="#e8741a"/>
+                </g>
+                <g class="bb8-head">
+                  <path d="M20 22 A12 12 0 0 1 44 22 Z" fill="#f5f5f5" stroke="#d0d0d0" stroke-width="1"/>
+                  <path d="M20.6 19 H43.4" stroke="#e8741a" stroke-width="2.5"/>
+                  <circle cx="34" cy="14.5" r="4.2" fill="#2b2b2b" stroke="#9a9a9a" stroke-width="1.3"/>
+                  <circle cx="34" cy="14.5" r="1.6" fill="#fff"/>
+                  <circle cx="26" cy="16"   r="1.8" fill="#2b2b2b" stroke="#9a9a9a" stroke-width=".8"/>
+                  <path d="M36 10 V2 M30 10 V5" stroke="#bdbdbd" stroke-width="1.2" stroke-linecap="round"/>
+                </g>
+              </svg>
+
+              <!-- Ben: holocron -->
+              <svg class="ico ico-ben" viewBox="0 0 64 64">
+                <g class="holo">
+                  <polygon class="holo-beam" points="26,22 38,22 46,2 18,2"/>
+                  <polygon class="holo-face" points="12,25 32,36 32,60 12,49"/>
+                  <polygon class="holo-face" points="32,36 52,25 52,49 32,60"/>
+                  <polygon class="holo-face" points="32,14 52,25 32,36 12,25"/>
+                  <polygon class="holo-open" points="32,19 44,25 32,31 20,25"/>
+                  <g class="holo-lines" fill="none">
+                    <path d="M17 33 L27 38.5 V52 L17 46.5 Z"/>
+                    <path d="M37 38.5 L47 33 V46.5 L37 52 Z"/>
+                    <path d="M22 36 L27 38.5 M42 36 L37 38.5"/>
+                  </g>
+                </g>
+              </svg>
+
+            </span>
+            <span class="role-text"><span class="txt">Full Stack Developer.</span></span>
           </div>
           <p class="bio">
-            I’m originally from East Nusa Tenggara and I’m
+            Saya berasal dari Nusa Tenggara Timur dan saat ini berusia
             <b id="age" data-birthdate="2004-05-28"></b>
-            years old. I’m a passionate Informatics Engineering student who is enthusiastic about web development, especially Back-End Development.
+            tahun. Saya seorang mahasiswa Teknik Informatika yang bersemangat di bidang pengembangan web, khususnya Back-End Development.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="files/cv.pdf" target="_blank" rel="noopener">Download CV</a>
-            <a class="btn btn-outline" href="#contact">Contact me</a>
+            <a class="btn btn-primary" href="files/cv.pdf" target="_blank" rel="noopener">Unduh CV</a>
+            <a class="btn btn-outline" href="#contact">Hubungi saya</a>
             <a class="icon-link ig" href="https://www.instagram.com/abe_kolin/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="26" height="26"><use href="#i-instagram" /></svg></a>
             <a class="icon-link" href="https://github.com/godspeed28/" target="_blank" rel="noopener" aria-label="GitHub"><svg width="26" height="26"><use href="#i-github" /></svg></a>
-            <a class="icon-link wa" href="https://wa.me/081236262924" target="_blank" rel="noopener" aria-label="GitHub"><svg width="24" height="24"><use href="#i-wa"></svg></a>
-        
+            <a class="icon-link wa" href="https://wa.me/6281236262924" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="24" height="24"><use href="#i-wa" /></svg></a>
           </div>
         </div>
-        <div class="dialog" aria-hidden="true" style="margin-top: 30px;">
+        <div class="dialog" aria-hidden="true">
           <div class="line vader" data-set="classic"><span class="who">Vader</span><div id="vader" class="actor__content"></div></div>
           <div class="line luke" data-set="classic"><span class="who">Luke</span><div id="luke" class="actor__content"></div></div>
           <div class="line rey" data-set="sequel"><span class="who">Rey</span><div id="rey" class="actor__content"></div></div>
@@ -90,244 +162,244 @@
       </section>
 
       <section id="about" class="section wrap">
-        <h2>Skills</h2>
-        <p class="muted">Technologies and tools I’ve worked with, based on the languages in my GitHub repositories.</p>
-     <ul class="skills">
-  <li class="skill" data-skill="html" data-lang="HTML" data-value="50" style="--c:#dc3545">
-    <div class="skill-icon">
-      <img src="img/icons/html.svg" alt="" loading="lazy" />
-      <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
-    </div>
-    <h3>HTML</h3>
-    <div class="bar"><i></i></div>
-  </li>
+        <h2>Keahlian</h2>
+        <p class="muted">Teknologi dan alat yang pernah saya gunakan, berdasarkan bahasa pada repositori GitHub saya.</p>
+        <ul class="skills">
+          <li class="skill" data-skill="html" data-lang="HTML" data-value="50" style="--c:#dc3545">
+            <div class="skill-icon">
+              <img src="img/icons/html.svg" alt="" loading="lazy" />
+              <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
+            </div>
+            <h3>HTML</h3>
+            <div class="bar"><i></i></div>
+          </li>
 
-  <li class="skill" data-skill="css" data-lang="CSS" data-value="40" style="--c:#507cf6">
-    <div class="skill-icon">
-      <img src="img/icons/css.svg" alt="" loading="lazy" />
-      <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
-    </div>
-    <h3>CSS</h3>
-    <div class="bar"><i></i></div>
-  </li>
+          <li class="skill" data-skill="css" data-lang="CSS" data-value="40" style="--c:#507cf6">
+            <div class="skill-icon">
+              <img src="img/icons/css.svg" alt="" loading="lazy" />
+              <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
+            </div>
+            <h3>CSS</h3>
+            <div class="bar"><i></i></div>
+          </li>
 
-  <li class="skill" data-skill="js" data-lang="JavaScript" data-value="50" style="--c:#f7df1e">
-    <div class="skill-icon">
-      <img src="img/icons/js.svg" alt="" loading="lazy" />
-      <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
-    </div>
-    <h3>JavaScript</h3>
-    <div class="bar"><i></i></div>
-  </li>
+          <li class="skill" data-skill="js" data-lang="JavaScript" data-value="50" style="--c:#f7df1e">
+            <div class="skill-icon">
+              <img src="img/icons/js.svg" alt="" loading="lazy" />
+              <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
+            </div>
+            <h3>JavaScript</h3>
+            <div class="bar"><i></i></div>
+          </li>
 
-  <li class="skill" data-skill="node" data-lang="JavaScript" data-value="40" style="--c:#8cc84b">
-    <div class="skill-icon">
-      <img src="img/icons/nodejs.svg" alt="" loading="lazy" />
-      <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
-    </div>
-    <h3>Node.js</h3>
-    <div class="bar"><i></i></div>
-  </li>
+          <li class="skill" data-skill="node" data-lang="JavaScript" data-value="40" style="--c:#8cc84b">
+            <div class="skill-icon">
+              <img src="img/icons/nodejs.svg" alt="" loading="lazy" />
+              <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
+            </div>
+            <h3>Node.js</h3>
+            <div class="bar"><i></i></div>
+          </li>
 
-  <li class="skill" data-skill="react" data-lang="JavaScript" data-value="35" style="--c:#17a2b8">
-    <div class="skill-icon">
-      <img src="img/icons/react.svg" alt="" loading="lazy" />
-      <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
-    </div>
-    <h3>React</h3>
-    <div class="bar"><i></i></div>
-  </li>
+          <li class="skill" data-skill="react" data-lang="JavaScript" data-value="35" style="--c:#17a2b8">
+            <div class="skill-icon">
+              <img src="img/icons/react.svg" alt="" loading="lazy" />
+              <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
+            </div>
+            <h3>React</h3>
+            <div class="bar"><i></i></div>
+          </li>
 
-  <li class="skill" data-skill="php" data-lang="PHP" style="--c:#8993be">
-    <div class="skill-icon">
-      <img src="img/icons/php.svg" alt="" loading="lazy" />
-      <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
-    </div>
-    <h3>PHP</h3>
-    <div class="bar"><i></i></div>
-  </li>
-</ul>
-</section>
+          <li class="skill" data-skill="php" data-lang="PHP" style="--c:#8993be">
+            <div class="skill-icon">
+              <img src="img/icons/php.svg" alt="" loading="lazy" />
+              <div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" pathLength="100"/></svg><span class="pct">–</span></div>
+            </div>
+            <h3>PHP</h3>
+            <div class="bar"><i></i></div>
+          </li>
+        </ul>
+      </section>
 
-<section id="experience" class="section wrap">
-  <h2>Experience</h2>
-  <p class="muted">Pendidikan, pengalaman kerja, dan organisasi yang pernah saya jalani.</p>
+      <section id="experience" class="section wrap">
+        <h2>Pengalaman</h2>
+        <p class="muted">Pendidikan, pengalaman kerja yang pernah saya jalani.</p>
 
-  <ol class="timeline">
-    <li class="tl-item">
-      <span class="tl-date">2023 – Sekarang</span>
-      <h3>S1 Teknik Informatika</h3>
-      <p class="tl-org">Nama Universitas</p>
-      <p class="desc">Mempelajari pemrograman, basis data, dan pengembangan web dengan fokus back-end.</p>
-    </li>
+        <ol class="timeline">
+          <li class="tl-item">
+            <span class="tl-date">2023 – Sekarang</span>
+            <h3>S1 Teknik Informatika</h3>
+            <!-- TODO: ganti dengan nama universitas -->
+            <p class="tl-org">Universitas Dian Nuswantoro</p>
+            <p class="desc">Mempelajari pemrograman, basis data, dan pengembangan web dengan fokus back-end.</p>
+          </li>
 
-    <li class="tl-item">
-      <span class="tl-date">2025</span>
-      <h3>Web Developer (Freelance)</h3>
-      <p class="tl-org">Kata Software Indonesia</p>
-      <p class="desc">Membangun website company profile dan API menggunakan Next.js, Laravel, dan Filament.</p>
-    </li>
+          <li class="tl-item">
+            <span class="tl-date">2025</span>
+            <h3>Web Developer (Freelance)</h3>
+            <p class="tl-org">Kata Software Indonesia</p>
+            <p class="desc">Membangun website company profile dan API menggunakan Next.js, Laravel, dan Filament.</p>
+          </li>
 
-   <li class="tl-item">
-  <span class="tl-date">Okt – Nov 2026</span>
-  <h3>Web Developer (Magang)</h3>
-  <p class="tl-org">DPMPTSP Provinsi Jawa Tengah</p>
-  <p class="desc">Mengembangkan Sistem Informasi Kehumasan PTSP berbasis web dengan Laravel, Filament, dan Livewire</p>
-</li>
-  </ol>
-</section>
+          <li class="tl-item">
+            <span class="tl-date">Okt – Nov 2026</span>
+            <h3>Web Developer (Magang)</h3>
+            <p class="tl-org">DPMPTSP Provinsi Jawa Tengah</p>
+            <p class="desc">Mengembangkan Sistem Informasi Kehumasan PTSP berbasis web dengan Laravel, Filament, dan Livewire.</p>
+          </li>
+        </ol>
+      </section>
 
-<section id="project" class="section wrap">
-  <h2>Project showcase</h2>
-  <p class="muted">Explore my recent web development projects.</p>
-  <div class="projects">
+      <section id="project" class="section wrap">
+        <h2>Galeri Proyek</h2>
+        <p class="muted">Jelajahi proyek pengembangan web terbaru saya.</p>
+        <div class="projects">
 
-    <article class="project">
-      <div class="project-media">
-        <img src="img/projects/kata.png" alt="Tampilan website AryaniGO" loading="lazy" />
-        <div class="project-overlay">
-          <a class="btn" href="https://katasoftwareindonesia.cloud" target="_blank" rel="noopener">Live Demo</a>
+          <article class="project">
+            <div class="project-media">
+              <img src="img/projects/kata.png" alt="Tampilan website Kata Software Indonesia" loading="lazy" />
+              <div class="project-overlay">
+                <a class="btn" href="https://katasoftwareindonesia.cloud" target="_blank" rel="noopener">Demo Langsung</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>Kata Software Indonesia</h3>
+              <p class="muted">Software House &amp; Pengembang Aplikasi</p>
+              <p class="desc">Website company profile software house yang mengembangkan berbagai aplikasi web dan digital sesuai kebutuhan bisnis.</p>
+              <ul class="tags"><li>Next.js</li><li>Laravel</li><li>Filament</li><li>API</li></ul>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-media">
+              <img src="img/projects/spincycle.png" alt="Tampilan aplikasi SpinCycle" loading="lazy" />
+              <div class="project-overlay">
+                <!-- TODO: pastikan URL ini benar -->
+                <!-- <a class="btn" href="https://spincycle.com" target="_blank" rel="noopener">Demo Langsung</a> -->
+                <!-- <a class="btn" href="https://github.com/godspeed28/spin-cycle" target="_blank" rel="noopener">Kode Sumber</a> -->
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>SpinCycle</h3>
+              <p class="muted">Aplikasi Laundry Cepat &amp; Praktis</p>
+              <p class="desc">Aplikasi pemesanan laundry dengan alur order yang sederhana.</p>
+              <ul class="tags"><li>CodeIgniter 4</li><li>Bootstrap</li><li>CSS</li><li>JavaScript</li></ul>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-media">
+              <img src="img/projects/ptps.png" alt="Tampilan landing page web PTSP" loading="lazy" />
+              <div class="project-overlay">
+                <!-- TODO: aktifkan tombol ini setelah URL Humas PTSP siap
+                <a class="btn" href="URL_HUMAS_PTSP" target="_blank" rel="noopener">Demo Langsung</a> -->
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>Humas PTSP</h3>
+              <p class="muted">Portal Humas &amp; Siaran Pers DPMPTSP Jawa Tengah</p>
+              <p class="desc">Sistem manajemen warta dan siaran pers.</p>
+              <ul class="tags"><li>Laravel</li><li>Filament</li><li>Livewire</li><li>Tailwind CSS</li></ul>
+            </div>
+          </article>
+
         </div>
-      </div>
-      <div class="project-body">
-        <h3>Kata Software Indonesia</h3>
-    <p class="muted">Software House &amp; Pengembang Aplikasi</p>
-    <p class="desc">Website company profile software house yang mengembangkan berbagai aplikasi web dan digital sesuai kebutuhan bisnis.</p>
-    <ul class="tags"><li>Next.js</li><li>Laravel</li><li>Filament</li> <li>API</li> </ul>
-      </div>
-    </article>
+      </section>
 
-    <article class="project">
-      <div class="project-media">
-        <img src="img/projects/spincycle.png" alt="Tampilan aplikasi SpinCycle" loading="lazy" />
-        <div class="project-overlay">
-          <a class="btn" href="https://spincycle.com" target="_blank" rel="noopener">Live Demo</a>
-          <!-- <a class="btn" href="https://github.com/godspeed28/spin-cycle" target="_blank" rel="noopener">Source Code</a> -->
+      <section id="certificates" class="section wrap">
+        <h2>Sertifikat</h2>
+        <p class="muted">Sertifikat kursus, pelatihan, dan pencapaian.</p>
+
+        <div class="certs">
+          <article class="cert">
+            <button type="button" class="cert-thumb"
+                    data-full="img/certs/sertifikat-1.png"
+                    data-title="IBM Machine Learning Professional Certificate"
+                    aria-haspopup="dialog"
+                    aria-label="Perbesar sertifikat: IBM Machine Learning Professional Certificate">
+              <img src="img/certs/sertifikat-1.png" alt="Sertifikat IBM Machine Learning Professional Certificate" loading="lazy" />
+              <span class="cert-zoom" aria-hidden="true"><svg width="18" height="18"><use href="#i-zoom" /></svg></span>
+            </button>
+            <h3>IBM Machine Learning Professional Certificate</h3>
+            <p class="cert-issuer">IBM via Coursera · 6 Kursus</p>
+            <p class="cert-year">29 Nov 2025</p>
+            <a class="cert-link" href="https://www.coursera.org/account/accomplishments/professional-cert/H6EQODYLBT5J" target="_blank" rel="noopener">Verifikasi sertifikat →</a>
+          </article>
+
+          <article class="cert">
+            <button type="button" class="cert-thumb"
+                    data-full="img/certs/sertifikat-2.png"
+                    data-title="Sertifikat Member Resmi IMPHNEN"
+                    aria-haspopup="dialog"
+                    aria-label="Perbesar sertifikat: Sertifikat Member Resmi IMPHNEN">
+              <img src="img/certs/sertifikat-2.png" alt="Sertifikat Member Resmi IMPHNEN" loading="lazy" />
+              <span class="cert-zoom" aria-hidden="true"><svg width="18" height="18"><use href="#i-zoom" /></svg></span>
+            </button>
+            <h3>Sertifikat Member Resmi IMPHNEN</h3>
+            <p class="cert-issuer">Komunitas IMPHNEN, Nusa Tenggara Timur</p>
+            <p class="cert-year">30 Nov 2026</p>
+            <a class="cert-link" href="https://imphnen.dev/sertifikat/abe_kolin" target="_blank" rel="noopener">Verifikasi sertifikat →</a>
+          </article>
         </div>
-      </div>
-      <div class="project-body">
-        <h3>SpinCycle</h3>
-        <p class="muted">Aplikasi Laundry Cepat &amp; Praktis</p>
-        <p class="desc">Aplikasi pemesanan laundry dengan alur order yang sederhana.</p>
-        <ul class="tags"><li>CodeIgniter 4</li><li>Bootstrap</li><li>CSS</li><li>JavaScript</li></ul>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <img src="img/projects/ptps.png" alt="Tampilan landing page web ptsp" loading="lazy" />
-        <div class="project-overlay">
-          <a class="btn" href="#" target="_blank" rel="noopener">Live Demo</a>
-        </div>
-      </div>
-      <div class="project-body">
-        <h3>Humas PTSP</h3>
-        <p class="muted">Portal Humas &amp; Siaran Pers DPMPTSP Jawa Tengah</p>
-        <p class="desc">Sistem manajemen warta dan siaran pers.</p>
-        <ul class="tags"><li>Laravel</li><li>Filament</li><li>Livewire</li><li>Tailwind CSS</li></ul>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section id="certificates" class="section wrap">
-  <h2>Certificates</h2>
-  <p class="muted">Sertifikat kursus, pelatihan, dan pencapaian.</p>
-
-  <div class="certs">
-    <article class="cert">
-      <button type="button" class="cert-thumb"
-              data-full="img/certs/sertifikat-1.png"
-              data-title="IBM Machine Learning Professional Certificate"
-              aria-haspopup="dialog"
-              aria-label="Perbesar sertifikat: IBM Machine Learning Professional Certificate">
-        <img src="img/certs/sertifikat-1.png" alt="Sertifikat IBM Machine Learning Professional Certificate" loading="lazy" />
-        <span class="cert-zoom" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-        </span>
-      </button>
-      <h3>IBM Machine Learning Professional Certificate</h3>
-      <p class="cert-issuer">IBM via Coursera · 6 Courses</p>
-      <p class="cert-year">29 Nov 2025</p>
-      <a class="cert-link" href="https://www.coursera.org/account/accomplishments/professional-cert/H6EQODYLBT5J" target="_blank" rel="noopener">Verifikasi sertifikat →</a>
-    </article>
-
-    <article class="cert">
-      <button type="button" class="cert-thumb"
-              data-full="img/certs/sertifikat-2.png"
-              data-title="Sertifikat Member Resmi IMPHNEN"
-              aria-haspopup="dialog"
-              aria-label="Perbesar sertifikat: Sertifikat Member Resmi IMPHNEN">
-        <img src="img/certs/sertifikat-2.png" alt="Sertifikat Member Resmi IMPHNEN" loading="lazy" />
-        <span class="cert-zoom" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-        </span>
-      </button>
-      <h3>Sertifikat Member Resmi IMPHNEN</h3>
-      <p class="cert-issuer">Komunitas IMPHNEN, Nusa Tenggara Timur</p>
-      <p class="cert-year">30 Nov 2026</p>
-      <a class="cert-link" href="https://imphnen.dev/sertifikat/abe_kolin" target="_blank" rel="noopener">Verifikasi sertifikat →</a>
-    </article>
-  </div>
-</section>
+      </section>
 
       <section id="contact" class="section wrap contact">
         <div>
-          <h2>Get in touch</h2>
-          <p class="muted">Have a question or a project in mind? Send me a message and I’ll reply by email.</p>
+          <h2>Hubungi Saya</h2>
+          <p class="muted">Punya pertanyaan atau ingin membahas proyek? Kirimkan pesan dan saya akan membalas melalui email.</p>
         </div>
         <form id="contactForm" class="form">
-          <label for="name">Name</label>
+          <label for="name">Nama</label>
           <input type="text" name="name" id="name" autocomplete="name" required />
           <label for="email">Email</label>
           <input type="email" name="email" id="email" autocomplete="email" required />
-          <label for="message">Message</label>
+          <label for="message">Pesan</label>
           <textarea name="message" id="message" rows="5" required></textarea>
-          <button type="submit" class="btn btn-primary">Send message</button>
+          <button type="submit" class="btn btn-primary">Kirim pesan</button>
         </form>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="wrap foot">
-        <p>&copy; <span id="year">2026</span> Albert.codes. All rights reserved.</p>
+        <p>&copy; <span id="year">2026</span> Albert.codes. Hak cipta dilindungi.</p>
         <div class="socials">
           <a class="icon-link ig" href="https://www.instagram.com/abe_kolin/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="24" height="24"><use href="#i-instagram" /></svg></a>
           <a class="icon-link" href="https://github.com/godspeed28/" target="_blank" rel="noopener" aria-label="GitHub"><svg width="24" height="24"><use href="#i-github" /></svg></a>
-          <a class="icon-link wa" href="https://wa.me/081236262924" target="_blank" rel="noopener" aria-label="GitHub"><svg width="24" height="24"><use href="#i-wa"></svg></a>
+          <a class="icon-link wa" href="https://wa.me/6281236262924" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="24" height="24"><use href="#i-wa" /></svg></a>
         </div>
       </div>
     </footer>
 
     <button class="music-fab" id="musicBtn" type="button" aria-label="Lihat lagu yang sedang saya dengarkan" aria-haspopup="dialog">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
-  </svg>
-</button>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+    </button>
 
-<dialog class="music-modal" id="musicModal" aria-labelledby="musicTitle">
-  <div class="music-head">
-    <h2 id="musicTitle" style="font-family:DynaPuff, system-ui, sans-serif">Now playing 🎵</h2>
-    <button type="button" class="music-close" id="musicClose" aria-label="Tutup">&times;</button>
-  </div>
-  <a href="https://open.spotify.com/" target="_blank" rel="noopener" aria-label="Buka Spotify">
-    <img id="musicImg" data-src="https://spotify-widget-tau-one.vercel.app/now-playing?lyrics=on" alt="Lagu yang sedang saya dengarkan di Spotify" />
-  </a>
-</dialog>
+    <dialog class="music-modal" id="musicModal" aria-labelledby="musicTitle">
+      <div class="music-head">
+        <h2 id="musicTitle">Sedang diputar 🎵</h2>
+        <button type="button" class="music-close" id="musicClose" aria-label="Tutup">&times;</button>
+      </div>
+      <a href="https://open.spotify.com/" target="_blank" rel="noopener" aria-label="Buka Spotify">
+        <img id="musicImg" data-src="https://spotify-widget-tau-one.vercel.app/now-playing?lyrics=on" alt="Lagu yang sedang saya dengarkan di Spotify" />
+      </a>
+    </dialog>
 
-<dialog class="cert-modal" id="certModal" aria-labelledby="certModalTitle">
-  <div class="cert-modal-head">
-    <h2 id="certModalTitle">Sertifikat</h2>
-    <button type="button" class="music-close" id="certClose" aria-label="Tutup">&times;</button>
-  </div>
-  <img id="certModalImg" src="" alt="" />
-</dialog>
+    <dialog class="cert-modal" id="certModal" aria-labelledby="certModalTitle">
+      <div class="cert-modal-head">
+        <h2 id="certModalTitle">Sertifikat</h2>
+        <button type="button" class="music-close" id="certClose" aria-label="Tutup">&times;</button>
+      </div>
+      <img id="certModalImg" src="" alt="" />
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script src="https://unpkg.com/theaterjs@latest/dist/theater.min.js"></script>
     <script src="js/script.js"></script>
     <script src="js/email.js"></script>
-    <script src="js/efffects.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/extras.js"></script>
   </body>
 </html>

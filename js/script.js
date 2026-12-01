@@ -238,11 +238,12 @@ if (certModal) {
 
 // ===== Meteor + ledakan =====
 const burst = (() => {
-  const SRC = "img/gif/explosion.gif";
+  const SRC = "img/gif/explosion-ben.gif";
+  // const SRC = "";
   const DURATION = 5000;
 
   const pre = new Image();
-  pre.onerror = () => console.warn("GIF ledakan tidak ditemukan:", SRC);
+  // pre.onerror = () => console.warn("GIF ledakan tidak ditemukan:", SRC);
   pre.src = SRC;
 
   return function burst(x, y) {
@@ -407,3 +408,4 @@ const burst = (() => {
 
   sections.forEach((s) => observer.observe(s, { attributes: true, attributeFilter: ["class"] }));
 })();
+
