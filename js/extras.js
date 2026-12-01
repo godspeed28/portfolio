@@ -233,7 +233,7 @@
 function meteor() {
   // --- konfigurasi ledakan per tema ---
   const BURST_CONFIG = {
-    vader: { src: "img/gif/explosion-ben.gif",      duration: 8000, half: 60 }, // ~120px
+    vader: { src: "img/gif/explosion-ben.gif",      duration: 5000, half: 60 }, // ~120px
     luke:  { src: "img/gif/explosion-ben.gif", duration: 5000, half: 60 }, // ~100px
     rey:   { src: "img/gif/explosion-ben.gif",  duration: 5000, half: 60 }, // ~110px
     ben:   { src: "img/gif/explosion-ben.gif",  duration: 5000, half: 60 }, // ~140px
