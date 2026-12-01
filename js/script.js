@@ -238,8 +238,8 @@ if (certModal) {
 
 // ===== Meteor + ledakan =====
 const burst = (() => {
-  const SRC = "img/gif/explosion-ben.gif";
-  // const SRC = "";
+  // const SRC = "img/gif/explosion-ben.gif";
+  const SRC = "";
   const DURATION = 5000;
 
   const pre = new Image();
