@@ -67,7 +67,7 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
 
 /* ---------- Ganti tema: Vader / Luke / Rey / Ben ---------- */
 (() => {
-  const THEMES = ["vader", "luke", "rey", "ben"];
+  const THEMES = ["vader", "luke"]; // "rey", "ben" bisa ditambahkan kalau mau
   const COLORS = { vader: "#191414", luke: "#121715", rey: "#17140e", ben: "#101619" };
   const root = document.documentElement;
   const btn = document.getElementById("themeBtn");
