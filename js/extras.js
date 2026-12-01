@@ -103,6 +103,7 @@
       sfxBtn.title = muted ? "Nyalakan napas Vader" : "Matikan napas Vader";
       sfxBtn.setAttribute("aria-label", sfxBtn.title);
       sfxBtn.setAttribute("aria-pressed", String(!muted));
+      sfxBtn.style.display = window.matchMedia("(min-width:768px)").matches ? "block" : "none";
     };
     paint();
     sfxBtn.addEventListener("click", () => {

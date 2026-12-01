@@ -141,4 +141,4 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .meteor { display: none; }   /* meteor digerakkan JS, bukan animasi CSS */
-}
+} 
