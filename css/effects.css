@@ -1,9 +1,9 @@
 /* ===== effects.css: glow avatar + lightsaber ===== */
 
 /* Warna glow: biru (Luke) default, merah saat body.dark (Vader bicara) */
-:root { --glow: 79, 179, 217; }
+/* Warna glow: hijau (Luke) default, merah saat body.dark (Vader bicara) */
+:root { --glow: var(--accent-rgb); }
 body.dark { --glow: 229, 48, 63; }
-
 /* 1. Glow avatar mengikuti siapa yang bicara */
 #avatarFixed .avatar {
   box-shadow:
@@ -22,7 +22,7 @@ body.dark { --glow: 229, 48, 63; }
   html.has-saber .nav-link.active::after { display: none; }
 
   .saber {
-     background: #bda8a8;    
+     background: var(--saber-core);    
     display: block;
     position: absolute;
     left: 0;
@@ -110,3 +110,54 @@ html::after {
 @keyframes twinkleA { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.7; } }
 @keyframes twinkleB { 0%, 100% { opacity: 0.65; } 50% { opacity: 0.1; } }
 
+
+/* ---------- Tombol ganti tema ---------- */
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: 700 0.8rem var(--body);
+  cursor: pointer;
+  transition: box-shadow 0.3s, background 0.3s;
+}
+.theme-btn:hover { box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.5); }
+.theme-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px 2px rgba(var(--accent-rgb), 0.7);
+}
+
+/* ---------- Warna mengikuti siapa yang bicara (Vader/Luke/Rey/Ben) ---------- */
+body[data-speaker="vader"] { --glow: var(--vader-rgb); }
+body[data-speaker="luke"]  { --glow: var(--luke-rgb); }
+body[data-speaker="rey"]   { --glow: var(--rey-rgb); }
+body[data-speaker="ben"]   { --glow: var(--ben-rgb); }
+
+/* Nav-link aktif + lightsaber mengikuti warna pembicara */
+.nav-link { transition: color 0.6s ease, text-shadow 0.6s ease; }
+.nav-link.active {
+  color: rgb(var(--glow));
+  text-shadow: 0 0 10px rgba(var(--glow), 0.45);
+}
+.nav-link.active::after { background: rgb(var(--glow)); }
+
+/* Dialog: garis kiri & hologram ikut warna pembicara */
+body[data-speaker] .dialog { border-left-color: rgb(var(--glow)); }
+body[data-speaker] .dialog::after {
+  background: linear-gradient(to bottom, transparent, rgba(var(--glow), 0.1), transparent);
+}
+.rey .who { color: rgb(var(--rey-rgb)); text-shadow: 0 0 6px rgba(var(--rey-rgb), 0.8); }
+.ben .who { color: rgb(var(--ben-rgb)); text-shadow: 0 0 6px rgba(var(--ben-rgb), 0.8); }
+
+/* Dua set percakapan: Vader/Luke untuk tema classic, Rey/Ben untuk tema sequel */
+html[data-theme="vader"] .line[data-set="sequel"],
+html[data-theme="luke"]  .line[data-set="sequel"],
+html[data-theme="rey"]   .line[data-set="classic"],
+html[data-theme="ben"]   .line[data-set="classic"] { display: none; }

@@ -64,3 +64,40 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
   });
   obs.observe(pct, { childList: true, characterData: true, subtree: true });
 });
+
+/* ---------- Ganti tema: Vader / Luke / Rey / Ben ---------- */
+(() => {
+  const THEMES = ["vader", "luke", "rey", "ben"];
+  const COLORS = { vader: "#191414", luke: "#121715", rey: "#17140e", ben: "#101619" };
+  const root = document.documentElement;
+  const btn = document.getElementById("themeBtn");
+  const label = btn && btn.querySelector(".theme-label");
+  const NAMES = { vader: "Vader", luke: "Luke", rey: "Rey", ben: "Ben" };
+  const swaps = document.querySelectorAll("img[data-vader]");   // avatar + logo header
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  function setImages(t) {
+    swaps.forEach((img) => {
+      img.src = img.dataset.vader;                 // dasar: Vader (juga jadi cadangan)
+      const src = img.dataset[t];
+      if (t === "vader" || !src) return;
+      const test = new Image();                    // pakai gambar tema hanya kalau file-nya ada
+      test.onload = () => { if (root.dataset.theme === t) img.src = src; };
+      test.src = src;
+    });
+  }
+
+  function apply(t, save) {
+    if (!THEMES.includes(t)) t = "vader";
+    root.dataset.theme = t;
+    if (label) label.textContent = NAMES[t];
+    if (meta) meta.content = COLORS[t];
+    setImages(t);
+    if (window.startDialog) window.startDialog(window.dialogSetFor(t));   // ganti percakapan
+    if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
+  }
+
+  apply(root.dataset.theme, false);
+  // klik = pindah ke tema berikutnya (Vader → Luke → Rey → Ben → Vader)
+  if (btn) btn.addEventListener("click", () => apply(THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length], true));
+})();

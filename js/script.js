@@ -112,42 +112,83 @@ new IntersectionObserver((entries, obs) => {
   }
 }, { threshold: 0.2 }).observe($(".skills"));
 
-// ===== TheaterJS typing dialog =====
-if (window.theaterJS) {
-  const theater = theaterJS();
-  theater
-    .on("type:start, erase:start", () => {
-      const actor = theater.getCurrentActor();
-      actor.$element.classList.add("actor__content--typing");
-      document.body.classList.toggle("dark", actor.name === "vader");
-    })
-    .on("type:end, erase:end", () => theater.getCurrentActor().$element.classList.remove("actor__content--typing"));
+// ===== TheaterJS typing dialog (2 set percakapan, ikut tema) =====
+const DIALOGS = {
+  // tema Vader & Luke
+  classic: [
+    ["vader:Luke.", 600],
+    ["luke:What?", 400],
+    ["vader:I am your father.", 400],
+    ["luke:Nooo...", -3, "!!! ", 600, "No! ", 600],
+    ["luke:That's not true!", 600],
+    ["luke:That's impossible!", 400],
+    ["vader:Search your feelings.", 1600],
+    ["vader:You know it to be true.", 1000],
+    ["luke:Noooooooo! ", 600, "No!", 400],
+    ["vader:Luke.", 600],
+    ["vader:You can destroy the Emperor.", 1600],
+    ["vader:He has foreseen this. ", 800],
+    ["vader:It is your destiny.", 1600],
+    ["vader:Join me.", 800],
+    ["vader:Together we can rule the galaxy.", 800],
+    ["vader:As father and son.", 1600],
+    ["vader:Come with me. ", 800],
+    ["vader:It is the only way.", 2000],
+    ["luke:I'll never join you!", 800],
+    ["vader:So be it.", 1000],
+  ],
+  // tema Rey & Ben
+  sequel: [
+    ["ben:Rey.", 600],
+    ["rey:Ben?", 500],
+    ["ben:I came to help you.", 900],
+    ["rey:Why now?", 700],
+    ["ben:Because you never gave up on me.", 1400],
+    ["rey:The dark is so loud tonight.", 1200],
+    ["ben:Then we face it together.", 1200],
+    ["rey:I'm scared.", 800],
+    ["ben:I know. ", 600, "So am I.", 1200],
+    ["rey:Stay with me?", 900],
+    ["ben:Always.", 1200],
+    ["rey:Then let's finish this.", 1600],
+  ],
+};
 
-  theater
-    .addActor("vader", { speed: 0.8, accuracy: 0.6 })
-    .addActor("luke")
-    .addScene("vader:Luke.", 600)
-    .addScene("luke:What?", 400)
-    .addScene("vader:I am your father.", 400)
-    .addScene("luke:Nooo...", -3, "!!! ", 600, "No! ", 600)
-    .addScene("luke:That's not true!", 600)
-    .addScene("luke:That's impossible!", 400)
-    .addScene("vader:Search your feelings.", 1600)
-    .addScene("vader:You know it to be true.", 1000)
-    .addScene("luke:Noooooooo! ", 600, "No!", 400)
-    .addScene("vader:Luke.", 600)
-    .addScene("vader:You can destroy the Emperor.", 1600)
-    .addScene("vader:He has foreseen this. ", 800)
-    .addScene("vader:It is your destiny.", 1600)
-    .addScene("vader:Join me.", 800)
-    .addScene("vader:Together we can rule the galaxy.", 800)
-    .addScene("vader:As father and son.", 1600)
-    .addScene("vader:Come with me. ", 800)
-    .addScene("vader:It is the only way.", 2000)
-    .addScene("luke:I'll never join you!", 800)
-    .addScene("vader:So be it.", 1000)
-    .addScene(theater.replay.bind(theater));
+const dialogSetFor = (theme) => (theme === "rey" || theme === "ben" ? "sequel" : "classic");
+
+let theater = null;
+let currentSet = null;
+
+function startDialog(set) {
+  if (!window.theaterJS || !DIALOGS[set] || set === currentSet) return;
+  currentSet = set;
+
+  // hentikan percakapan lama & bersihkan
+  if (theater) { try { theater.stop(); } catch (e) {} }
+  $$(".dialog .actor__content").forEach((n) => {
+    n.textContent = "";
+    n.classList.remove("actor__content--typing");
+  });
+  document.body.classList.remove("dark");
+  delete document.body.dataset.speaker;
+
+  const t = (theater = theaterJS());
+  t.on("type:start, erase:start", () => {
+    const actor = t.getCurrentActor();
+    actor.$element.classList.add("actor__content--typing");
+    document.body.dataset.speaker = actor.name;                  // warna nav-link, glow, dialog
+    document.body.classList.toggle("dark", actor.name === "vader");
+  }).on("type:end, erase:end", () => t.getCurrentActor().$element.classList.remove("actor__content--typing"));
+
+  const names = [...new Set(DIALOGS[set].map((sc) => sc[0].split(":")[0]))];
+  t.addActor(names[0], { speed: 0.8, accuracy: 0.6 });
+  names.slice(1).forEach((n) => t.addActor(n));
+  DIALOGS[set].forEach((sc) => t.addScene(...sc));
+  t.addScene(t.replay.bind(t));
 }
+window.startDialog = startDialog;
+window.dialogSetFor = dialogSetFor;
+startDialog(dialogSetFor(document.documentElement.dataset.theme));
 
 // ===== Spotify modal =====
 const musicModal = $("#musicModal");

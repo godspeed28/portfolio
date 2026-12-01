@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="vader">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Albert Kolin, informatics engineering student focused on back-end web development." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#191414" />
+    <script>try{var t=localStorage.getItem("theme");if(["vader","luke","rey","ben"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}</script>
     <title>Albert.codes</title>
     <link rel="shortcut icon" href="img/cube.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,9 +31,10 @@
     <header class="site-header">
       <div class="wrap header-bar">
         <div style="display: flex; align-items: center; gap: 1.3rem;">
-          <img class="logo" style="border-radius: 50px;" src="img/gif/your-force-is-strong.gif" alt="Albert.codes" width="32" height="32" />
+          <img class="logo" style="border-radius: 50px;" data-vader="img/gif/your-force-is-strong.gif" data-luke="img/avatar/luke.png" data-rey="img/avatar/rey.png" data-ben="img/avatar/ben.png" src="img/gif/your-force-is-strong.gif" alt="Albert.codes" width="32" height="32" />
           <a class="brand star-wars" href="#home">STAR WARS
           </a>
+          <button id="themeBtn" class="theme-btn" type="button" aria-label="Ganti tema" title="Ganti tema"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">Vader</span></button>
         </div>
         <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
         <nav id="nav" aria-label="Main">
@@ -48,7 +51,7 @@
     </header>
     
     <div id="avatarFixed">
-  <img class="avatar1" style="object-fit: contain;" src="img/avatar/darthvader-removebg-preview.png" alt="Albert Kolin" width="500" height="500" />
+  <img class="avatar1" style="object-fit: contain;" data-vader="img/avatar/darthvader-removebg-preview.png" data-luke="img/avatar/luke.png" data-rey="img/avatar/rey.png" data-ben="img/avatar/ben.png" src="img/avatar/darthvader-removebg-preview.png" alt="Albert Kolin" width="500" height="500" />
 </div>
     
     <main>
@@ -79,8 +82,10 @@
           </div>
         </div>
         <div class="dialog" aria-hidden="true" style="margin-top: 30px;">
-          <div class="line vader"><span class="who">Vader</span><div id="vader" class="actor__content"></div></div>
-          <div class="line luke"><span class="who">Luke</span><div id="luke" class="actor__content"></div></div>
+          <div class="line vader" data-set="classic"><span class="who">Vader</span><div id="vader" class="actor__content"></div></div>
+          <div class="line luke" data-set="classic"><span class="who">Luke</span><div id="luke" class="actor__content"></div></div>
+          <div class="line rey" data-set="sequel"><span class="who">Rey</span><div id="rey" class="actor__content"></div></div>
+          <div class="line ben" data-set="sequel"><span class="who">Ben</span><div id="ben" class="actor__content"></div></div>
         </div>
       </section>
 
