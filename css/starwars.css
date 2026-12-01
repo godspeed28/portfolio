@@ -1,7 +1,13 @@
 /* ===== starwars.css: font & dekorasi tematik ===== */
 @font-face {
   font-family: 'StarJedi';
-  src: url('../fonts/STJEDISE.TTF') format('truetype');
+  /* src: url('../fonts/STJEDISE.TTF') format('truetype'); */
+  /* src: url('../fonts/Starjedi.ttf') format('truetype'); */
+  /* src: url('../fonts/Starjhol.ttf') format('truetype'); */
+  /* src: url('../fonts/Starjout.ttf') format('truetype'); */
+  /* src: url('../fonts/Stjldbl1.ttf') format('truetype'); */
+  /* src: url('../fonts/Stjldbl2.ttf') format('truetype'); */
+  src: url('../fonts/Strjmono.ttf') format('truetype');
   font-display: swap;
 }
 
