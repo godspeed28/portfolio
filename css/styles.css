@@ -322,32 +322,30 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 
 /* ===== Transisi halaman ===== */
 /* Halaman baru masuk */
-main > section.active.from-bottom { --sg: 1;  animation: pageInUp   0.95s cubic-bezier(0.16, 0.84, 0.24, 1) backwards; }
-main > section.active.from-top    { --sg: -1; animation: pageInDown 0.95s cubic-bezier(0.16, 0.84, 0.24, 1) backwards; }
+/* ===== Transisi halaman (sederhana: fade) ===== */
+/* Halaman baru masuk */
+main > section.active.from-bottom,
+main > section.active.from-top { animation: fadeIn 0.3s ease both; }
 
 /* Halaman lama keluar (salinan dari JS) */
 main > section.leaving { position: absolute; top: 0; left: 0; right: 0; margin-inline: auto; z-index: 1; pointer-events: none; }
-main > section.leaving.to-top    { animation: pageOutUp   0.6s cubic-bezier(0.55, 0, 0.8, 0.3) forwards; }
-main > section.leaving.to-bottom { animation: pageOutDown 0.6s cubic-bezier(0.55, 0, 0.8, 0.3) forwards; }
+main > section.leaving.to-top,
+main > section.leaving.to-bottom { animation: fadeOut 0.2s ease forwards; }
 
-/* Elemen dalam halaman muncul bertahap */
+/* Elemen dalam halaman: tanpa animasi bertahap */
 .from-bottom .stg,
-.from-top .stg {
-  animation: stgIn 0.85s cubic-bezier(0.16, 0.84, 0.24, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 70ms + 200ms);
-}
+.from-top .stg { animation: none; }
 
-/* Avatar memantul saat pindah menu */
-#avatarFixed.kick { animation: avatarKick 0.95s cubic-bezier(0.16, 0.84, 0.24, 1) backwards; }
+/* Avatar: tanpa pantulan */
+#avatarFixed.kick { animation: none; }
 
 /* ===== Keyframes ===== */
 @keyframes enter { from { opacity: 0; transform: translateY(16px) scale(0.98); filter: blur(4px); } }
 @keyframes blink { 50% { opacity: 0.2; } }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
-@keyframes pageInUp   { from { opacity: 0; transform: translateY(20vh) rotateX(14deg) scale(0.92); filter: blur(12px); } }
-@keyframes pageInDown { from { opacity: 0; transform: translateY(-20vh) rotateX(-14deg) scale(0.92); filter: blur(12px); } }
-@keyframes pageOutUp   { to { opacity: 0; transform: translateY(-16vh) rotateX(-12deg) scale(0.9); filter: blur(12px); } }
-@keyframes pageOutDown { to { opacity: 0; transform: translateY(16vh) rotateX(12deg) scale(0.9); filter: blur(12px); } }
+@keyframes fadeIn  { from { opacity: 0; } }
+@keyframes fadeOut { to   { opacity: 0; } }
+@keyframes enter { from { opacity: 0; } }
 @keyframes stgIn {
   from {
     opacity: 0;

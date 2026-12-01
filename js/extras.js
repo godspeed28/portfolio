@@ -12,8 +12,8 @@
   const INFO = {
     vader: { name: "Vader", rgb: "229,48,63" },
     luke:  { name: "Luke",  rgb: "61,220,74" },
-    rey:   { name: "Rey",   rgb: "255,210,63" },
-    ben:   { name: "Ben",   rgb: "79,179,217" },
+    // rey:   { name: "Rey",   rgb: "255,210,63" },
+    // ben:   { name: "Ben",   rgb: "79,179,217" },
   };
   const THEMES = Object.keys(INFO);
   const cur = () => (INFO[root.dataset.theme] ? root.dataset.theme : "vader");
@@ -103,7 +103,6 @@
       sfxBtn.title = muted ? "Nyalakan napas Vader" : "Matikan napas Vader";
       sfxBtn.setAttribute("aria-label", sfxBtn.title);
       sfxBtn.setAttribute("aria-pressed", String(!muted));
-      sfxBtn.style.display = window.matchMedia("(min-width:768px)").matches ? "block" : "none";
     };
     paint();
     sfxBtn.addEventListener("click", () => {

@@ -67,7 +67,7 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
 
 /* ---------- Ganti tema: Vader / Luke / Rey / Ben ---------- */
 (() => {
-  const THEMES = ["vader", "luke"]; // "rey", "ben" bisa ditambahkan kalau mau
+  const THEMES = ["vader", "luke", ]; // "rey", "ben" bisa ditambahkan kalau mau
   const COLORS = { vader: "#191414", luke: "#121715", rey: "#17140e", ben: "#101619" };
   const root = document.documentElement;
   const btn = document.getElementById("themeBtn");
@@ -102,28 +102,31 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
   const ACCENT = { vader: "229,48,63", luke: "61,220,74", rey: "255,210,63", ben: "79,179,217" };
   let busy = false;
 
-  function wipe(next) {
-    busy = true;
-    const DUR = 450;
-    const ease = "cubic-bezier(0.65, 0, 0.35, 1)";
-    const veil = document.createElement("div");
-    const beam = document.createElement("div");
-    veil.className = "theme-veil";
-    beam.className = "theme-beam";
-    veil.style.background = COLORS[next];
-    beam.style.setProperty("--beam", ACCENT[next]);
-    document.body.append(veil, beam);
+ function wipe(next) {
+  busy = true;
 
-    veil.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: DUR, easing: ease, fill: "forwards" });
-    beam.animate([{ transform: "translateX(-6px)" }, { transform: "translateX(100vw)" }], { duration: DUR, easing: ease, fill: "forwards" });
-
-    setTimeout(() => {
-      apply(next, true);                                   // layar sudah tertutup, ganti tema
-      veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: "ease-out", fill: "forwards" })
-        .onfinish = () => { veil.remove(); beam.remove(); busy = false; };
-    }, DUR);
+  // Browser modern: crossfade halaman lama ke baru
+  if (document.startViewTransition) {
+    document.startViewTransition(() => apply(next, true))
+      .finished.finally(() => { busy = false; });
+    return;
   }
 
+  // Cadangan: fade veil
+  const DUR = 250;
+  const veil = document.createElement("div");
+  veil.className = "theme-veil";
+  veil.style.background = COLORS[next];
+  veil.style.opacity = "0";
+  document.body.append(veil);
+
+  veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR, easing: "ease", fill: "forwards" });
+  setTimeout(() => {
+    apply(next, true);
+    veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR, easing: "ease", fill: "forwards" })
+      .onfinish = () => { veil.remove(); busy = false; };
+  }, DUR);
+}
   // klik = pindah ke tema berikutnya (Vader → Luke → Rey → Ben → Vader)
   if (btn) btn.addEventListener("click", () => {
     if (busy) return;

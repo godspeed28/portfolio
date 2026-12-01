@@ -142,3 +142,7 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .meteor { display: none; }   /* meteor digerakkan JS, bukan animasi CSS */
 } 
+
+@media (max-width: 767px) {
+  html .sfx-btn { display: none; }
+}
