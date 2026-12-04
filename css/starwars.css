@@ -1,12 +1,6 @@
 /* ===== starwars.css: font & dekorasi tematik ===== */
 @font-face {
   font-family: 'StarJedi';
-  /* src: url('../fonts/STJEDISE.TTF') format('truetype'); */
-  /* src: url('../fonts/Starjedi.ttf') format('truetype'); */
-  /* src: url('../fonts/Starjhol.ttf') format('truetype'); */
-  /* src: url('../fonts/Starjout.ttf') format('truetype'); */
-  /* src: url('../fonts/Stjldbl1.ttf') format('truetype'); */
-  /* src: url('../fonts/Stjldbl2.ttf') format('truetype'); */
   src: url('../fonts/Strjmono.ttf') format('truetype');
   font-display: swap;
 }
@@ -34,19 +28,6 @@ body::before {
     radial-gradient(1px 1px at 70px 40px,   rgba(255,255,255,.5), transparent),
     radial-gradient(1.5px 1.5px at 130px 210px, rgba(255,255,255,.7), transparent);
   background-size: 340px 240px, 430px 310px, 520px 380px, 610px 270px, 390px 450px, 270px 330px, 470px 290px;
-}
-
-/* Garis progres scroll (--p diisi JS) */
-.site-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 2px;
-  width: calc(var(--p, 0) * 100%);
-  background: var(--accent);
-  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.7);
-  pointer-events: none;
 }
 
 /* Garis di bawah judul section */
@@ -113,17 +94,6 @@ html {
   pointer-events: none;
   background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
 }
-@keyframes holo {
-  0%   { transform: translateY(-100%); }
-  60%, 100% { transform: translateY(260%); }
-}
-
-/* Nama pembicara di dialog */
-.vader .who { color: var(--red); }
-.luke .who  { color: var(--luke); }
-.rey .who   { color: rgb(var(--rey-rgb));        text-shadow: 0 0 6px rgba(var(--rey-rgb), 0.8); }
-.ben .who   { color: rgb(var(--ben-rgb));        text-shadow: 0 0 6px rgba(var(--ben-rgb), 0.8); }
-
 /* Bintang jatuh (elemen dibuat JS) */
 .meteor {
   position: fixed;
@@ -149,15 +119,4 @@ html {
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.8), 0 0 18px 6px rgba(var(--accent-rgb), 0.55);
-}
-
-/* GIF ledakan (elemen dibuat JS) */
-.burst-gif {
-  position: fixed;
-  top: 0; left: 0;
-  z-index: -1;
-  width: 220px;
-  margin: -110px 0 0 -110px;
-  pointer-events: none;
-  mix-blend-mode: screen;
 }

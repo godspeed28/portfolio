@@ -11,45 +11,50 @@
       content="Albert Kolin, an Informatics Engineering student focused on full stack web development."
     />
     <meta name="theme-color" content="#191414" />
+
     <script>
       try {
-        var L = ["vader", "luke", "rey", "ben"],
-          p = new URLSearchParams(location.search).get("theme"),
-          v = localStorage.getItem("theme"),
-          t = L.indexOf(p) > -1 ? p : L.indexOf(v) > -1 ? v : null;
-        if (!t) {
-          var h = new Date().getHours();
-          t =
-            h >= 20 || h < 5
-              ? "vader"
-              : h < 10
-                ? "luke"
-                : h < 17
-                  ? "rey"
-                  : "ben";
+        var themes = ["vader", "luke"];
+        var urlTheme = new URLSearchParams(location.search).get("theme");
+        var savedTheme = localStorage.getItem("theme");
+        var theme = null;
+
+        if (themes.indexOf(urlTheme) > -1) {
+          theme = urlTheme;
+        } else if (themes.indexOf(savedTheme) > -1) {
+          theme = savedTheme;
         }
-        document.documentElement.dataset.theme = t;
+
+        if (!theme) {
+          var hour = new Date().getHours();
+          if (hour >= 20 || hour < 5) theme = "vader";
+          else if (hour < 10) theme = "luke";
+        }
+
+        document.documentElement.dataset.theme = theme;
       } catch (e) {}
     </script>
+
     <title>Albert.codes</title>
-    <link rel="shortcut icon" href="img/cube.png" type="image/png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Manrope:wght@400;500;700&family=Orbitron:wght@600;800&family=DynaPuff:wght@400..700&display=swap"
       rel="stylesheet"
     />
+
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/starwars.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/effects.css" />
+
     <script
       src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.2/dist/sweetalert2.all.min.js"
       defer
     ></script>
   </head>
+
   <body>
-    <!-- Icon sprite -->
+    <!-- icon social-links -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="i-github" viewBox="0 0 24 24">
         <path
@@ -85,20 +90,20 @@
           stroke-linejoin="round"
         >
           <circle cx="11" cy="11" r="7" />
-          <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+          <path d="m20 20-3.5-3.5" />
+          <path d="M11 8v6M8 11h6" />
         </g>
       </symbol>
     </svg>
 
+    <!-- header -->
     <header class="site-header">
       <div class="wrap header-bar">
         <div class="header-brand">
           <img
             class="logo"
-            data-vader="img/avatar/darthvader-removebg-preview.png"
+            data-vader="img/avatar/vader.png"
             data-luke="img/avatar/luke.png"
-            data-rey="img/avatar/rey.png"
-            data-ben="img/avatar/ben.png"
             src="img/gif/your-force-is-strong.gif"
             alt="Albert.codes"
             width="32"
@@ -112,10 +117,11 @@
             aria-label="Change theme"
             title="Change theme"
           >
-            <span class="theme-dot" aria-hidden="true"></span
-            ><span class="theme-label">Vader</span>
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span class="theme-label">Vader</span>
           </button>
         </div>
+
         <button
           class="menu-btn"
           aria-expanded="false"
@@ -124,6 +130,7 @@
         >
           <span></span>
         </button>
+
         <nav id="nav" aria-label="Main">
           <ul>
             <li>
@@ -137,19 +144,23 @@
               </a>
             </li>
             <li>
-              <a href="#about" class="nav-link">
+              <a href="#skills" class="nav-link">
                 <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
                 </svg>
                 <span>Skills</span>
               </a>
             </li>
-            <!-- <li>
+            <li>
               <a href="#experience" class="nav-link">
-                <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+                <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+                  <path d="M3 13h18" />
+                </svg>
                 <span>Experience</span>
               </a>
-            </li> -->
+            </li>
             <li>
               <a href="#project" class="nav-link">
                 <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -160,12 +171,15 @@
                 <span>Projects</span>
               </a>
             </li>
-            <!-- <li>
+            <li>
               <a href="#certificates" class="nav-link">
-                <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg>
+                <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="9" r="6" />
+                  <path d="m8.5 14-1.5 8 5-3 5 3-1.5-8" />
+                </svg>
                 <span>Certificates</span>
               </a>
-            </li> -->
+            </li>
             <li>
               <a href="#contact" class="nav-link">
                 <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -180,14 +194,13 @@
       </div>
     </header>
 
+    <!-- avatar -->
     <div id="avatarFixed">
       <img
-        class="avatar1"
-        data-vader="img/avatar/darthvader-removebg-preview.png"
+        class="avatar"
+        data-vader="img/avatar/vader.png"
         data-luke="img/avatar/luke.png"
-        data-rey="img/avatar/rey.png"
-        data-ben="img/avatar/ben.png"
-        src="img/avatar/darthvader-removebg-preview.png"
+        src="img/avatar/vader.png"
         alt="Albert Kolin"
         width="500"
         height="500"
@@ -198,9 +211,9 @@
       <section id="home" class="hero wrap">
         <div class="hero-text">
           <h1>Hello, I'm Albert</h1>
+
           <div class="role">
             <span class="role-icon" aria-hidden="true">
-              <!-- Luke: lightsaber -->
               <svg class="ico ico-luke" viewBox="0 0 24 64">
                 <rect
                   class="saber-blade"
@@ -240,16 +253,18 @@
                 />
               </svg>
             </span>
-            <span class="role-text"
-              ><span class="txt">Junior Full Stack Developer.</span></span
-            >
+            <span class="role-text">
+              <span class="txt">Junior Full Stack Developer.</span>
+            </span>
           </div>
+
           <p class="bio">
             I'm from East Nusa Tenggara and I'm currently
             <b id="age" data-birthdate="2004-05-28"></b>
             years old. I'm an Informatics Engineering student passionate about
             web development, especially Full Stack Development.
           </p>
+
           <div
             class="hero-meta"
             style="
@@ -274,6 +289,7 @@
               <span>Available Now</span>
             </p>
           </div>
+
           <div class="actions">
             <a
               class="btn btn-primary"
@@ -288,6 +304,7 @@
               </svg>
               <span>Download CV</span>
             </a>
+
             <a class="btn btn-outline" href="#contact">
               <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -296,6 +313,7 @@
               </svg>
               <span>Contact me</span>
             </a>
+
             <span
               class="status"
               style="font-family: DynaPuff, system-ui, sans-serif"
@@ -309,6 +327,7 @@
             </span>
           </div>
         </div>
+
         <div class="dialog" aria-hidden="true">
           <div class="line vader" data-set="classic">
             <span class="who">Vader</span>
@@ -318,23 +337,16 @@
             <span class="who">Luke</span>
             <div id="luke" class="actor__content"></div>
           </div>
-          <div class="line rey" data-set="sequel">
-            <span class="who">Rey</span>
-            <div id="rey" class="actor__content"></div>
-          </div>
-          <div class="line ben" data-set="sequel">
-            <span class="who">Ben</span>
-            <div id="ben" class="actor__content"></div>
-          </div>
         </div>
       </section>
 
-      <section id="about" class="section wrap">
+      <section id="skills" class="section wrap">
         <h2>Skills</h2>
         <p class="muted">
           Technologies and tools I've used, based on the languages in my GitHub
           repositories.
         </p>
+
         <ul class="skills">
           <li
             class="skill"
@@ -348,14 +360,9 @@
               <div class="ring">
                 <svg viewBox="0 0 80 80">
                   <circle class="track" cx="40" cy="40" r="34" />
-                  <circle
-                    class="fg"
-                    cx="40"
-                    cy="40"
-                    r="34"
-                    pathLength="100"
-                  /></svg
-                ><span class="pct">–</span>
+                  <circle class="fg" cx="40" cy="40" r="34" pathLength="100" />
+                </svg>
+                <span class="pct">–</span>
               </div>
             </div>
             <h3>HTML</h3>
@@ -374,14 +381,9 @@
               <div class="ring">
                 <svg viewBox="0 0 80 80">
                   <circle class="track" cx="40" cy="40" r="34" />
-                  <circle
-                    class="fg"
-                    cx="40"
-                    cy="40"
-                    r="34"
-                    pathLength="100"
-                  /></svg
-                ><span class="pct">–</span>
+                  <circle class="fg" cx="40" cy="40" r="34" pathLength="100" />
+                </svg>
+                <span class="pct">–</span>
               </div>
             </div>
             <h3>CSS</h3>
@@ -400,14 +402,9 @@
               <div class="ring">
                 <svg viewBox="0 0 80 80">
                   <circle class="track" cx="40" cy="40" r="34" />
-                  <circle
-                    class="fg"
-                    cx="40"
-                    cy="40"
-                    r="34"
-                    pathLength="100"
-                  /></svg
-                ><span class="pct">–</span>
+                  <circle class="fg" cx="40" cy="40" r="34" pathLength="100" />
+                </svg>
+                <span class="pct">–</span>
               </div>
             </div>
             <h3>JavaScript</h3>
@@ -426,14 +423,9 @@
               <div class="ring">
                 <svg viewBox="0 0 80 80">
                   <circle class="track" cx="40" cy="40" r="34" />
-                  <circle
-                    class="fg"
-                    cx="40"
-                    cy="40"
-                    r="34"
-                    pathLength="100"
-                  /></svg
-                ><span class="pct">–</span>
+                  <circle class="fg" cx="40" cy="40" r="34" pathLength="100" />
+                </svg>
+                <span class="pct">–</span>
               </div>
             </div>
             <h3>Node.js</h3>
@@ -452,14 +444,9 @@
               <div class="ring">
                 <svg viewBox="0 0 80 80">
                   <circle class="track" cx="40" cy="40" r="34" />
-                  <circle
-                    class="fg"
-                    cx="40"
-                    cy="40"
-                    r="34"
-                    pathLength="100"
-                  /></svg
-                ><span class="pct">–</span>
+                  <circle class="fg" cx="40" cy="40" r="34" pathLength="100" />
+                </svg>
+                <span class="pct">–</span>
               </div>
             </div>
             <h3>React</h3>
@@ -477,14 +464,9 @@
               <div class="ring">
                 <svg viewBox="0 0 80 80">
                   <circle class="track" cx="40" cy="40" r="34" />
-                  <circle
-                    class="fg"
-                    cx="40"
-                    cy="40"
-                    r="34"
-                    pathLength="100"
-                  /></svg
-                ><span class="pct">–</span>
+                  <circle class="fg" cx="40" cy="40" r="34" pathLength="100" />
+                </svg>
+                <span class="pct">–</span>
               </div>
             </div>
             <h3>PHP</h3>
@@ -499,18 +481,17 @@
 
         <ol class="timeline">
           <li class="tl-item">
-            <span class="tl-date">2023 – Present</span>
+            <span class="tl-date"><time datetime="2023-01">2023</time> – <time datetime="2024-12">Present</time></span>
             <h3>B.Sc. in Informatics Engineering</h3>
-            <!-- TODO: replace with the university name -->
             <p class="tl-org">Dian Nuswantoro University</p>
             <p class="desc">
-              Studying programming, databases, and web development with a focus
-              on back-end.
+              Studying programming, databases, and web development, from
+              back-end to front-end.
             </p>
           </li>
 
           <li class="tl-item">
-            <span class="tl-date">2025</span>
+            <span class="tl-date"><time datetime="2025-01">2025</time></span>
             <h3>Web Developer (Freelance)</h3>
             <p class="tl-org">Kata Software Indonesia</p>
             <p class="desc">
@@ -520,7 +501,7 @@
           </li>
 
           <li class="tl-item">
-            <span class="tl-date">Oct – Nov 2026</span>
+            <span class="tl-date"><time datetime="2026-10">Oct</time> – <time datetime="2026-11">Nov 2026</time></span>
             <h3>Web Developer (Intern)</h3>
             <p class="tl-org">DPMPTSP Central Java Province</p>
             <p class="desc">
@@ -534,6 +515,7 @@
       <section id="project" class="section wrap">
         <h2>Project Gallery</h2>
         <p class="muted">Explore my latest web development projects.</p>
+
         <div class="projects">
           <article class="project">
             <div class="project-media">
@@ -548,8 +530,9 @@
                   href="https://katasoftwareindonesia.cloud"
                   target="_blank"
                   rel="noopener"
-                  >Live Demo</a
                 >
+                  Live Demo
+                </a>
               </div>
             </div>
             <div class="project-body">
@@ -575,11 +558,6 @@
                 alt="Screenshot of the SpinCycle app"
                 loading="lazy"
               />
-              <div class="project-overlay">
-                <!-- TODO: make sure this URL is correct -->
-                <!-- <a class="btn" href="https://spincycle.com" target="_blank" rel="noopener">Live Demo</a> -->
-                <!-- <a class="btn" href="https://github.com/godspeed28/spin-cycle" target="_blank" rel="noopener">Source Code</a> -->
-              </div>
             </div>
             <div class="project-body">
               <h3>SpinCycle</h3>
@@ -603,10 +581,6 @@
                 alt="Landing page of the PTSP website"
                 loading="lazy"
               />
-              <div class="project-overlay">
-                <!-- TODO: enable this button once the Humas PTSP URL is ready
-                <a class="btn" href="URL_HUMAS_PTSP" target="_blank" rel="noopener">Live Demo</a> -->
-              </div>
             </div>
             <div class="project-body">
               <h3>Humas PTSP</h3>
@@ -647,9 +621,9 @@
                 alt="IBM Machine Learning Professional Certificate"
                 loading="lazy"
               />
-              <span class="cert-zoom" aria-hidden="true"
-                ><svg width="18" height="18"><use href="#i-zoom" /></svg
-              ></span>
+              <span class="cert-zoom" aria-hidden="true">
+                <svg width="18" height="18"><use href="#i-zoom" /></svg>
+              </span>
             </button>
             <h3>IBM Machine Learning Professional Certificate</h3>
             <p class="cert-issuer">IBM via Coursera · 6 Courses</p>
@@ -659,8 +633,9 @@
               href="https://www.coursera.org/account/accomplishments/professional-cert/H6EQODYLBT5J"
               target="_blank"
               rel="noopener"
-              >Verify certificate →</a
             >
+              Verify certificate →
+            </a>
           </article>
 
           <article class="cert">
@@ -677,9 +652,9 @@
                 alt="Official IMPHNEN Member Certificate"
                 loading="lazy"
               />
-              <span class="cert-zoom" aria-hidden="true"
-                ><svg width="18" height="18"><use href="#i-zoom" /></svg
-              ></span>
+              <span class="cert-zoom" aria-hidden="true">
+                <svg width="18" height="18"><use href="#i-zoom" /></svg>
+              </span>
             </button>
             <h3>Official IMPHNEN Member Certificate</h3>
             <p class="cert-issuer">IMPHNEN Community, East Nusa Tenggara</p>
@@ -689,8 +664,9 @@
               href="https://imphnen.dev/sertifikat/abe_kolin"
               target="_blank"
               rel="noopener"
-              >Verify certificate →</a
             >
+              Verify certificate →
+            </a>
           </article>
         </div>
       </section>
@@ -703,6 +679,7 @@
             I'll reply by email.
           </p>
         </div>
+
         <form id="contactForm" class="form">
           <label for="name">Name</label>
           <input
@@ -712,6 +689,7 @@
             autocomplete="name"
             required
           />
+
           <label for="email">Email</label>
           <input
             type="email"
@@ -720,8 +698,10 @@
             autocomplete="email"
             required
           />
+
           <label for="message">Message</label>
           <textarea name="message" id="message" rows="5" required></textarea>
+
           <button type="submit" class="btn btn-primary">
             <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
               <path d="m22 2-7 20-4-9-9-4 20-7Z" />
@@ -735,7 +715,6 @@
 
     <footer class="site-footer">
       <div class="wrap foot">
-        <!-- <p>&copy; <span id="year">2026</span> Albert.codes. All rights reserved.</p> -->
         <div class="socials">
           <a
             class="icon-link ig"
@@ -743,24 +722,27 @@
             target="_blank"
             rel="noopener"
             aria-label="Instagram"
-            ><svg width="24" height="24"><use href="#i-instagram" /></svg
-          ></a>
+          >
+            <svg width="24" height="24"><use href="#i-instagram" /></svg>
+          </a>
           <a
             class="icon-link"
             href="https://github.com/godspeed28/"
             target="_blank"
             rel="noopener"
             aria-label="GitHub"
-            ><svg width="24" height="24"><use href="#i-github" /></svg
-          ></a>
+          >
+            <svg width="24" height="24"><use href="#i-github" /></svg>
+          </a>
           <a
             class="icon-link wa"
             href="https://wa.me/6281236262924"
             target="_blank"
             rel="noopener"
             aria-label="WhatsApp"
-            ><svg width="24" height="24"><use href="#i-wa" /></svg
-          ></a>
+          >
+            <svg width="24" height="24"><use href="#i-wa" /></svg>
+          </a>
         </div>
       </div>
     </footer>
@@ -830,8 +812,8 @@
       <img id="certModalImg" src="" alt="" />
     </dialog>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script src="https://unpkg.com/theaterjs@latest/dist/theater.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3.12.1/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/theaterjs@2.0.2/dist/theater.min.js"></script>
     <script src="js/script.js"></script>
     <script src="js/email.js"></script>
     <script src="js/effects.js"></script>

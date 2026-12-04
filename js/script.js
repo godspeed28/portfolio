@@ -13,12 +13,7 @@ function setupModal(modal, closeBtn) {
   modal.addEventListener("click", (e) => e.target === modal && modal.close());
 }
 
-// ===== Header: shadow border on scroll + mobile menu =====
-const header = $(".site-header");
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 0);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
+// ===== Header: menu mobile =====
 const menuBtn = $(".menu-btn");
 const nav = $("#nav");
 function setMenu(open) {
@@ -80,8 +75,6 @@ function paintSkills() {
     value = Math.min(100, Math.max(0, value));
     el.dataset.painted = "1";
 
-    const bar = $(".bar i", el);
-    if (bar) bar.style.width = value + "%";
     if (reduceMotion.matches) return setSkillValue(el, value);
 
     const start = performance.now();
@@ -112,83 +105,39 @@ new IntersectionObserver((entries, obs) => {
   }
 }, { threshold: 0.2 }).observe($(".skills"));
 
-// ===== TheaterJS typing dialog (2 set percakapan, ikut tema) =====
-const DIALOGS = {
-  // tema Vader & Luke
-  classic: [
-    ["vader:Luke.", 600],
-    ["luke:What?", 400],
-    ["vader:I am your father.", 400],
-    ["luke:Nooo...", -3, "!!! ", 600, "No! ", 600],
-    ["luke:That's not true!", 600],
-    ["luke:That's impossible!", 400],
-    ["vader:Search your feelings.", 1600],
-    ["vader:You know it to be true.", 1000],
-    ["luke:Noooooooo! ", 600, "No!", 400],
-    ["vader:Luke.", 600],
-    ["vader:You can destroy the Emperor.", 1600],
-    ["vader:He has foreseen this. ", 800],
-    ["vader:It is your destiny.", 1600],
-    ["vader:Join me.", 800],
-    ["vader:Together we can rule the galaxy.", 800],
-    ["vader:As father and son.", 1600],
-    ["vader:Come with me. ", 800],
-    ["vader:It is the only way.", 2000],
-    ["luke:I'll never join you!", 800],
-    ["vader:So be it.", 1000],
-  ],
-  // tema Rey & Ben
-  sequel: [
-    ["ben:Rey.", 600],
-    ["rey:Ben?", 500],
-    ["ben:I came to help you.", 900],
-    ["rey:Why now?", 700],
-    ["ben:Because you never gave up on me.", 1400],
-    ["rey:The dark is so loud tonight.", 1200],
-    ["ben:Then we face it together.", 1200],
-    ["rey:I'm scared.", 800],
-    ["ben:I know. ", 600, "So am I.", 1200],
-    ["rey:Stay with me?", 900],
-    ["ben:Always.", 1200],
-    ["rey:Then let's finish this.", 1600],
-  ],
-};
+// ===== TheaterJS typing dialog =====
+const DIALOG = [
+  ["vader:Luke.", 600],
+  ["luke:What?", 400],
+  ["vader:I am your father.", 400],
+  ["luke:Nooo...", -3, "!!! ", 600, "No! ", 600],
+  ["luke:That's not true!", 600],
+  ["luke:That's impossible!", 400],
+  ["vader:Search your feelings.", 1600],
+  ["vader:You know it to be true.", 1000],
+  ["luke:Noooooooo! ", 600, "No!", 400],
+  ["vader:Luke.", 600],
+  ["vader:You can destroy the Emperor.", 1600],
+  ["vader:He has foreseen this. ", 800],
+  ["vader:It is your destiny.", 1600],
+  ["vader:Join me.", 800],
+  ["vader:Together we can rule the galaxy.", 800],
+  ["vader:As father and son.", 1600],
+  ["vader:Come with me. ", 800],
+  ["vader:It is the only way.", 2000],
+  ["luke:I'll never join you!", 800],
+  ["vader:So be it.", 1000],
+];
 
-const dialogSetFor = (theme) => (theme === "rey" || theme === "ben" ? "sequel" : "classic");
-
-let theater = null;
-let currentSet = null;
-
-function startDialog(set) {
-  if (!window.theaterJS || !DIALOGS[set] || set === currentSet) return;
-  currentSet = set;
-
-  // hentikan percakapan lama & bersihkan
-  if (theater) { try { theater.stop(); } catch (e) {} }
-  $$(".dialog .actor__content").forEach((n) => {
-    n.textContent = "";
-    n.classList.remove("actor__content--typing");
-  });
-  document.body.classList.remove("dark");
-  delete document.body.dataset.speaker;
-
-  const t = (theater = theaterJS());
-  t.on("type:start, erase:start", () => {
-    const actor = t.getCurrentActor();
-    actor.$element.classList.add("actor__content--typing");
-    document.body.dataset.speaker = actor.name;                  // warna nav-link, glow, dialog
-    document.body.classList.toggle("dark", actor.name === "vader");
-  }).on("type:end, erase:end", () => t.getCurrentActor().$element.classList.remove("actor__content--typing"));
-
-  const names = [...new Set(DIALOGS[set].map((sc) => sc[0].split(":")[0]))];
-  t.addActor(names[0], { speed: 0.8, accuracy: 0.6 });
-  names.slice(1).forEach((n) => t.addActor(n));
-  DIALOGS[set].forEach((sc) => t.addScene(...sc));
+if (window.theaterJS) {
+  const t = theaterJS();
+  t.on("type:start, erase:start", () => t.getCurrentActor().$element.classList.add("actor__content--typing"))
+   .on("type:end, erase:end", () => t.getCurrentActor().$element.classList.remove("actor__content--typing"));
+  t.addActor("vader", { speed: 0.8, accuracy: 0.6 });
+  t.addActor("luke");
+  DIALOG.forEach((sc) => t.addScene(...sc));
   t.addScene(t.replay.bind(t));
 }
-window.startDialog = startDialog;
-window.dialogSetFor = dialogSetFor;
-startDialog(dialogSetFor(document.documentElement.dataset.theme));
 
 // ===== Spotify modal =====
 const musicModal = $("#musicModal");
@@ -219,45 +168,7 @@ if (certModal) {
   setupModal(certModal, $("#certClose"));
 }
 
-// ===== Efek kursor (spotlight) =====
-(() => {
-  if (!matchMedia("(hover: hover)").matches) return;
-  const root = document.documentElement;
-  let x = 0, y = 0, queued = false;
-  addEventListener("pointermove", (e) => {
-    x = e.clientX; y = e.clientY;
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      root.style.setProperty("--mx", x + "px");
-      root.style.setProperty("--my", y + "px");
-      queued = false;
-    });
-  });
-})();
-
-// ===== Meteor + ledakan =====
-const burst = (() => {
-  // const SRC = "img/gif/explosion-ben.gif";
-  const SRC = "";
-  const DURATION = 5000;
-
-  const pre = new Image();
-  // pre.onerror = () => console.warn("GIF ledakan tidak ditemukan:", SRC);
-  pre.src = SRC;
-
-  return function burst(x, y) {
-    if (reduceMotion.matches) return;
-    const img = new Image();
-    img.className = "burst-gif";
-    img.alt = "";
-    img.src = SRC + "?" + Date.now();
-    img.style.transform = `translate(${x}px, ${y}px)`;
-    document.body.appendChild(img);
-    setTimeout(() => img.remove(), DURATION);
-  };
-})();
-
+// ===== Meteor (juga dipakai easter egg di extras.js) =====
 (() => {
   if (reduceMotion.matches) return;
 
@@ -293,11 +204,9 @@ const burst = (() => {
       { opacity: 1, offset: 0.8 },
       { opacity: 0, transform: `translate(${hx1 - len}px, ${hy1 - 1}px) rotate(${angle}deg) scaleX(1)` }
     ], { duration: rand(900, 1400), easing: "cubic-bezier(0.4, 0, 0.7, 1)" })
-      .onfinish = () => {
-        el.remove();
-        burst(hx1, hy1);
-      };
+      .onfinish = () => el.remove();
   }
+  window.spawnMeteor = spawn;
 
   (function loop() {
     setTimeout(() => {
@@ -336,31 +245,10 @@ const burst = (() => {
   show(location.hash.slice(1) || "home");
 })();
 
-// ===== Animasi transisi halaman =====
+// ===== Animasi transisi halaman (fade) =====
 (() => {
-  const avatar = $("#avatarFixed");
-  const STAGGER = "h1, h2, .role, .bio, .actions, .dialog, .muted, .skill, .tl-item, .project, .cert, .form";
   let current = sections.findIndex((s) => s.classList.contains("active"));
   let timer;
-
-  const clearStagger = (el) => $$(".stg", el).forEach((n) => n.classList.remove("stg"));
-
-  function stagger(el) {
-    const items = $$(STAGGER, el).filter((n) => {
-      const p = n.parentElement.closest(STAGGER);
-      return !p || !el.contains(p); // hanya elemen terluar
-    });
-    items.forEach((n, i) => { n.style.setProperty("--i", i); n.classList.add("stg"); });
-  }
-
-  function kickAvatar(goingDown) {
-    if (!avatar) return;
-    avatar.style.setProperty("--ay", goingDown ? "60px" : "-60px");
-    avatar.style.setProperty("--ar", goingDown ? "6deg" : "-6deg");
-    avatar.classList.remove("kick");
-    void avatar.offsetWidth;
-    avatar.classList.add("kick");
-  }
 
   const observer = new MutationObserver(() => {
     const next = sections.findIndex((s) => s.classList.contains("active"));
@@ -370,7 +258,6 @@ const burst = (() => {
     current = next;
     if (reduceMotion.matches) return;
 
-    const goingDown = next > prev;
     const el = sections[next];
 
     // bersihkan sisa transisi sebelumnya
@@ -385,27 +272,19 @@ const burst = (() => {
       ghost.removeAttribute("id");
       ghost.setAttribute("aria-hidden", "true");
       ghost.inert = true;
-      ghost.classList.add("active", "leaving", goingDown ? "to-top" : "to-bottom");
+      ghost.classList.add("active", "leaving");
       main.appendChild(ghost);
       ghost.addEventListener("animationend", () => ghost.remove(), { once: true });
     }
 
     // halaman baru masuk
-    el.classList.remove("from-bottom", "from-top");
-    clearStagger(el);
+    el.classList.remove("entering");
     void el.offsetWidth; // restart animasi
-    stagger(el);
-    el.classList.add(goingDown ? "from-bottom" : "from-top");
-
-    // kickAvatar(goingDown);
+    el.classList.add("entering");
 
     main.classList.add("animating");
-    timer = setTimeout(() => {
-      main.classList.remove("animating");
-      clearStagger(el);
-    }, 2100);
+    timer = setTimeout(() => main.classList.remove("animating"), 400);
   });
 
   sections.forEach((s) => observer.observe(s, { attributes: true, attributeFilter: ["class"] }));
 })();
-

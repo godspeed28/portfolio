@@ -1,7 +1,7 @@
 /* ===== extras.js: fitur tambahan per tema =====
    Dimuat setelah efffects.js. Berdiri sendiri; membaca tema dari <html data-theme>.
    Isi: favicon+judul tab, napas Vader, kursor lightsaber, horizon latar,
-        transmisi per halaman, easter egg, intro crawl. */
+        toast transmisi, easter egg, swipe halaman. */
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -12,8 +12,6 @@
   const INFO = {
     vader: { name: "Vader", rgb: "229,48,63" },
     luke:  { name: "Luke",  rgb: "61,220,74" },
-    // rey:   { name: "Rey",   rgb: "255,210,63" },
-    // ben:   { name: "Ben",   rgb: "79,179,217" },
   };
   const THEMES = Object.keys(INFO);
   const cur = () => (INFO[root.dataset.theme] ? root.dataset.theme : "vader");
@@ -228,104 +226,17 @@
       if (pts.length || slashes.length) raf = requestAnimationFrame(draw);
     }
   }
-/* ---------- 8. Easter egg: meteor (ledakan hanya di mode tertentu) ---------- */
-/* ---------- 8. Easter egg: meteor + ledakan (self-contained) ---------- */
-function meteor() {
-  // --- konfigurasi ledakan per tema ---
-  const BURST_CONFIG = {
-    vader: { src: "",      duration: 5400, half: 60 }, // ~120px
-    luke:  { src: "", duration: 5400, half: 60 }, // ~100px
-    rey:   { src: "",  duration: 5400, half: 60 }, // ~110px
-    ben:   { src: "",  duration: 5400, half: 60 }, // ~140px
-  };
-  // const DEFAULT_CONFIG = { src: "img/gif/explosion.gif", duration: 5000, half: 60 };
-
-  // ambil konfigurasi sesuai tema aktif saat ini
-  const theme = document.documentElement.dataset.theme || "vader";
-  const cfg = BURST_CONFIG[theme] || DEFAULT_CONFIG;
-
-  // --- ledakan lokal, khusus easter egg meteor ---
-  const burst = (() => {
-    const { src: SRC, duration: DURATION, half: BURST_HALF } = cfg;
-
-    const pre = new Image();
-    pre.onerror = () => console.warn("GIF ledakan tidak ditemukan:", SRC);
-    pre.src = SRC;
-
-    return function burst(x, y) {
-      if (reduceMotion.matches) return;
-      const img = new Image();
-      img.className = "burst-gif";
-      img.alt = "";
-      img.src = SRC + "?" + Date.now();
-      img.style.transform = `translate(${x - BURST_HALF}px, ${y - BURST_HALF}px)`;
-      // opsional: sinkronkan ukuran visual dengan half
-      // img.style.width = img.style.height = BURST_HALF * 2 + "px";
-      document.body.appendChild(img);
-      setTimeout(() => img.remove(), DURATION);
-    };
-  })();
-
-  // --- meteor ---
-  const el = document.createElement("div");
-  el.className = "meteor";
-
-  const len = rand(120, 220);
-  el.style.setProperty("--len", len + "px");
-  document.body.appendChild(el);
-
-  const angle = rand(24, 40);
-  const rad = angle * Math.PI / 180;
-  const cos = Math.cos(rad);
-  const sin = Math.sin(rad);
-
-  const hx0 = rand(len, innerWidth * 0.9);
-  const hy0 = rand(-20, innerHeight * 0.35);
-
-  const dist = Math.max(
-    160,
-    Math.min(
-      rand(400, 800),
-      (innerWidth - 20 - hx0) / cos,
-      (innerHeight - 20 - hy0) / sin
-    )
-  );
-
-  const hx1 = hx0 + cos * dist;
-  const hy1 = hy0 + sin * dist;
-
-  const duration = rand(800, 1300);
-
-  el.animate(
-    [
-      { opacity: 0, transform: `translate(${hx0 - len}px, ${hy0 - 1}px) rotate(${angle}deg) scaleX(0.4)` },
-      { opacity: 1, offset: 0.12 },
-      { opacity: 1, offset: 0.8 },
-      { opacity: 0, transform: `translate(${hx1 - len}px, ${hy1 - 1}px) rotate(${angle}deg) scaleX(1)` },
-    ],
-    { duration, easing: "cubic-bezier(0.4, 0, 0.7, 1)" }
-  ).onfinish = () => {
-    el.remove();
-
-    const impactX = hx1 + rand(-6, 6);
-    const impactY = hy1 + rand(-6, 6);
-
-    setTimeout(() => burst(impactX, impactY), rand(0, 80));
-  };
-}
-
+  /* ---------- 8. Easter egg: hujan meteor ---------- */
   const FORCE_MSG = {
     vader: "Your focus is... impressive.",
     luke: "Did you feel that? The Force is with you.",
-    rey: "The Force is calling. Listen.",
-    ben: "Let it flow. You are not alone.",
   };
 
   function shower() {
     say(FORCE_MSG[cur()]);
-    if (reduce) return;
+    if (reduce || !window.spawnMeteor) return;
     let d = 0;
-    for (let i = 0; i < 26; i++) { d += rand(60, 220); setTimeout(meteor, d); }
+    for (let i = 0; i < 26; i++) { d += rand(60, 220); setTimeout(window.spawnMeteor, d); }
   }
 
   const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
@@ -357,54 +268,7 @@ function meteor() {
     });
   }
 
-  /* ---------- 9. Intro crawl (sekali per sesi) ---------- */
-  // (() => {
-  //   if (reduce) return;
-  //   try { if (sessionStorage.getItem("intro")) return; sessionStorage.setItem("intro", "1"); } catch (e) {}
-  //   const INTRO = {
-  //     vader: { title: "The Dark Portfolio", body: [
-  //       "The Empire watches over every line of code. In the shadows of the back-end, a lone developer forges systems that obey.",
-  //       "Power is built on discipline, and discipline on practice. Few dare to enter this domain.",
-  //       "Step forward, traveler, and witness what has been built." ] },
-  //     luke: { title: "The Apprentice's Portfolio", body: [
-  //       "On a quiet world far from the core, a young developer dreams of building something that matters.",
-  //       "Each late night brings a new lesson, each bug a small trial, and every project a little more hope.",
-  //       "Come inside, traveler, and see how the journey began." ] },
-  //     rey: { title: "The Scavenger's Portfolio", body: [
-  //       "Among the wrecks of forgotten machines, a determined developer learned to build from scrap and stubbornness.",
-  //       "No one handed over the tools. Every skill was earned by taking things apart and putting them back together.",
-  //       "Welcome, traveler. Come in out of the sand." ] },
-  //     ben: { title: "The Redeemed Portfolio", body: [
-  //       "After long years in the dark, a developer found the way back to the light, one honest commit at a time.",
-  //       "The past still weighs on every line, yet it taught what matters most: keep building, keep going.",
-  //       "Welcome, traveler. I'm glad you came." ] },
-  //   };
-  //   const d = INTRO[cur()];
-  //   const el = document.createElement("div");
-  //   el.id = "intro";
-  //   el.innerHTML =
-  //     '<div class="intro-start">A long time ago in a portfolio far, far away....</div>' +
-  //     '<div class="intro-stage"><div class="intro-crawl"><h2 class="star-wars">' + d.title + "</h2>" +
-  //     d.body.map((p) => "<p>" + p + "</p>").join("") + "</div></div>" +
-  //     '<button type="button" class="intro-skip">Skip ›</button>';
-  //   document.body.appendChild(el);
-
-  //   let closed = false;
-  //   const key = (e) => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") close(); };
-  //   function close() {
-  //     if (closed) return;
-  //     closed = true;
-  //     removeEventListener("keydown", key);
-  //     el.classList.add("out");
-  //     setTimeout(() => el.remove(), 700);
-  //   }
-  //   addEventListener("keydown", key);
-  //   el.addEventListener("click", close);
-  //   setTimeout(close, 24000);
-  // })();
-  /* ---------- 10. Toast saat Download CV ---------- */
-
-  /* ---------- 11. Swipe kiri/kanan untuk pindah halaman (layar sentuh) ---------- */
+  /* ---------- 9. Swipe kiri/kanan untuk pindah halaman (layar sentuh) ---------- */
   (() => {
     if (!matchMedia("(hover: none) and (pointer: coarse)").matches) return;
     const links = $$("#nav .nav-link");
@@ -422,7 +286,7 @@ function meteor() {
     const blocked = (el) => el.closest("input, textarea, select, dialog, [contenteditable]") || hscroll(el);
 
     addEventListener("touchstart", (e) => {
-      if (e.touches.length !== 1 || $("#intro") || document.querySelector("dialog[open]") || blocked(e.target)) { track = false; return; }
+      if (e.touches.length !== 1 || document.querySelector("dialog[open]") || blocked(e.target)) { track = false; return; }
       const t = e.touches[0];
       sx = t.clientX; sy = t.clientY; st = Date.now(); track = true;
     }, { passive: true });
@@ -438,13 +302,8 @@ function meteor() {
       links[next].click();                            // pakai navigasi yang sudah ada
     }, { passive: true });
 
-    // petunjuk sekali per sesi, setelah intro selesai
-    try { if (sessionStorage.getItem("swipeHint")) return; } catch (e) {}
-    const wait = setInterval(() => {
-      if ($("#intro")) return;
-      clearInterval(wait);
-      try { sessionStorage.setItem("swipeHint", "1"); } catch (e) {}
-      setTimeout(() => say("Swipe left or right to switch pages.", "Tip"), 1200);
-    }, 1000);
+    // petunjuk sekali per sesi
+    try { if (sessionStorage.getItem("swipeHint")) return; sessionStorage.setItem("swipeHint", "1"); } catch (e) {}
+    setTimeout(() => say("Swipe left or right to switch pages.", "Tip"), 2200);
   })();
 })();

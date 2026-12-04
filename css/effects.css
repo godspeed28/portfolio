@@ -1,18 +1,5 @@
 /* ===== effects.css: lightsaber nav, bintang berkedip, tema, & fitur extras.js ===== */
 
-/* ---------- 1. Warna mengikuti siapa yang bicara ----------
-   JS mengisi <body data-speaker="vader|luke|rey|ben">; --glow dipakai dialog (styles/starwars.css). */
-body[data-speaker="vader"] { --glow: var(--vader-rgb); }
-body[data-speaker="luke"]  { --glow: var(--luke-rgb); }
-body[data-speaker="rey"]   { --glow: var(--rey-rgb); }
-body[data-speaker="ben"]   { --glow: var(--ben-rgb); }
-
-/* Dua set percakapan: Vader/Luke untuk tema classic, Rey/Ben untuk tema sequel */
-html[data-theme="vader"] .line[data-set="sequel"],
-html[data-theme="luke"]  .line[data-set="sequel"],
-html[data-theme="rey"]   .line[data-set="classic"],
-html[data-theme="ben"]   .line[data-set="classic"] { display: none; }
-
 /* ---------- 2. Lightsaber di menu (desktop saja; di mobile pakai garis ::after bawaan) ---------- */
 .saber { display: none; }
 
@@ -128,9 +115,7 @@ html::after {
 .cursor-btn[aria-pressed="false"] { opacity: 0.45; color: var(--muted); border-color: var(--line); }
 html:not([data-theme="vader"]) .sfx-btn { display: none; }   /* tombol suara hanya untuk tema Vader */
 
-/* ---------- 6. Transisi ganti tema: sapuan lembut (--beam diisi JS) ---------- */
-/* ---------- 6. Transisi ganti tema: crossfade ---------- */
-/* Crossfade ganti tema (View Transitions) */
+/* ---------- 6. Transisi ganti tema: crossfade (View Transitions) ---------- */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.45s;
@@ -140,6 +125,8 @@ html:not([data-theme="vader"]) .sfx-btn { display: none; }   /* tombol suara han
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }
+/* Cadangan untuk browser tanpa View Transitions (elemen dibuat JS) */
+.theme-veil { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
 
 /* =====================================================================
    FITUR TAMBAHAN (dipakai oleh extras.js)
@@ -149,8 +136,8 @@ html:not([data-theme="vader"]) .sfx-btn { display: none; }   /* tombol suara han
 #horizon {
   position: fixed; left: 0; right: 0; bottom: 0; height: 36vh;
   z-index: -1; pointer-events: none;
+  animation: fogPulse 9s ease-in-out infinite;
 }
-html:is([data-theme="vader"], [data-theme="luke"]) #horizon { animation: fogPulse 9s ease-in-out infinite; }
 html[data-theme="vader"] #horizon {   /* kabut Death Star */
   background:
     radial-gradient(120% 90% at 50% 125%, rgba(229, 48, 63, 0.22), transparent 62%),
@@ -161,19 +148,6 @@ html[data-theme="luke"] #horizon {    /* kabut hutan hijau + cahaya lightsaber *
     radial-gradient(40% 70% at 30% 115%, rgba(61, 220, 74, 0.26), transparent 70%),
     radial-gradient(40% 70% at 72% 115%, rgba(61, 220, 74, 0.2), transparent 70%),
     linear-gradient(to top, rgba(20, 90, 35, 0.32), transparent 75%);
-}
-html[data-theme="rey"] #horizon {     /* bukit pasir Jakku */
-  background:
-    radial-gradient(ellipse 55% 42% at 18% 100%, rgba(120, 94, 50, 0.55) 0 99%, transparent 100%),
-    radial-gradient(ellipse 60% 34% at 62% 100%, rgba(96, 74, 38, 0.6) 0 99%, transparent 100%),
-    radial-gradient(ellipse 45% 26% at 95% 100%, rgba(140, 108, 58, 0.5) 0 99%, transparent 100%),
-    linear-gradient(to top, rgba(255, 190, 80, 0.16), transparent 75%);
-}
-html[data-theme="ben"] #horizon {     /* merah di kiri, biru di kanan */
-  background:
-    radial-gradient(60% 85% at 0% 100%, rgba(229, 48, 63, 0.2), transparent 70%),
-    radial-gradient(60% 85% at 100% 100%, rgba(79, 179, 217, 0.26), transparent 70%),
-    linear-gradient(to top, rgba(79, 179, 217, 0.1), transparent 70%);
 }
 @keyframes fogPulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
 
@@ -202,79 +176,4 @@ html[data-theme="ben"] #horizon {     /* merah di kiri, biru di kanan */
   75% { transform: translate(-4px, -2px) scale(var(--avatar-scale, 1)); }
 }
 
-/* ---------- Intro crawl ---------- */
-#intro {
-  position: fixed; inset: 0; z-index: 2147483100; background: #000; overflow: hidden;
-  cursor: pointer; transition: opacity 0.7s ease;
-}
-#intro.out { opacity: 0; pointer-events: none; }
-.intro-start {
-  position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center;
-  font-size: clamp(1.1rem, 3vw, 1.8rem); color: var(--accent);
-  opacity: 0; animation: introStart 3.6s ease forwards;
-}
-.intro-stage { position: absolute; inset: 0; perspective: 350px; overflow: hidden; }
-.intro-stage::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 38%; background: linear-gradient(#000 15%, transparent); pointer-events: none; }
-.intro-crawl {
-  position: absolute; top: 100%; left: 50%; width: min(86vw, 680px);
-  color: var(--accent); font: 700 clamp(1.05rem, 2.8vw, 1.65rem) / 1.5 Arial, sans-serif;
-  text-align: justify; transform-origin: 50% 100%;
-  transform: translateX(-50%) rotateX(25deg) translateY(0);
-  animation: introCrawl 20s linear 3.4s forwards;
-}
-.intro-crawl h2 { margin: 0 0 1.5rem; text-align: center; font-size: 1.5em; font-weight: normal; letter-spacing: 0.06em; text-transform: uppercase; }
-.intro-crawl p { margin: 0 0 1.3rem; }
-.intro-skip {
-  position: absolute; right: clamp(14px, 3vw, 28px); bottom: clamp(14px, 3vw, 28px);
-  padding: 0.5rem 1rem; border: 1px solid rgba(var(--accent-rgb), 0.7); border-radius: 999px;
-  background: rgba(0, 0, 0, 0.5); color: var(--accent); font: 700 0.85rem var(--body); cursor: pointer; z-index: 2;
-}
-@keyframes introStart { 0% { opacity: 0; } 18% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes introCrawl { to { transform: translateX(-50%) rotateX(25deg) translateY(-190vh); } }
-
-/* ---------- Tombol Download CV bergaya datapad hologram ---------- */
-.cv-pad {
-  position: relative; display: inline-flex; align-items: center; gap: 0.8rem;
-  min-height: 44px; padding: 0.55rem 1.2rem 0.55rem 0.85rem; overflow: hidden;
-  color: var(--accent);
-  border: 1px solid rgba(var(--accent-rgb), 0.55); border-radius: 6px;
-  background:
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px),
-    linear-gradient(135deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.04));
-  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.22), inset 0 0 14px rgba(var(--accent-rgb), 0.08);
-  transition: box-shadow 0.3s, transform 0.2s, border-color 0.3s;
-}
-/* siku sudut datapad */
-.cv-pad::before {
-  content: ""; position: absolute; inset: 3px; pointer-events: none;
-  --c: var(--accent);
-  background:
-    linear-gradient(var(--c), var(--c)) 0 0 / 9px 2px no-repeat,
-    linear-gradient(var(--c), var(--c)) 0 0 / 2px 9px no-repeat,
-    linear-gradient(var(--c), var(--c)) 100% 0 / 9px 2px no-repeat,
-    linear-gradient(var(--c), var(--c)) 100% 0 / 2px 9px no-repeat,
-    linear-gradient(var(--c), var(--c)) 0 100% / 9px 2px no-repeat,
-    linear-gradient(var(--c), var(--c)) 0 100% / 2px 9px no-repeat,
-    linear-gradient(var(--c), var(--c)) 100% 100% / 9px 2px no-repeat,
-    linear-gradient(var(--c), var(--c)) 100% 100% / 2px 9px no-repeat;
-  opacity: 0.8;
-}
-/* garis cahaya hologram yang lewat pelan */
-.cv-pad::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
-  background: linear-gradient(to right, transparent, rgba(var(--accent-rgb), 0.22), transparent);
-  transform: translateX(-120%); animation: cvSweep 4.5s ease-in-out infinite;
-}
-.cv-pad-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(var(--accent-rgb), 0.5); border-radius: 50%; background: rgba(var(--accent-rgb), 0.1); }
-.cv-pad-text { display: grid; line-height: 1.15; text-align: left; }
-.cv-pad-text small { font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.8; }
-.cv-pad-text strong { color: var(--text); font-size: 0.98rem; }
-.cv-pad:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.45), inset 0 0 18px rgba(var(--accent-rgb), 0.14); }
-.cv-pad:hover .cv-pad-icon svg { animation: cvDrop 0.7s ease-in-out infinite; }
-@keyframes cvSweep { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(320%); } }
-@keyframes cvDrop { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
-@media (max-width: 420px) { .actions .cv-pad { flex: 1 1 100%; justify-content: center; } }
-@media (hover: none) { .cv-pad:hover { transform: none; } }
-
 .status { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); }
-.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px 2px rgba(var(--accent-rgb), 0.7); animation: blink 1.6s ease-in-out infinite; }

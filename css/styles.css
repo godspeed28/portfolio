@@ -14,28 +14,12 @@
   --head: "Manrope", system-ui, sans-serif;
   --body: "Manrope", system-ui, sans-serif;
   --header-h: 64px;
-
-  /* Warna lightsaber tiap karakter (dialog, pembicara aktif) */
-  --red: #e5303f;
-  --vader-rgb: 229, 48, 63;
-  --luke: #3ddc4a;
-  --luke-rgb: 61, 220, 74;
-  --rey-rgb: 255, 210, 63;
-  --ben-rgb: 79, 179, 217;
 }
-/* Tema diganti lewat <html data-theme="vader|luke|rey|ben"> (vader = default di :root) */
+/* Tema diganti lewat <html data-theme="vader|luke"> (vader = default di :root) */
 html[data-theme="luke"] {
   --bg: #121715; --surface: #19211d; --thumb: #2d3a32; --saber-core: #a8bdac;
   --accent: #3ddc4a; --accent-rgb: 61, 220, 74; --on-accent: #06210a;
   --avatar-scale: 1.35;
-}
-html[data-theme="rey"] {
-  --bg: #17140e; --surface: #201b12; --thumb: #3a3322; --saber-core: #bdb08a;
-  --accent: #ffd23f; --accent-rgb: 255, 210, 63; --on-accent: #241b00;
-}
-html[data-theme="ben"] {
-  --bg: #101619; --surface: #172026; --thumb: #2b3a44; --saber-core: #a8b8c2;
-  --accent: #4fb3d9; --accent-rgb: 79, 179, 217; --on-accent: #04202b;
 }
 
 /* ===== Base ===== */
@@ -69,7 +53,7 @@ p { margin: 0; }
 .brand { font: 800 1.1rem var(--head); }
 
 nav ul { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
-.nav-link { display: block; padding: 0.4rem 0.85rem; color: var(--muted); border-radius: 8px; position: relative; transition: color 0.6s ease, text-shadow 0.6s ease; }
+.nav-link { display: flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem; color: var(--muted); border-radius: 8px; position: relative; transition: color 0.6s ease, text-shadow 0.6s ease; }
 .nav-link:hover { color: var(--text); }
 .nav-link.active { color: var(--accent); text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.45); }
 /* Garis lightsaber di bawah menu aktif (di desktop digantikan .saber, lihat effects.css) */
@@ -142,29 +126,15 @@ main > section.active.hero { padding-block: clamp(1rem, 4vh, 2.5rem); }
   border-radius: 12px;
   background: var(--surface);
   font: 1.05rem/1.5 "Cutive Mono", monospace;
-  /* transition: border-color 0.4s; */
 }
 .dialog .line { display: flex; gap: 0.75rem; min-height: 3em; align-items: flex-start; }
 .who { flex: 0 0 3.6rem; color: var(--accent) !important; }
 .actor__content--typing::after { content: "|"; margin-left: 2px; animation: blink 0.75s step-end infinite; }
 
-/* ===== Ikon per tema ===== */
+/* ===== Ikon lightsaber di hero ===== */
 .role-icon { flex: none; width: 56px; height: 56px; display: grid; place-items: center; }
-.role-icon > .ico { display: none; width: 100%; height: 100%; overflow: visible; }
-html[data-theme="vader"] .role-icon > .ico-luke,
-html[data-theme="luke"]  .role-icon > .ico-luke,
-html[data-theme="rey"]   .role-icon > .ico-luke,
-html[data-theme="ben"]   .role-icon > .ico-luke { display: block; }
-
-/* Death Star */
-.ds-spin { transform-box: fill-box; transform-origin: center; animation: ds-tilt 8s ease-in-out infinite; }
-.ds-laser { fill: #fff; filter: drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 6px var(--accent)); animation: ds-charge 2.4s ease-in-out infinite; }
-@keyframes ds-tilt   { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
-@keyframes ds-charge { 50% { filter: drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 12px var(--accent)); } }
-
-/* Lightsaber */
+.role-icon > .ico-luke { display: block; width: 21px; height: 100%; overflow: visible; }   /* proporsi 24:64 */
 .ico-luke { transform-origin: 50% 90%; animation: saber-sway 5s ease-in-out infinite; }
-.role-icon > .ico-luke { width: 21px; }   /* proporsi 24:64 */
 .saber-blade {
   fill: #fff;
   filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 10px var(--accent));
@@ -175,28 +145,10 @@ html[data-theme="ben"]   .role-icon > .ico-luke { display: block; }
 @keyframes saber-pulse  { 50% { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--accent)) drop-shadow(0 0 16px var(--accent)); } }
 @keyframes saber-sway   { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
 
-/* BB-8 */
-.ico-rey { animation: bb8-move 3s ease-in-out infinite alternate; }
-.bb8-body { transform-box: fill-box; transform-origin: center; animation: bb8-spin 3s ease-in-out infinite alternate; }
-.bb8-head { animation: bb8-bob 3s ease-in-out infinite alternate; }
-@keyframes bb8-move { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
-@keyframes bb8-spin { from { transform: rotate(-150deg); } to { transform: rotate(150deg); } }
-@keyframes bb8-bob  { from { transform: translateX(-1px) rotate(-3deg); } to { transform: translateX(1px) rotate(3deg); } }
-
-/* Holocron */
-.holo { animation: holo-float 3s ease-in-out infinite; }
-.holo-face  { fill: #10161c; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(var(--accent-rgb), 0.7)); }
-.holo-open  { fill: var(--accent); opacity: 0.9; filter: drop-shadow(0 0 5px var(--accent)); animation: holo-pulse 2s ease-in-out infinite; }
-.holo-lines { stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; opacity: 0.85; }
-.holo-beam  { fill: rgba(var(--accent-rgb), 0.35); filter: blur(1.5px); animation: holo-pulse 2s ease-in-out infinite; }
-@keyframes holo-float { 50% { transform: translateY(-3px); } }
-@keyframes holo-pulse { 50% { opacity: 0.45; } }
-
 /* ===== Skills: ikon + ring ===== */
 .skills { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 1rem; }
 .skill { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .skill h3 { font: 700 1.05rem var(--body); }
-.skill .bar { display: none; }
 .skill-icon { position: relative; width: 100px; height: 100px; }
 .skill-icon > img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -319,46 +271,19 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
   main > section.active { padding-right: 340px; }
 }
 
-/* ===== Transisi halaman ===== */
-/* Halaman baru masuk */
-/* ===== Transisi halaman (sederhana: fade) ===== */
-/* Halaman baru masuk */
-main > section.active.from-bottom,
-main > section.active.from-top { animation: fadeIn 0.3s ease both; }
-
+/* ===== Transisi halaman (fade) ===== */
+main > section.active.entering { animation: fadeIn 0.3s ease both; }
 /* Halaman lama keluar (salinan dari JS) */
-main > section.leaving { position: absolute; top: 0; left: 0; right: 0; margin-inline: auto; z-index: 1; pointer-events: none; }
-main > section.leaving.to-top,
-main > section.leaving.to-bottom { animation: fadeOut 0.2s ease forwards; }
-
-/* Elemen dalam halaman: tanpa animasi bertahap */
-.from-bottom .stg,
-.from-top .stg { animation: none; }
-
-/* Avatar: tanpa pantulan */
-#avatarFixed.kick { animation: none; }
+main > section.active.leaving { position: absolute; top: 0; left: 0; right: 0; margin-inline: auto; z-index: 1; pointer-events: none; animation: fadeOut 0.2s ease forwards; }
 
 /* ===== Keyframes ===== */
-@keyframes enter { from { opacity: 0; transform: translateY(16px) scale(0.98); filter: blur(4px); } }
+@keyframes enter { from { opacity: 0; } }
 @keyframes blink { 50% { opacity: 0.2; } }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
 @keyframes fadeIn  { from { opacity: 0; } }
 @keyframes fadeOut { to   { opacity: 0; } }
-@keyframes enter { from { opacity: 0; } }
-@keyframes stgIn {
-  from {
-    opacity: 0;
-    transform: translateY(calc((28px + var(--i, 0) * 10px) * var(--sg, 1))) scale(0.97);
-    filter: blur(8px);
-  }
-}
-@keyframes avatarKick {
-  from { opacity: 0; transform: translateY(calc(-50% + var(--ay, 60px))) rotate(var(--ar, 6deg)) scale(0.85); }
-}
 
 /* Catatan: aturan prefers-reduced-motion ada di responsive.css (paling bawah) */
-
-.nav-link { display: flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem; color: var(--muted); border-radius: 8px; position: relative; transition: color 0.6s ease, text-shadow 0.6s ease; }
 
 .nav-ico {
   flex: none;

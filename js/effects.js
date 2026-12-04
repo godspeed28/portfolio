@@ -65,14 +65,14 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
   obs.observe(pct, { childList: true, characterData: true, subtree: true });
 });
 
-/* ---------- Ganti tema: Vader / Luke / Rey / Ben ---------- */
+/* ---------- Ganti tema: Vader / Luke ---------- */
 (() => {
-  const THEMES = ["vader", "luke", ]; // "rey", "ben" bisa ditambahkan kalau mau
-  const COLORS = { vader: "#191414", luke: "#121715", rey: "#17140e", ben: "#101619" };
+  const THEMES = ["vader", "luke"];
+  const COLORS = { vader: "#191414", luke: "#121715" };
   const root = document.documentElement;
   const btn = document.getElementById("themeBtn");
   const label = btn && btn.querySelector(".theme-label");
-  const NAMES = { vader: "Vader", luke: "Luke", rey: "Rey", ben: "Ben" };
+  const NAMES = { vader: "Vader", luke: "Luke" };
   const swaps = document.querySelectorAll("img[data-vader]");   // avatar + logo header
   const meta = document.querySelector('meta[name="theme-color"]');
 
@@ -93,41 +93,39 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
     if (label) label.textContent = NAMES[t];
     if (meta) meta.content = COLORS[t];
     setImages(t);
-    if (window.startDialog) window.startDialog(window.dialogSetFor(t));   // ganti percakapan
     if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
   }
 
   apply(root.dataset.theme, false);
-  // Transisi: lightsaber menyapu layar kiri→kanan, tema berganti di balik sapuannya
-  const ACCENT = { vader: "229,48,63", luke: "61,220,74", rey: "255,210,63", ben: "79,179,217" };
   let busy = false;
 
- function wipe(next) {
-  busy = true;
+  function wipe(next) {
+    busy = true;
 
-  // Browser modern: crossfade halaman lama ke baru
-  if (document.startViewTransition) {
-    document.startViewTransition(() => apply(next, true))
-      .finished.finally(() => { busy = false; });
-    return;
+    // Browser modern: crossfade halaman lama ke baru
+    if (document.startViewTransition) {
+      document.startViewTransition(() => apply(next, true))
+        .finished.finally(() => { busy = false; });
+      return;
+    }
+
+    // Cadangan: fade veil
+    const DUR = 250;
+    const veil = document.createElement("div");
+    veil.className = "theme-veil";
+    veil.style.background = COLORS[next];
+    veil.style.opacity = "0";
+    document.body.append(veil);
+
+    veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR, easing: "ease", fill: "forwards" });
+    setTimeout(() => {
+      apply(next, true);
+      veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR, easing: "ease", fill: "forwards" })
+        .onfinish = () => { veil.remove(); busy = false; };
+    }, DUR);
   }
 
-  // Cadangan: fade veil
-  const DUR = 250;
-  const veil = document.createElement("div");
-  veil.className = "theme-veil";
-  veil.style.background = COLORS[next];
-  veil.style.opacity = "0";
-  document.body.append(veil);
-
-  veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR, easing: "ease", fill: "forwards" });
-  setTimeout(() => {
-    apply(next, true);
-    veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR, easing: "ease", fill: "forwards" })
-      .onfinish = () => { veil.remove(); busy = false; };
-  }, DUR);
-}
-  // klik = pindah ke tema berikutnya (Vader → Luke → Rey → Ben → Vader)
+  // klik = pindah ke tema berikutnya (Vader ⇄ Luke)
   if (btn) btn.addEventListener("click", () => {
     if (busy) return;
     const next = THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length];
@@ -137,7 +135,7 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
 
 
 /* ---------- Partikel latar per tema ----------
-   Vader: abu merah jatuh | Luke: bolt blaster hijau | Rey: pasir tertiup | Ben: percikan & kilat biru */
+   Vader: abu merah jatuh | Luke: bolt blaster hijau + debu melayang */
 (() => {
   if (reduceFx) return;
   const root = document.documentElement;
@@ -159,8 +157,8 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
   addEventListener("resize", size);
 
   const rand = (a, b) => a + Math.random() * (b - a);
-  const RGB = { vader: "229,48,63", luke: "61,220,74", rey: "255,210,63", ben: "79,179,217" };
-  const COUNT = { vader: 50, luke: 22, rey: 70, ben: 38 };
+  const RGB = { vader: "229,48,63", luke: "61,220,74" };
+  const COUNT = { vader: 50, luke: 22 };
 
   let theme = "vader", parts = [], fade = 0, t = 0;
 
@@ -169,27 +167,12 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
       p.x = rand(0, W); p.y = init ? rand(0, H) : -10;
       p.vx = rand(-6, 6); p.vy = rand(18, 45);
       p.r = rand(0.7, 2); p.a = rand(0.25, 0.7); p.ph = rand(0, 6.28);
-    } else if (theme === "rey") {                  // pasir tertiup angin
-      p.x = init ? rand(0, W) : -10; p.y = rand(0, H);
-      p.vx = rand(90, 220); p.vy = rand(-10, 30);
-      p.r = rand(0.5, 1.5); p.a = rand(0.2, 0.6); p.ph = rand(0, 6.28);
-      p.c = Math.random() < 0.6 ? "255,210,63" : "214,178,120";
-    } else if (theme === "luke") {
-      if (p.i < 4) {                               // bolt blaster (muncul sesekali)
-        p.kind = "bolt"; p.on = false; p.wait = init ? rand(0, 3) : rand(1.5, 4.5);
-      } else {                                     // debu hijau melayang
-        p.kind = "dust"; p.x = rand(0, W); p.y = init ? rand(0, H) : H + 10;
-        p.vx = rand(-5, 5); p.vy = -rand(6, 20);
-        p.r = rand(0.6, 1.5); p.a = rand(0.15, 0.4); p.ph = rand(0, 6.28);
-      }
-    } else if (theme === "ben") {
-      if (p.i < 2) {                               // kilat biru pendek
-        p.kind = "arc"; p.on = false; p.wait = init ? rand(1, 5) : rand(2.5, 6.5);
-      } else {                                     // percikan berkedip
-        p.kind = "spark"; p.x = rand(0, W); p.y = rand(0, H);
-        p.vx = rand(-15, 15); p.vy = -rand(8, 35);
-        p.r = rand(0.8, 1.8); p.life = rand(0.8, 2.2); p.age = init ? rand(0, p.life) : 0;
-      }
+    } else if (p.i < 4) {                          // luke: bolt blaster (muncul sesekali)
+      p.kind = "bolt"; p.on = false; p.wait = init ? rand(0, 3) : rand(1.5, 4.5);
+    } else {                                       // luke: debu hijau melayang
+      p.kind = "dust"; p.x = rand(0, W); p.y = init ? rand(0, H) : H + 10;
+      p.vx = rand(-5, 5); p.vy = -rand(6, 20);
+      p.r = rand(0.6, 1.5); p.a = rand(0.15, 0.4); p.ph = rand(0, 6.28);
     }
   }
 
@@ -206,9 +189,6 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
     if (theme === "vader") {
       p.x += p.vx * dt + Math.sin(t + p.ph) * 0.15; p.y += p.vy * dt;
       if (p.y > H + 10) spawn(p, false);
-    } else if (theme === "rey") {
-      p.x += p.vx * dt; p.y += p.vy * dt + Math.sin(t * 2 + p.ph) * 0.3;
-      if (p.x > W + 10) spawn(p, false);
     } else if (p.kind === "bolt") {
       if (!p.on) {
         p.wait -= dt;
@@ -222,25 +202,9 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
         p.x += p.vx * dt; p.y += p.vy * dt;
         if (p.x - p.len > W || p.y - p.len > H) { p.on = false; p.wait = rand(1.5, 4.5); }
       }
-    } else if (p.kind === "dust") {
+    } else {                                       // dust
       p.x += p.vx * dt; p.y += p.vy * dt;
       if (p.y < -10) spawn(p, false);
-    } else if (p.kind === "arc") {
-      if (!p.on) {
-        p.wait -= dt;
-        if (p.wait <= 0) {
-          p.on = true; p.age = 0; p.life = 0.28;
-          let x = rand(0, W), y = rand(0, H), a = rand(0, 6.28);
-          p.pts = [[x, y]];
-          for (let k = 0; k < 6; k++) { a += rand(-0.9, 0.9); x += Math.cos(a) * 18; y += Math.sin(a) * 18; p.pts.push([x, y]); }
-        }
-      } else {
-        p.age += dt;
-        if (p.age > p.life) { p.on = false; p.wait = rand(2.5, 6.5); }
-      }
-    } else if (p.kind === "spark") {
-      p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt;
-      if (p.age > p.life) spawn(p, false);
     }
   }
 
@@ -251,9 +215,6 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
       ctx.fillStyle = `rgba(${rgb},${a})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
       if (p.r > 1.4) { ctx.fillStyle = `rgba(${rgb},${a * 0.18})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3, 0, 6.283); ctx.fill(); }
-    } else if (theme === "rey") {
-      ctx.fillStyle = `rgba(${p.c},${p.a})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
     } else if (p.kind === "bolt" && p.on) {
       const n = Math.hypot(p.vx, p.vy), tx = p.x - (p.vx / n) * p.len, ty = p.y - (p.vy / n) * p.len;
       const g = ctx.createLinearGradient(tx, ty, p.x, p.y);
@@ -263,16 +224,6 @@ document.querySelectorAll(".skill .ring").forEach((ring) => {
       ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 6.283); ctx.fill();
     } else if (p.kind === "dust") {
       ctx.fillStyle = `rgba(${rgb},${p.a * (0.6 + 0.4 * Math.sin(t + p.ph))})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-    } else if (p.kind === "arc" && p.on) {
-      const a = 1 - p.age / p.life;
-      ctx.lineJoin = "round";
-      ctx.beginPath(); p.pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-      ctx.strokeStyle = `rgba(${rgb},${a * 0.35})`; ctx.lineWidth = 4; ctx.stroke();
-      ctx.strokeStyle = `rgba(220,245,255,${a * 0.9})`; ctx.lineWidth = 1.2; ctx.stroke();
-    } else if (p.kind === "spark") {
-      const a = Math.sin(Math.PI * (p.age / p.life)) * (0.5 + 0.5 * Math.random());
-      ctx.fillStyle = `rgba(${rgb},${a * 0.8})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
     }
   }

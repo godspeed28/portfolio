@@ -146,3 +146,17 @@
 @media (max-width: 767px) {
   html .sfx-btn { display: none; }
 }
+
+@media (max-width: 640px) {
+  .brand.star-wars {
+    display: inline-block;
+    line-height: 0.8;        /* merapatkan jarak antar baris */
+    letter-spacing: 0;       /* hapus spasi antar huruf kalau ada */
+    word-spacing: 0;
+    text-align: left;        /* WARS sejajar dengan STAR */
+    text-indent: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 1.1rem;       /* sesuaikan ukuran */
+  }
+}
