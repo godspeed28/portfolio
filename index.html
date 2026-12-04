@@ -1,44 +1,123 @@
 <!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>godspeed28</title>
-<meta name="description" content="Portofolio Albert, full stack developer: proyek, keahlian, dan GitHub.">
-<meta property="og:title" content="godspeed28 · Albert, Full Stack Developer">
-<meta property="og:description" content="Portofolio full stack developer: proyek, keahlian, dan GitHub.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://DOMAIN-KAMU/">
-<meta property="og:image" content="https://DOMAIN-KAMU/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1422">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-<div class="wrap">
- <header>
-  <a class="logo" href="#top">godspeed28</a>
-  <div class="hbar"><button class="tg" id="lg" aria-label="Ganti bahasa / Switch language">EN</button><button class="tg" id="tm" aria-label="Ganti tema / Switch theme">◐</button></div>
- </header>
- <main id="top">
-  <section>
-   <p class="eyebrow-h">// full stack developer</p>
-   <h1>Hai, saya <span>Albert</span></h1>
-   <p class="lead" data-t="lead">Full stack developer yang membuat aplikasi yang jelas dan berguna. Ketik atau pilih bagian di samping untuk melihat karya saya.</p>
-   <div class="row"><a class="btn" href="#contact" data-open="contact" data-t="contact">Hubungi saya</a><a class="btn alt" href="#cv" data-open="cv" data-t="cv">Unduh CV</a><a class="btn alt" href="https://github.com/godspeed28" target="_blank" rel="noreferrer">GitHub</a></div>
-  </section>
-  <div class="pal" role="search">
-   <div class="inp"><b aria-hidden="true">&gt;</b><input id="q" type="text" placeholder="projects, skills, experience…" aria-label="Cari bagian portofolio" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list"></div>
-   <ul id="list" role="listbox" aria-label="Bagian portofolio"></ul>
-   <p id="empty" data-t="empty">Tidak ada hasil. Coba “projects” atau “skills”.</p>
-   <p class="keys" data-t="keys">↑ ↓ pindah · Enter buka · Esc tutup · / cari</p>
-  </div>
- </main>
- <footer><span>© 2026 abekolin. All rights reserved.</span></footer>
-</div>
-<button id="shade" aria-label="Tutup panel" tabindex="-1"></button>
-<aside id="panel" aria-label="Detail" role="dialog"></aside>
-<script src="js/scripts.js" defer></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>godspeed28</title>
+    <meta
+      name="description"
+      content="Portofolio Albert, full stack developer: proyek, keahlian, dan GitHub."
+    />
+    <meta
+      property="og:title"
+      content="godspeed28 · Albert, Full Stack Developer"
+    />
+    <meta
+      property="og:description"
+      content="Portofolio full stack developer: proyek, keahlian, dan GitHub."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://DOMAIN-KAMU/" />
+    <meta property="og:image" content="https://DOMAIN-KAMU/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b1422" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="#top">godspeed28</a>
+        <div class="hbar">
+          <button
+            class="tg"
+            id="lg"
+            aria-label="Ganti bahasa / Switch language"
+          >
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              ></path>
+            </svg>
+            <span>EN</span>
+          </button>
+
+       <button class="tg" id="tm" aria-label="Ganti tema / Switch theme">
+  <svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="5"></circle>
+    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+  </svg>
+  <svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+        </div>
+      </header>
+      <main id="top">
+        <section>
+          <p class="eyebrow-h">// full stack developer</p>
+         <h1><span data-t="hi" style="color: inherit;">Hai, saya</span> <span>Albert</span></h1>
+          <p class="lead" data-t="lead">
+            Full stack developer yang membuat aplikasi yang jelas dan berguna.
+            Ketik atau pilih bagian di samping untuk melihat karya saya.
+          </p>
+          <div class="row">
+            <a class="btn" href="#contact" data-open="contact">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-10 6L2 7"></path>
+              </svg>
+              <span data-t="contact">Hubungi saya</span>
+            </a>
+
+            <a class="btn alt" href="#cv" data-open="cv">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M12 15V3"></path>
+              </svg>
+              <span data-t="cv">Unduh CV</span>
+            </a>
+          </div>
+        </section>
+        <div class="pal" role="search">
+          <div class="inp">
+            <b aria-hidden="true">&gt;</b
+            ><input
+              id="q"
+              type="text"
+              placeholder="projects, skills, experience…"
+              aria-label="Cari bagian portofolio"
+              autocomplete="off"
+              spellcheck="false"
+              role="combobox"
+              aria-expanded="true"
+              aria-controls="list"
+              aria-autocomplete="list"
+            />
+          </div>
+          <ul id="list" role="listbox" aria-label="Bagian portofolio"></ul>
+          <p id="empty" data-t="empty">
+            Tidak ada hasil. Coba “projects” atau “skills”.
+          </p>
+          <p class="keys" data-t="keys">
+            ↑ ↓ pindah · Enter buka · Esc tutup · / cari
+          </p>
+        </div>
+      </main>
+      <footer><span>© 2026 abekolin. All rights reserved.</span></footer>
+    </div>
+    <button id="shade" aria-label="Tutup panel" tabindex="-1"></button>
+    <aside id="panel" aria-label="Detail" role="dialog"></aside>
+    <script src="js/scripts.js" defer></script>
+  </body>
 </html>

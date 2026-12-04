@@ -119,3 +119,284 @@ main section>:nth-child(2){animation-delay:.08s}main section>:nth-child(3){anima
 }
 @media (max-height:520px){.lead,.keys{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* icon lang&theme */
+.tg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.tg .ico {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Default (tema terang): tampilkan bulan */
+#tm .sun { display: none; }
+#tm .moon { display: block; }
+
+/* Belum dipilih manual, ikuti pengaturan perangkat yang gelap: tampilkan matahari */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #tm .sun { display: block; }
+  :root:not([data-theme="light"]) #tm .moon { display: none; }
+}
+
+/* Dipilih manual lewat tombol */
+:root[data-theme="dark"] #tm .sun { display: block; }
+:root[data-theme="dark"] #tm .moon { display: none; }
+:root[data-theme="light"] #tm .sun { display: none; }
+:root[data-theme="light"] #tm .moon { display: block; }
+/* end icon lang&theme */
+
+/* btn-hero*/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn .ico {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* end btn-hero */
+
+/* about-img */
+.gh-av {
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.gh-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* crop otomatis, tidak gepeng */
+  object-position: center top; /* ubah ke "center" kalau wajah terpotong */
+  border-radius: 50%;
+  display: block;
+}
+
+.gh-av {
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.gh-av img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  background: var(--bg, #0b1422); /* untuk jaga-jaga kalau fotonya transparan */
+}
+/* end about-img */
+
+/* github chart */
+.gh-box {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+}
+.gh-img {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+  filter: invert(1) hue-rotate(180deg) saturate(1.4);
+}
+
+.gh-box .gh-leg {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: #8b949e;
+}
+
+.gh-box .gh-leg i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.gh-box .gh-leg i.l0 { background: #161b22; }
+.gh-box .gh-leg i.l1 { background: #0e4429; }
+.gh-box .gh-leg i.l2 { background: #006d32; }
+.gh-box .gh-leg i.l3 { background: #26a641; }
+.gh-box .gh-leg i.l4 { background: #39d353; }
+/* end github chart */
+
+/* salin-email icon */
+#cp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#cp .ico {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* end salin-email icon */
+
+/* dashed layout */
+
+/* 1. Kartu pencarian + bingkai putus-putus di luarnya */
+.pal {
+  position: relative;
+  border: 1px dashed var(--line);
+}
+.pal::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border: 1px dashed color-mix(in srgb, var(--accent2) 35%, transparent);
+  border-radius: 26px;
+  pointer-events: none;
+}
+
+/* 2. Garis penghubung dari teks hero ke kartu (desktop saja) */
+.pal::after {
+  content: "";
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  width: calc(clamp(24px, 5vw, 64px) - 10px);
+  border-top: 1px dashed color-mix(in srgb, var(--accent2) 55%, transparent);
+  pointer-events: none;
+}
+
+/* 3. Kotak input dan daftar menu */
+.inp {
+  border: 1px dashed var(--line);
+}
+.inp:focus-within {
+  border-style: solid;
+  border-color: var(--accent);
+}
+#list li {
+  position: relative;
+}
+#list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  border-bottom: 1px dashed var(--line);
+}
+#list li[aria-selected="true"]::after {
+  opacity: 0;
+}
+
+/* 4. Panel detail */
+ul.d,
+.projs {
+  border-top-style: dashed;
+}
+ul.d li,
+.proj {
+  border-bottom-style: dashed;
+}
+.chips span,
+.proj .links a,
+.acts a,
+.acts button {
+  border-style: dashed;
+}
+
+/* 5. Panel GitHub */
+.gh-repo,
+.gh-box,
+.gh-btn:not(.go) {
+  border-style: dashed;
+}
+
+/* 6. Header (opsional) */
+.status,
+.tg,
+.btn.alt {
+  border-style: dashed;
+}
+
+@media (max-width: 820px) {
+  .pal::after {
+    display: none;
+  }
+  .pal::before {
+    inset: -6px;
+    border-radius: 24px;
+  }
+}
+/* end dashed layout */
+
+/* dashed navbar */
+header {
+  position: relative;
+  border-bottom: 1px dashed var(--line);
+}
+
+/* titik penanda di ujung garis, seperti titik sambungan */
+
+/* logo diberi bingkai putus-putus */
+.logo {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 4px 12px;
+  transition: border-color 0.15s;
+}
+.logo:hover {
+  border-color: var(--accent);
+}
+
+/* footer mengikuti */
+footer {
+  border-top: 1px dashed var(--line);
+}
+/* end dashed navbar */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--line) 50%, transparent 0) calc(50% - 540px) 0 / 1px 10px repeat-y,
+    linear-gradient(to bottom, var(--line) 50%, transparent 0) calc(50% + 540px) 0 / 1px 10px repeat-y;
+  opacity: 0.6;
+}
+
+@media (max-width: 1160px) {
+  body::before { display: none; }
+}
