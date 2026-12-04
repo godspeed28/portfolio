@@ -113,7 +113,7 @@ main > section.active.hero { padding-block: clamp(1rem, 4vh, 2.5rem); }
 .section > .muted { max-width: 60ch; }
 
 /* ===== Hero ===== */
-.hero-text { margin-top: 40px; }
+.hero-text { margin-top: 20px; }
 .hero h1 { font-size: clamp(1.9rem, 5.2vw, 3.6rem); font-weight: 800; letter-spacing: 0.01em; }
 .role { display: flex; align-items: center; gap: 0.9rem; margin-block: 30px; font: 600 clamp(1.2rem, 3vw, 1.8rem) var(--head); line-height: 1; }
 .role-text { position: relative; display: inline-block; white-space: nowrap; color: #fff; }
@@ -123,7 +123,7 @@ main > section.active.hero { padding-block: clamp(1rem, 4vh, 2.5rem); }
 /* ===== Buttons & icon links ===== */
 .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.2rem; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); font: 700 0.95rem var(--body); cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.2s; }
 .btn:hover { border-color: var(--text); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); }
 .btn-primary:hover { border-color: var(--accent); filter: brightness(1.15); }
 .btn:disabled { opacity: 0.6; cursor: wait; }
 .icon-link { color: var(--muted); padding: 0.4rem; transition: color 0.2s, filter 0.2s; }
@@ -138,24 +138,23 @@ main > section.active.hero { padding-block: clamp(1rem, 4vh, 2.5rem); }
   margin-top: 30px;
   padding: 1.1rem 1.3rem;
   border: 1px solid var(--line);
-  /* warna garis kiri mengikuti pembicara (body[data-speaker] mengisi --glow) */
-  border-left: 3px solid rgb(var(--glow, var(--luke-rgb)));
+  border-left: 3px solid var(--accent);
   border-radius: 12px;
   background: var(--surface);
   font: 1.05rem/1.5 "Cutive Mono", monospace;
-  transition: border-color 0.4s;
+  /* transition: border-color 0.4s; */
 }
 .dialog .line { display: flex; gap: 0.75rem; min-height: 3em; align-items: flex-start; }
-.who { flex: 0 0 3.6rem; color: var(--muted); }
+.who { flex: 0 0 3.6rem; color: var(--accent) !important; }
 .actor__content--typing::after { content: "|"; margin-left: 2px; animation: blink 0.75s step-end infinite; }
 
 /* ===== Ikon per tema ===== */
 .role-icon { flex: none; width: 56px; height: 56px; display: grid; place-items: center; }
 .role-icon > .ico { display: none; width: 100%; height: 100%; overflow: visible; }
-html[data-theme="vader"] .role-icon > .ico-vader,
+html[data-theme="vader"] .role-icon > .ico-luke,
 html[data-theme="luke"]  .role-icon > .ico-luke,
-html[data-theme="rey"]   .role-icon > .ico-rey,
-html[data-theme="ben"]   .role-icon > .ico-ben { display: block; }
+html[data-theme="rey"]   .role-icon > .ico-luke,
+html[data-theme="ben"]   .role-icon > .ico-luke { display: block; }
 
 /* Death Star */
 .ds-spin { transform-box: fill-box; transform-origin: center; animation: ds-tilt 8s ease-in-out infinite; }
@@ -358,3 +357,44 @@ main > section.leaving.to-bottom { animation: fadeOut 0.2s ease forwards; }
 }
 
 /* Catatan: aturan prefers-reduced-motion ada di responsive.css (paling bawah) */
+
+.nav-link { display: flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem; color: var(--muted); border-radius: 8px; position: relative; transition: color 0.6s ease, text-shadow 0.6s ease; }
+
+.nav-ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+.hero-meta p { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+.hero-meta-ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ikon di status mengikuti warna tema */
+.status .btn-ico { stroke: var(--accent); }

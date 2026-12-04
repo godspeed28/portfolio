@@ -113,18 +113,6 @@ html {
   pointer-events: none;
   background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
 }
-.dialog::after {    /* garis cahaya yang lewat pelan; warna mengikuti pembicara */
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 40%;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgba(var(--glow, var(--luke-rgb)), 0.1), transparent);
-  transform: translateY(-100%);
-  animation: holo 6s ease-in-out infinite;
-}
 @keyframes holo {
   0%   { transform: translateY(-100%); }
   60%, 100% { transform: translateY(260%); }
@@ -132,7 +120,7 @@ html {
 
 /* Nama pembicara di dialog */
 .vader .who { color: var(--red); }
-.luke .who  { color: var(--luke);                text-shadow: 0 0 6px rgba(var(--luke-rgb), 0.8); }
+.luke .who  { color: var(--luke); }
 .rey .who   { color: rgb(var(--rey-rgb));        text-shadow: 0 0 6px rgba(var(--rey-rgb), 0.8); }
 .ben .who   { color: rgb(var(--ben-rgb));        text-shadow: 0 0 6px rgba(var(--ben-rgb), 0.8); }
 

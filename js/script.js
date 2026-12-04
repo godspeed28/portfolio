@@ -41,7 +41,7 @@ function hitungUmur(tanggalLahir) {
 }
 const ageEl = $("#age");
 ageEl.textContent = hitungUmur(ageEl.dataset.birthdate);
-$("#year").textContent = new Date().getFullYear();
+// $("#year").textContent = new Date().getFullYear();
 
 // ===== Skills: data dari Netlify function, dianimasikan sekali saat terlihat =====
 let langData = null;
