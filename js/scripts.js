@@ -917,7 +917,6 @@ function close() {
     cur = null;
     panel.classList.remove("open");
     shade.classList.remove("open");
-    q.focus({ preventScroll: true });
 }
 
 /* ============ EVENTS ============ */
