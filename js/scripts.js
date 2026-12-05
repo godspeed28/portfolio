@@ -134,19 +134,9 @@ var B = [
         id: "contact",
         name: "contact",
         title: "Contact",
+        form: true,
         sub: "Get in touch",
         desc: "Open to projects, internships and full-time roles. Reach out any time.",
-        items: [
-            "Email · albertog4taz28@gmail.com",
-            "WhatsApp · +62 812 3626 2924",
-            "Based in Indonesia",
-        ],
-        copy: "albertog4taz28@gmail.com",
-        acts: [
-            ["Email", "https://mail.google.com/mail/?view=cm&to=albertog4taz28@gmail.com"],
-            ["WhatsApp", "https://wa.me/6281236262924"],
-            //   ["LinkedIn", "https://www.linkedin.com/"],
-        ],
     },
     // {
     //     id: "cv",
@@ -179,6 +169,16 @@ var UI = {
         copy: "Salin email",
         copied: "Tersalin!",
         note: "Konten contoh. Ubah data di bagian atas script.",
+        fName: "Nama",
+        fEmail: "Email kamu",
+        fMsg: "Pesan",
+        fSend: "Kirim pesan",
+        fSending: "Mengirim…",
+        fOk: "Terkirim! Terima kasih, saya akan segera membalas.",
+        fErr: "Gagal mengirim. Coba lagi atau hubungi lewat email.",
+        fFill: "Lengkapi nama, email yang valid, dan pesan.",
+         fCaptcha: "Centang “Saya bukan robot” dulu.",
+    fCapErr: "reCAPTCHA gagal dimuat. Muat ulang halaman.",
     },
     en: {
         hi: "Hi, I’m",
@@ -196,6 +196,16 @@ var UI = {
         copy: "Copy email",
         copied: "Copied!",
         note: "Placeholder content. Edit the data at the top of the script.",
+        fName: "Name",
+        fEmail: "Your email",
+        fMsg: "Message",
+        fSend: "Send message",
+        fSending: "Sending…",
+        fOk: "Sent! Thank you, I’ll get back to you soon.",
+        fErr: "Could not send. Please try again or email me directly.",
+        fFill: "Please fill in your name, a valid email, and a message.",
+         fCaptcha: "Please tick “I’m not a robot” first.",
+    fCapErr: "reCAPTCHA failed to load. Please reload the page.",
     },
 };
 var ID = {
@@ -793,6 +803,127 @@ function loadContrib() {
         .catch(function () {});
 }
 
+/* ============ FORM KONTAK ============ */
+function formHtml() {
+    var t = UI[lang];
+    return (
+        '<form class="cf" id="cf" novalidate>' +
+        "<label>" + t.fName + '<input name="name" type="text" autocomplete="name" maxlength="80"></label>' +
+        "<label>" + t.fEmail + '<input name="email" type="email" autocomplete="email" maxlength="120"></label>' +
+        "<label>" + t.fMsg + '<textarea name="message" maxlength="2000"></textarea></label>' +
+        '<input class="cf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<div class="cf-captcha" id="cf-captcha"></div>'+
+        '<button class="btn" type="submit" id="cf-send">' + t.fSend + "</button>" +
+        '<p class="cf-msg" id="cf-msg" role="status"></p></form>'
+    );
+}
+var EJS = {
+    service: "service_qlgye0l",
+    template: "template_ctp166f",
+    key: "okyksMBrSIxlG56cy",
+};
+var RC = { site: "6LfxQEAuAAAAAF3FY3RRDdLnOHfLcnUjZGWocAvt" };
+
+var rcReady = null;
+function loadRecaptcha() {
+    if (rcReady) return rcReady;
+    rcReady = new Promise(function (resolve, reject) {
+        window.onRcLoad = resolve;
+        var s = document.createElement("script");
+        s.src = "https://www.google.com/recaptcha/api.js?onload=onRcLoad&render=explicit&hl=" + lang;
+        s.async = true;
+        s.defer = true;
+        s.onerror = function () {
+            rcReady = null;
+            reject();
+        };
+        document.head.appendChild(s);
+    });
+    return rcReady;
+}
+function rcTheme() {
+    var d = root.dataset.theme
+        ? root.dataset.theme == "dark"
+        : matchMedia("(prefers-color-scheme:dark)").matches;
+    return d ? "dark" : "light";
+}
+function initForm() {
+    var f = document.getElementById("cf"),
+        btn = document.getElementById("cf-send"),
+        out = document.getElementById("cf-msg"),
+        box = document.getElementById("cf-captcha"),
+        t = UI[lang],
+        wid = null;
+
+    loadRecaptcha()
+        .then(function () {
+            if (!document.body.contains(box)) return; /* panel sudah ditutup/digambar ulang */
+            wid = grecaptcha.render(box, { sitekey: RC.site, theme: rcTheme() });
+        })
+        .catch(function () {
+            out.textContent = t.fCapErr;
+        });
+
+    function done(text) {
+        out.textContent = text;
+        btn.disabled = false;
+        btn.textContent = t.fSend;
+        if (wid !== null) grecaptcha.reset(wid); /* token hanya berlaku sekali */
+    }
+
+    f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var d = new FormData(f);
+        if (d.get("_honey")) return; /* jebakan bot */
+        var name = d.get("name").trim(),
+            email = d.get("email").trim(),
+            msg = d.get("message").trim();
+        if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) {
+            out.textContent = t.fFill;
+            return;
+        }
+        var token = wid !== null ? grecaptcha.getResponse(wid) : "";
+        if (!token) {
+            out.textContent = t.fCaptcha;
+            return;
+        }
+        btn.disabled = true;
+        btn.textContent = t.fSending;
+        out.textContent = "";
+        fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                service_id: EJS.service,
+                template_id: EJS.template,
+                user_id: EJS.key,
+                template_params: {
+                    name: name,
+                    reply_to: email,
+                    message: msg,
+                    lang: lang.toUpperCase(),
+                    page: location.href,
+                    time: new Date().toLocaleString("id-ID"),
+                    "g-recaptcha-response": token,
+                },
+            }),
+        })
+            .then(function (r) {
+                return r.text().then(function (body) {
+                    if (r.ok) {
+                        f.reset();
+                        done(t.fOk);
+                    } else {
+                        done(t.fErr + " (" + body + ")");
+                    }
+                });
+            })
+            .catch(function (err) {
+                done(t.fErr + " (" + (err && err.message ? err.message : "network") + ")");
+            });
+    });
+}
+
 /* ============ ICONS ============ */
 var ICO_COPY =
     '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' +
@@ -803,6 +934,14 @@ var ICO_OK =
     '<path d="M20 6 9 17l-5-5"></path></svg>';
 
 /* ============ PANEL ============ */
+/* catat interaksi; aman dipanggil walau analitik tidak terpasang */
+function track(name) {
+    try {
+        if (window.umami && umami.track) umami.track(name);
+        else if (window.goatcounter && goatcounter.count)
+            goatcounter.count({ path: "event/" + name, title: name, event: true });
+    } catch (e) {}
+}
 function sel(id) {
     var b = B.filter(function (x) {
         return x.id == id;
@@ -845,6 +984,7 @@ function sel(id) {
                 })
                 .join("") +
             "</div>";
+    if (b.form) h += formHtml();
     if (b.items)
         h +=
             '<ul class="d">' +
@@ -867,6 +1007,7 @@ function sel(id) {
     panel.innerHTML = h;
     if (b.music) initMusic(b);
     if (b.gh) loadContrib();
+    if (b.form) initForm();
     panel.scrollTop = 0;
     panel.classList.add("open");
     shade.classList.add("open");
@@ -959,7 +1100,7 @@ function store(k, v) {
 document.addEventListener("keydown", function (e) {
     var t = e.target && e.target.tagName;
     if (
-        (e.key == "/" && t != "INPUT") ||
+        (e.key == "/" && t != "INPUT" && t != "TEXTAREA") ||
         ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() == "k")
     ) {
         e.preventDefault();
@@ -999,4 +1140,3 @@ draw();
 spCallback().then(function (ok) {
     if (ok) sel("music");
 });
-

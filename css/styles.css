@@ -288,3 +288,33 @@ main:has(#panel.open) > section{display:none}
   html[lang="id"] .x::before{content:"← kembali"}
   .x:hover{border-color:var(--accent);color:var(--text)}
 }
+
+/* contact form */
+.cf { display: grid; gap: 12px; margin-top: 24px; }
+.cf label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.cf input:not(.cf-hp),
+.cf textarea {
+  width: 100%;
+  font: 500 15px Manrope, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+}
+.cf textarea { min-height: 120px; resize: vertical; }
+.cf input:focus,
+.cf textarea:focus { border-style: solid; border-color: var(--accent); }
+.cf .btn { border: 0; cursor: pointer; font: inherit; font-weight: 800; justify-self: start; }
+.cf .btn:disabled { opacity: 0.6; cursor: wait; }
+.cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cf-msg { font-size: 14px; color: var(--muted); min-height: 1.4em; }
+/* end contact form */
+
+/* repcaptcha */
+.cf-captcha { min-height: 78px; transform-origin: 0 0; }
+@media (max-width: 360px) {
+  .cf-captcha { transform: scale(0.88); }
+}
+/* end recaptcha */
