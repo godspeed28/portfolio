@@ -397,3 +397,64 @@ main { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .st-frame{width:84px;height:84px}
 }
 /* end menu steam */
+
+/* ===== art: dashed orbit + gelombang ===== */
+.art{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.art :is(.o,.wv,.sh){fill:none;stroke:var(--accent2);stroke-linecap:round;vector-effect:non-scaling-stroke}
+.art .dot{fill:var(--accent2);opacity:.8}
+
+/* orbit */
+.orb{opacity:.5}
+.o{stroke-width:1;stroke-dasharray:3 9}
+.o2{stroke:var(--line);stroke-dasharray:10 8;stroke-width:1.2}
+.o3{stroke-dasharray:2 14}
+.o4{stroke:var(--line);stroke-dasharray:14 10}
+.orb :is(.o,.dot){transform-box:fill-box;transform-origin:center}
+.o1{animation:spin 60s linear infinite}
+.o2{animation:spin 90s linear infinite reverse}
+.o3{animation:spin 120s linear infinite}
+.o4{animation:spin 160s linear infinite reverse}
+/* @keyframes spin{to{transform:rotate(360deg)}} */
+
+/* gelombang mengalir */
+/* .wv{stroke-width:1.2;stroke-dasharray:8 10;opacity:.45;animation:wave 14s linear infinite}
+.w2{opacity:.3;animation-duration:20s;animation-direction:reverse}
+.w3{opacity:.2;animation-duration:28s}
+@keyframes wave{to{stroke-dashoffset:-360}} */
+
+/* bentuk melayang */
+.sh{stroke-width:1.2;stroke-dasharray:4 5;opacity:.5;
+  transform-box:fill-box;transform-origin:center;animation:float 11s ease-in-out infinite alternate}
+.f2{animation-duration:15s;animation-delay:-4s}
+.f3{animation-duration:13s;animation-delay:-7s}
+@keyframes float{
+  from{transform:translateY(0) rotate(0)}
+  to{transform:translateY(-22px) rotate(25deg)}
+}
+
+/* tema gelap: sedikit lebih terang */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .art{opacity:1}}
+:root[data-theme="light"] .art{opacity:.8}
+
+/* HP: ringankan */
+@media (max-width:820px){
+  .art .o4,.art .w3,.art .f3{display:none}
+  .art{opacity:.7}
+}
+
+/* tema star field */
+:root[data-theme="dark"] .wrap::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 90px 120px,#f0cf94,transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),
+    radial-gradient(1px 1px at 200px 180px,#fff,transparent);
+  background-size:240px 220px;
+  opacity: 0.3;
+  animation:twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.4}to{opacity:.3}}
+/* end tema star field */
+
