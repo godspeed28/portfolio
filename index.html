@@ -32,6 +32,7 @@
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
   </head>
   <body>
+    
     <div class="wrap">
       <header>
         <a class="logo" href="#top">godspeed28</a>
@@ -51,41 +52,47 @@
             <span>EN</span>
           </button>
 
-       <button class="tg" id="tm" aria-label="Ganti tema / Switch theme">
-  <svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="5"></circle>
-    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-  </svg>
-  <svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-</button>
+          <button class="tg" id="tm" aria-label="Ganti tema / Switch theme">
+            <svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path
+                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+              ></path>
+            </svg>
+            <svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
         </div>
       </header>
       <main id="top">
+         <aside id="panel" aria-label="Detail" role="dialog"></aside>
         <section>
           <p class="eyebrow-h">// full stack developer</p>
-         <h1><span data-t="hi" style="color: inherit;">Hai, saya</span> <span>Albert</span></h1>
+          <h1>
+            <span data-t="hi" style="color: inherit">Hai, saya</span>
+            <span>Albert</span>
+          </h1>
           <p class="lead" data-t="lead">
             Full stack developer yang membuat aplikasi yang jelas dan berguna.
             Ketik atau pilih bagian di samping untuk melihat karya saya.
           </p>
           <div class="row">
-            <a class="btn" href="#contact" data-open="contact">
+            <a class="btn btn-hero" style="h" href="#contact" data-open="contact">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                 <path d="m22 7-10 6L2 7"></path>
               </svg>
-              <span data-t="contact">Hubungi saya</span>
+              <span data-t="contact"></span>
             </a>
 
-            <a class="btn alt" href="#cv" data-open="cv">
+            <a class="btn btn-dashed btn-hero alt" href="#github" data-open="github">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <path d="m7 10 5 5 5-5"></path>
-                <path d="M12 15V3"></path>
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                ></path>
               </svg>
-              <span data-t="cv">Unduh CV</span>
+              <span data-t="github"></span>
             </a>
           </div>
         </section>

@@ -4,13 +4,13 @@ var B = [
     {
         id: "about",
         name: "about",
-        title: "Albert",
+        title: "Albert Kolin",
         sub: "About me",
-        desc: "I’m a full stack developer who builds clear, reliable web applications, from the interface to the database, that solve real problems.",
+        desc: "Hello! I'm 22 years old and originally from East Nusa Tenggara, Indonesia. I am currently an Informatics Engineering student with a strong interest in software development, particularly Full Stack Web Development. I focus on building modern, responsive, and scalable web applications, covering everything from frontend development to backend engineering. I enjoy exploring technologies such as Laravel, JavaScript, REST APIs, and MySQL to create well-structured, efficient, and practical digital solutions that address real-world problems. For me, every project is an opportunity to keep learning, improve my skills, and build technology that makes a positive impact.",
         items: [
-            "Albert · Full Stack Developer",
-            "Education: Dian Nuswantoro University",
-            "I build useful, easy-to-use digital products",
+            "Full Stack Developer",
+            "Dian Nuswantoro University",
+            "Bina Karya Catholic Vocational High School, Larantuka",
         ],
         acts: [
             ["Email", "https://mail.google.com/mail/?view=cm&to=albertog4taz28@gmail.com"],
@@ -65,18 +65,18 @@ var B = [
             ],
         ],
     },
-    {
-        id: "experience",
-        name: "experience",
-        title: "Experience",
-        sub: "Experience and collaboration",
-        desc: "Where I’ve worked and the teams I’ve been part of.",
-        items: [
-            "B.Sc. in Computer Science · Dian Nuswantoro University · 2023 – Present",
-            "Web Developer (Freelance) · Kata Software Indonesia · 2025 · Built company profile websites and APIs using Next.js, Laravel, and Filament",
-            "Web Developer (Intern) · DPMPTSP of Central Java Province · Oct – Nov 2026 · Developed a web-based Public Relations Information System using Laravel, Filament, and Livewire",
-        ],
-    },
+    // {
+    //     id: "experience",
+    //     name: "experience",
+    //     title: "Experience",
+    //     sub: "Experience and collaboration",
+    //     desc: "Where I’ve worked and the teams I’ve been part of.",
+    //     items: [
+    //         "B.Sc. in Computer Science · Dian Nuswantoro University · 2023 – Present",
+    //         "Web Developer (Freelance) · Kata Software Indonesia · 2025 · Built company profile websites and APIs using Next.js, Laravel, and Filament",
+    //         "Web Developer (Intern) · DPMPTSP of Central Java Province · Oct – Nov 2026 · Developed a web-based Public Relations Information System using Laravel, Filament, and Livewire",
+    //     ],
+    // },
     {
         id: "certificates",
         name: "certificates",
@@ -86,18 +86,6 @@ var B = [
         items: [
             "IBM Machine Learning Professional Certificate · IBM via Coursera · 6 Courses · 29 Nov 2025 · <a href='https://www.coursera.org/account/accomplishments/professional-cert/H6EQODYLBT5J' target='_blank' rel='noopener noreferrer'>Verify certificate →</a>",
             "Official IMPHNEN Membership Certificate · IMPHNEN Community, East Nusa Tenggara · 30 Nov 2026 · <a href='https://imphnen.dev/sertifikat/abe_kolin' target='_blank' rel='noopener noreferrer'>Verify certificate →</a>",
-        ],
-    },
-    {
-        id: "journey",
-        name: "journey",
-        title: "Journey",
-        sub: "My journey",
-        desc: "The path, interests, and mindset behind my work.",
-        items: [
-            "Learning by building, while cracking the whip so the AI works overtime",
-            "Exploring new tech, with AI as the horse and me as the coachman",
-            "Turning challenges into solutions, and blaming the AI when it fails",
         ],
     },
     {
@@ -160,17 +148,17 @@ var B = [
             //   ["LinkedIn", "https://www.linkedin.com/"],
         ],
     },
-    {
-        id: "cv",
-        name: "cv",
-        title: "CV",
-        sub: "Resume",
-        desc: "My resume with education, projects and experience.",
-        items: ["Format: PDF"],
-        acts: [["Open CV", "/files/cv-albert.pdf"]],
-    },
+    // {
+    //     id: "cv",
+    //     name: "cv",
+    //     title: "CV",
+    //     sub: "Resume",
+    //     desc: "My resume with education, projects and experience.",
+    //     items: ["Format: PDF"],
+    //     acts: [["Open CV", "/files/cv-albert.pdf"]],
+    // },
 ];
-var PHOTO = "img/abekolin.jpg"; /* tempel foto sebagai data:image/... untuk mengganti huruf A */
+var PHOTO = "img/abekolin-3.jpg"; /* tempel foto sebagai data:image/... untuk mengganti huruf A */
 var PHOTO_GIT = "img/github.jpg"; /* tempel foto sebagai data:image/... untuk mengganti huruf A di panel GitHub */
 var root = document.documentElement,
     lang = "id";
@@ -182,7 +170,7 @@ var UI = {
         all: "Semua",
         hideAll: "Tutup",
         contact: "Hubungi saya",
-        cv: "Unduh CV",
+        github: "GitHub",
         empty: "Tidak ada hasil. Coba “projects” atau “skills”.",
         keys: "↑ ↓ pindah · Enter buka · Esc tutup · / cari",
         bio: "Full stack developer · membangun aplikasi yang jelas dan berguna.",
@@ -199,7 +187,7 @@ var UI = {
         all: "All",
         hideAll: "Hide",
         contact: "Contact me",
-        cv: "Download CV",
+        github: "GitHub",
         empty: "No match. Try “projects” or “skills”.",
         keys: "↑ ↓ move · Enter open · Esc close · / search",
         bio: "Full stack developer · building clear, useful applications.",
@@ -213,11 +201,11 @@ var UI = {
 var ID = {
     about: {
         sub: "Tentang saya",
-        desc: "Saya full stack developer yang membuat aplikasi web yang jelas dan andal, dari tampilan hingga database, untuk menyelesaikan masalah nyata.",
+        desc: "Halo! Saya berusia 22 tahun dan berasal dari Nusa Tenggara Timur (NTT). Saat ini, saya merupakan mahasiswa Teknik Informatika yang memiliki minat besar dalam bidang pengembangan perangkat lunak, khususnya Full Stack Web Development. Saya berfokus membangun aplikasi web modern, responsif, dan scalable, mulai dari pengembangan frontend hingga backend. Saya senang mengeksplorasi teknologi seperti Laravel, JavaScript, REST API, dan MySQL untuk menciptakan solusi digital yang terstruktur, efisien, dan bermanfaat dalam menyelesaikan permasalahan nyata. Bagi saya, setiap proyek adalah kesempatan untuk terus belajar, mengembangkan kemampuan, dan menciptakan teknologi yang memberikan dampak positif.",
         items: [
-            "Albert · Full Stack Developer",
-            "Pendidikan: Universitas Dian Nuswantoro",
-            "Saya membuat produk digital yang berguna dan mudah dipakai",
+            "Full Stack Developer",
+            "Universitas Dian Nuswantoro",
+            "SMK Swasta Katolik Bina Karya Larantuka",
         ],
     },
     skills: {
@@ -233,30 +221,21 @@ var ID = {
             "Portal berita PTSP Jawa Tengah berbasis web serta dashboard admin untuk agenda, arsip media, dan penerbitan berita.",
         ],
     },
-    experience: {
-        sub: "Pengalaman dan kolaborasi",
-        desc: "Tempat saya bekerja dan tim yang pernah saya ikuti.",
-        items: [
-            "S.Kom. Teknik Informatika · Universitas Dian Nuswantoro · 2023 – Sekarang",
-            "Web Developer (Freelance) · Kata Software Indonesia · 2025 · Membangun website company profile dan API menggunakan Next.js, Laravel, dan Filament",
-            "Web Developer (Magang) · DPMPTSP Provinsi Jawa Tengah · Okt – Nov 2026 · Mengembangkan Sistem Informasi Humas PTSP berbasis web menggunakan Laravel, Filament, dan Livewire",
-        ],
-    },
+    // experience: {
+    //     sub: "Pengalaman dan kolaborasi",
+    //     desc: "Tempat saya bekerja dan tim yang pernah saya ikuti.",
+    //     items: [
+    //         "S.Kom. Teknik Informatika · Universitas Dian Nuswantoro · 2023 – Sekarang",
+    //         "Web Developer (Freelance) · Kata Software Indonesia · 2025 · Membangun website company profile dan API menggunakan Next.js, Laravel, dan Filament",
+    //         "Web Developer (Magang) · DPMPTSP Provinsi Jawa Tengah · Okt – Nov 2026 · Mengembangkan Sistem Informasi Humas PTSP berbasis web menggunakan Laravel, Filament, dan Livewire",
+    //     ],
+    // },
     certificates: {
         sub: "Sertifikat dan pencapaian",
         desc: "Kursus, sertifikasi, dan penghargaan.",
         items: [
             'IBM Machine Learning Professional Certificate · IBM via Coursera · 6 Kursus · 29 Nov 2025 · <a href="https://www.coursera.org/account/accomplishments/professional-cert/H6EQODYLBT5J" target="_blank" rel="noopener noreferrer">Verifikasi sertifikat →</a>',
             'Sertifikat Resmi Anggota IMPHNEN · Komunitas IMPHNEN, Nusa Tenggara Timur · 30 Nov 2026 · <a href="https://imphnen.dev/sertifikat/abe_kolin" target="_blank" rel="noopener noreferrer">Verifikasi sertifikat →</a>',
-        ],
-    },
-    journey: {
-        sub: "Perjalanan saya",
-        desc: "Jalan, minat, dan pola pikir di balik karya saya.",
-        items: [
-            "Belajar dengan membangun, sambil memecut AI supaya ikut lembur",
-            "Menjelajahi teknologi baru, dengan AI sebagai kuda dan saya sebagai kusirnya",
-            "Mengubah tantangan menjadi solusi, kalau gagal ya AI yang disalahkan",
         ],
     },
     music: {
@@ -275,12 +254,12 @@ var ID = {
             "Berdomisili di Indonesia",
         ],
     },
-    cv: {
-        sub: "Resume",
-        desc: "Resume saya berisi pendidikan, proyek, dan pengalaman.",
-        items: ["Format: PDF"],
-        acts: [["Buka CV", "/files/cv-albert.pdf"]],
-    },
+    // cv: {
+    //     sub: "Resume",
+    //     desc: "Resume saya berisi pendidikan, proyek, dan pengalaman.",
+    //     items: ["Format: PDF"],
+    //     acts: [["Buka CV", "/files/cv-albert.pdf"]],
+    // },
 };
 function g(b, k) {
     var o = ID[b.id];
@@ -467,7 +446,7 @@ function musicHtml(b) {
         '<p id="sp-count">Albert</p></div></div>' +
         '<div class="sp-ctl"><button class="sp-play" id="sp-pp" aria-label="Play">▶</button>' +
         '<button class="sp-login" id="sp-login">' +
-        (lang == "id" ? "Login Spotify Premium (lagu penuh)" : "Log in with Spotify Premium (full songs)") +
+        (lang == "id" ? "Login Spotify Premium (durasi penuh)" : "Log in with Spotify Premium (full duration)") +
         "</button></div>" +
         '<ul class="sp-list" id="sp-list"><li class="sp-msg">' +
         (lang == "id" ? "Memuat lagu…" : "Loading songs…") + "</li></ul>" +
@@ -1020,3 +999,4 @@ draw();
 spCallback().then(function (ok) {
     if (ok) sel("music");
 });
+
