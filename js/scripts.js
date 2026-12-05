@@ -131,6 +131,15 @@ var B = [
         ],
     },
     {
+        id: "steam",
+        name: "steam",
+        title: "Steam",
+        steam: true,
+        api: "https://steam-proxy.albertog4taz28.workers.dev/",
+        sub: "Games and activity",
+        desc: "What I’ve been playing lately.",
+    },
+    {
         id: "contact",
         name: "contact",
         title: "Contact",
@@ -177,8 +186,22 @@ var UI = {
         fOk: "Terkirim! Terima kasih, saya akan segera membalas.",
         fErr: "Gagal mengirim. Coba lagi atau hubungi lewat email.",
         fFill: "Lengkapi nama, email yang valid, dan pesan.",
-         fCaptcha: "Centang “Saya bukan robot” dulu.",
-    fCapErr: "reCAPTCHA gagal dimuat. Muat ulang halaman.",
+        fCaptcha: "Centang “Saya bukan robot” dulu.",
+        fCapErr: "reCAPTCHA gagal dimuat. Muat ulang halaman.",
+        stLoad: "Memuat data Steam…",
+        stErr: "Data Steam belum bisa dimuat.",
+        stPlaying: "Sedang bermain:",
+        stOnline: "Online",
+        stOffline: "Offline",
+        stNone: "Belum ada game yang dimainkan dua minggu terakhir.",
+        stH2w: "jam / 2 minggu",
+        stTotal: "jam total",
+        stOpen: "Buka profil Steam",
+        stGames: "game",
+        stHours: "jam bermain",
+        stActivity: "Aktivitas Terbaru",
+        stOnRecord: "jam tercatat",
+        stTop: "Paling banyak dimainkan",
     },
     en: {
         hi: "Hi, I’m",
@@ -204,8 +227,22 @@ var UI = {
         fOk: "Sent! Thank you, I’ll get back to you soon.",
         fErr: "Could not send. Please try again or email me directly.",
         fFill: "Please fill in your name, a valid email, and a message.",
-         fCaptcha: "Please tick “I’m not a robot” first.",
-    fCapErr: "reCAPTCHA failed to load. Please reload the page.",
+        fCaptcha: "Please tick “I’m not a robot” first.",
+        fCapErr: "reCAPTCHA failed to load. Please reload the page.",
+        stLoad: "Loading Steam data…",
+        stErr: "Couldn’t load Steam data right now.",
+        stPlaying: "Now playing:",
+        stOnline: "Online",
+        stOffline: "Offline",
+        stNone: "No games played in the last two weeks.",
+        stH2w: "h / 2 weeks",
+        stTotal: "h total",
+        stOpen: "Open Steam profile",
+        stGames: "games",
+        stHours: "hours played",
+        stActivity: "Recent Activity",
+        stOnRecord: "hrs on record",
+        stTop: "Most played",
     },
 };
 var ID = {
@@ -254,6 +291,10 @@ var ID = {
     github: {
         sub: "Profil dan repositori",
         rd: ["", "", "", "Repo untuk Mata Kuliah Pemrograman Berorientasi Objek"],
+    },
+    steam: {
+        sub: "Game dan aktivitas",
+        desc: "Game yang belakangan saya mainkan.",
     },
     contact: {
         sub: "Hubungi saya",
@@ -803,6 +844,106 @@ function loadContrib() {
         .catch(function () {});
 }
 
+/* ============ STEAM PANEL ============ */
+function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+}
+function stHdr(id) {
+    return "https://cdn.cloudflare.steamstatic.com/steam/apps/" + (+id || 0) + "/header.jpg";
+}
+function stNum(n) {
+    return (Number(n) || 0).toLocaleString(lang == "id" ? "id-ID" : "en-US");
+}
+function stHtml() {
+    return (
+        '<div class="p-top"><button class="x" id="xb" aria-label="Tutup panel">×</button></div>' +
+        '<div id="st-body"><p class="st-msg">' + UI[lang].stLoad + "</p></div>"
+    );
+}
+function loadSteam(b) {
+    var box = document.getElementById("st-body"),
+        t = UI[lang];
+    if (!box) return;
+
+    function show(d) {
+        if (!document.body.contains(box)) return; /* panel sudah ditutup */
+        var av = /^https:\/\//.test(d.avatar || "") ? d.avatar : "",
+            link = /^https:\/\/steamcommunity\.com\//.test(d.url || "") ? d.url : "",
+            on = d.game || d.state > 0,
+            cls = d.game ? "ingame" : on ? "online" : "offline",
+            status = d.game ? t.stPlaying + " " + esc(d.game) : on ? t.stOnline : t.stOffline,
+            recent = d.games || [],
+            lib = (d.library || []).filter(function (x) { return x.total > 0; }).slice(0, 8),
+            h2w = Math.round(recent.reduce(function (s, x) { return s + (Number(x.h2w) || 0); }, 0) * 10) / 10;
+
+        var actHtml = recent
+            .map(function (x) {
+                return (
+                    '<div class="st-act"><img class="st-cap" src="' + stHdr(x.id) +
+                    '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
+                    '<div class="st-ai"><b>' + esc(x.name) + "</b><span>" +
+                    stNum(x.total) + " " + t.stOnRecord + "</span><small>" +
+                    (Number(x.h2w) || 0) + " " + t.stH2w + "</small></div></div>"
+                );
+            })
+            .join("");
+
+        var rows = lib
+            .map(function (x) {
+                return (
+                    '<li class="st-row">' +
+                    (/^https:\/\//.test(x.icon || "")
+                        ? '<img class="st-ic" src="' + esc(x.icon) + '" alt="" loading="lazy">'
+                        : '<span class="st-ic"></span>') +
+                    '<span class="st-t">' + esc(x.name) + "</span>" +
+                    '<span class="st-d">' + stNum(x.total) + (lang == "id" ? " jam" : " hrs") + "</span></li>"
+                );
+            })
+            .join("");
+
+        box.innerHTML =
+            '<div class="st-top"><div class="st-frame ' + cls + '">' +
+            (av ? '<img src="' + esc(av) + '" alt="">' : "") + "</div>" +
+            '<div class="st-id"><div class="st-name">' + esc(d.name) + "</div>" +
+            '<div class="st-status ' + cls + '">' + status + "</div>" +
+            (link ? '<a class="st-btn" href="' + esc(link) + '" target="_blank" rel="noreferrer">' + t.stOpen + "</a>" : "") +
+            "</div></div>" +
+            '<div class="st-stats"><div><b>' + stNum(d.totalGames) + "</b><span>" + t.stGames + "</span></div>" +
+            "<div><b>" + stNum(d.totalHours) + "</b><span>" + t.stHours + "</span></div></div>" +
+            '<div class="st-sec"><div class="st-sh"><span>' + t.stActivity + "</span><em>" +
+            h2w + " " + t.stH2w + "</em></div>" +
+            (actHtml || '<p class="st-msg">' + t.stNone + "</p>") + "</div>" +
+            (rows ? '<div class="st-sec"><div class="st-sh"><span>' + t.stTop + '</span></div><ul class="st-list">' + rows + "</ul></div>" : "");
+    }
+
+    try {
+        var c = JSON.parse(localStorage.getItem("stCache2") || "null");
+        if (c && Date.now() - c.t < 600000) return show(c.d); /* cache 10 menit */
+    } catch (e) {}
+
+    fetch(b.api)
+        .then(function (r) {
+            if (!r.ok) throw 0;
+            return r.json();
+        })
+        .then(function (d) {
+            try {
+                var slim = Object.assign({}, d, {
+                    library: (d.library || []).slice(0, 8).map(function (x) {
+                        return { id: x.id, name: x.name, icon: x.icon, total: x.total };
+                    }),
+                });
+                localStorage.setItem("stCache2", JSON.stringify({ t: Date.now(), d: slim }));
+            } catch (e) {}
+            show(d);
+        })
+        .catch(function () {
+            if (document.body.contains(box)) box.innerHTML = '<p class="st-msg">' + t.stErr + "</p>";
+        });
+}
+
 /* ============ FORM KONTAK ============ */
 function formHtml() {
     var t = UI[lang];
@@ -812,7 +953,7 @@ function formHtml() {
         "<label>" + t.fEmail + '<input name="email" type="email" autocomplete="email" maxlength="120"></label>' +
         "<label>" + t.fMsg + '<textarea name="message" maxlength="2000"></textarea></label>' +
         '<input class="cf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-        '<div class="cf-captcha" id="cf-captcha"></div>'+
+        '<div class="cf-captcha" id="cf-captcha"></div>' +
         '<button class="btn" type="submit" id="cf-send">' + t.fSend + "</button>" +
         '<p class="cf-msg" id="cf-msg" role="status"></p></form>'
     );
@@ -841,6 +982,20 @@ function loadRecaptcha() {
     });
     return rcReady;
 }
+/* widget reCAPTCHA lebarnya tetap 304px: perkecil kalau kotaknya lebih sempit */
+function fitCaptcha(box) {
+    var w = box.clientWidth,
+        el = box.firstElementChild;
+    if (!el) return;
+    var s = w > 0 && w < 304 ? w / 304 : 1;
+    el.style.transformOrigin = "0 0";
+    el.style.transform = s < 1 ? "scale(" + s + ")" : "";
+    box.style.height = s < 1 ? Math.ceil(78 * s) + "px" : "";
+}
+window.addEventListener("resize", function () {
+    var b = document.getElementById("cf-captcha");
+    if (b) fitCaptcha(b);
+});
 function rcTheme() {
     var d = root.dataset.theme
         ? root.dataset.theme == "dark"
@@ -859,6 +1014,7 @@ function initForm() {
         .then(function () {
             if (!document.body.contains(box)) return; /* panel sudah ditutup/digambar ulang */
             wid = grecaptcha.render(box, { sitekey: RC.site, theme: rcTheme() });
+            fitCaptcha(box);
         })
         .catch(function () {
             out.textContent = t.fCapErr;
@@ -958,6 +1114,7 @@ function sel(id) {
         '</h2><p class="desc">' + g(b, "desc") + "</p>";
     if (b.gh) h = ghHtml(b);
     if (b.music) h = musicHtml(b);
+    if (b.steam) h = stHtml();
     if (b.skills)
         h +=
             '<div class="chips">' +
@@ -1004,10 +1161,12 @@ function sel(id) {
             '<div class="acts"><button id="cp">' + ICO_COPY + "<span>" +
             UI[lang].copy + "</span></button></div>";
     panel.classList.toggle("gh", !!b.gh);
+    panel.classList.toggle("steam", !!b.steam);
     panel.innerHTML = h;
     if (b.music) initMusic(b);
     if (b.gh) loadContrib();
     if (b.form) initForm();
+    if (b.steam) loadSteam(b);
     panel.scrollTop = 0;
     panel.classList.add("open");
     shade.classList.add("open");
