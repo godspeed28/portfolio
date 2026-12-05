@@ -13,10 +13,7 @@ var B = [
             "I build useful, easy-to-use digital products",
         ],
         acts: [
-            [
-                "Email",
-                "https://mail.google.com/mail/?view=cm&to=albertog4taz28@gmail.com",
-            ],
+            ["Email", "https://mail.google.com/mail/?view=cm&to=albertog4taz28@gmail.com"],
             ["GitHub", "https://github.com/godspeed28"],
         ],
     },
@@ -27,20 +24,9 @@ var B = [
         sub: "Skills and technologies",
         desc: "The languages, frameworks, and tools I work with.",
         skills: [
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "Tailwind CSS",
-            "Bootstrap",
-            "Next.js",
-            "React",
-            "Node.js",
-            "PHP",
-            "Laravel",
-            "CodeIgniter",
-            "Filament",
-            "MySQL",
-            "Git",
+            "HTML", "CSS", "JavaScript", "Tailwind CSS", "Bootstrap",
+            "Next.js", "React", "Node.js", "PHP", "Laravel",
+            "CodeIgniter", "Filament", "MySQL", "Git",
         ],
     },
     {
@@ -109,9 +95,34 @@ var B = [
         sub: "My journey",
         desc: "The path, interests, and mindset behind my work.",
         items: [
-             "Learning by building, while cracking the whip so the AI works overtime",
-        "Exploring new tech, with AI as the horse and me as the coachman",
-        "Turning challenges into solutions, and blaming the AI when it fails",
+            "Learning by building, while cracking the whip so the AI works overtime",
+            "Exploring new tech, with AI as the horse and me as the coachman",
+            "Turning challenges into solutions, and blaming the AI when it fails",
+        ],
+    },
+    {
+        id: "music",
+        name: "music",
+        title: "blue hour",
+        sub: "What I listen",
+        desc: "",
+        music: true,
+        /* Format: "Judul | Artis utama" */
+        tracks: [
+            "Whispers of Your Death | Counterparts",
+            "Saturn | SZA",
+            "Best Part | Daniel Caesar",
+            "Sailor Song | Gigi Perez",
+            "back to friends | sombr",
+            "Goodbye Summer | Eastcape",
+            "Tarot | .Feast",
+            "Popies Lane Memory | Slank",
+            "My Heart | Paramore",
+            "No.1 Party Anthem | Arctic Monkeys",
+            "Kiss It Better | Rihanna",
+            "circus | Altare.alt",
+            "into you | Altare.alt",
+            "Sanctuary | Joji",
         ],
     },
     {
@@ -123,40 +134,10 @@ var B = [
         user: "godspeed28",
         desc: "",
         repos: [
-            [
-                "portfolio",
-                "",
-                "JavaScript",
-                "#f1e05a",
-                // "#4f5d95",
-                5,
-                1,
-            ],
-            [
-                "javascript",
-                "",
-                "JavaScript",
-                "#f1e05a",
-                4,
-                1,
-            ],
-            [
-                "php",
-                "",
-                "PHP",
-                // "#58a6ff",
-                "#4f5d95",
-                4,
-                1,
-            ],
-            [
-                "pbo",
-                "Repository for Object-Oriented Programming Course",
-                "Java",
-                "#b07219",
-                4,
-                1,
-            ],
+            ["portfolio", "", "JavaScript", "#f1e05a", 5, 1],
+            ["javascript", "", "JavaScript", "#f1e05a", 4, 1],
+            ["php", "", "PHP", "#4f5d95", 4, 1],
+            ["pbo", "Repository for Object-Oriented Programming Course", "Java", "#b07219", 4, 1],
         ],
     },
     {
@@ -194,7 +175,10 @@ var root = document.documentElement,
 var UI = {
     id: {
         hi: "Hi, saya",
-        lead: "Full stack developer yang membuat aplikasi yang jelas dan berguna. Ketik atau pilih bagian di samping untuk melihat karya saya.",
+        lead: "Full stack developer yang membuat aplikasi yang jelas dan berguna. Ketik untuk mencari bagian, atau pilih saran di bawah.",
+        ph: "Cari: projects, skills…",
+        all: "Semua",
+        hideAll: "Tutup",
         contact: "Hubungi saya",
         cv: "Unduh CV",
         empty: "Tidak ada hasil. Coba “projects” atau “skills”.",
@@ -208,7 +192,10 @@ var UI = {
     },
     en: {
         hi: "Hi, I’m",
-        lead: "A full stack developer who builds clear, useful applications. Type or pick a section to see my work.",
+        lead: "A full stack developer who builds clear, useful applications. Type to search a section, or pick a suggestion below.",
+        ph: "Search: projects, skills…",
+        all: "All",
+        hideAll: "Hide",
         contact: "Contact me",
         cv: "Download CV",
         empty: "No match. Try “projects” or “skills”.",
@@ -239,7 +226,7 @@ var ID = {
         sub: "Proyek pilihan",
         desc: "Beberapa hal yang pernah saya buat.",
         pd: [
-            "Kompany profile website dan API untuk KATA Software Indonesia.",
+            "Website company profile dan API untuk KATA Software Indonesia.",
             "Sistem laundry pickup dan delivery dengan situs pelanggan dan dashboard admin.",
             "Portal berita PTSP Jawa Tengah berbasis web serta dashboard admin untuk agenda, arsip media, dan penerbitan berita.",
         ],
@@ -261,23 +248,21 @@ var ID = {
             'Sertifikat Resmi Anggota IMPHNEN · Komunitas IMPHNEN, Nusa Tenggara Timur · 30 Nov 2026 · <a href="https://imphnen.dev/sertifikat/abe_kolin" target="_blank" rel="noopener noreferrer">Verifikasi sertifikat →</a>',
         ],
     },
-   journey: {
-    sub: "Perjalanan saya",
-    desc: "Jalan, minat, dan pola pikir di balik karya saya.",
-    items: [
-        "Belajar dengan membangun, sambil memecut AI supaya ikut lembur",
-        "Menjelajahi teknologi baru, dengan AI sebagai kuda dan saya sebagai kusirnya",
-        "Mengubah tantangan menjadi solusi, kalau gagal ya AI yang disalahkan",
-    ],
-},
+    journey: {
+        sub: "Perjalanan saya",
+        desc: "Jalan, minat, dan pola pikir di balik karya saya.",
+        items: [
+            "Belajar dengan membangun, sambil memecut AI supaya ikut lembur",
+            "Menjelajahi teknologi baru, dengan AI sebagai kuda dan saya sebagai kusirnya",
+            "Mengubah tantangan menjadi solusi, kalau gagal ya AI yang disalahkan",
+        ],
+    },
+    music: {
+        sub: "Apa yang saya dengarkan",
+    },
     github: {
         sub: "Profil dan repositori",
-        rd: [
-            "",
-            "",
-            "",
-            "Repo untuk Mata Kuliah Pemrograman Berorientasi Objek",
-        ],
+        rd: ["", "", "", "Repo untuk Mata Kuliah Pemrograman Berorientasi Objek"],
     },
     contact: {
         sub: "Hubungi saya",
@@ -302,7 +287,6 @@ function g(b, k) {
 function avIn() {
     return PHOTO ? '<img src="' + PHOTO + '" alt="Albert">' : "A";
 }
-
 function avInGit() {
     return PHOTO_GIT ? '<img src="' + PHOTO_GIT + '" alt="Albert">' : "A";
 }
@@ -312,105 +296,507 @@ var panel = document.getElementById("panel"),
     list = document.getElementById("list"),
     empty = document.getElementById("empty"),
     cur = null,
-    shown = B.slice(),
+    shown = [] /* menu kosong saat halaman dibuka */,
     act = 0;
+
+/* ============ TOMBOL "SEMUA MENU" ============ */
+var all = false;
+var allBtn = document.createElement("button");
+allBtn.type = "button";
+allBtn.className = "tg";
+allBtn.id = "all";
+q.parentNode.appendChild(allBtn);
+allBtn.addEventListener("click", function () {
+    all = !all;
+    q.value = "";
+    filter();
+    q.focus({ preventScroll: true });
+});
+
 function draw() {
     list.innerHTML = shown
         .map(function (b, i) {
             return (
-                '<li role="option" id="o-' +
-                b.id +
-                '" data-id="' +
-                b.id +
-                '" aria-selected="' +
-                (i == act) +
-                '"><span class="n">' +
-                b.name +
-                '</span><span class="s">' +
-                g(b, "sub") +
-                "</span></li>"
+                '<li role="option" id="o-' + b.id + '" data-id="' + b.id +
+                '" aria-selected="' + (i == act) + '"><span class="n">' +
+                b.name + '</span><span class="s">' + g(b, "sub") + "</span></li>"
             );
         })
         .join("");
-    empty.style.display = shown.length ? "none" : "block";
-    q.setAttribute(
-        "aria-activedescendant",
-        shown[act] ? "o-" + shown[act].id : "",
-    );
+    var typed = q.value.trim().length > 0;
+    var showing = all && !typed;
+    allBtn.textContent = UI[lang][showing ? "hideAll" : "all"];
+    allBtn.setAttribute("aria-expanded", showing);
+    list.style.display = shown.length ? "" : "none";
+    empty.style.display = typed && !shown.length ? "block" : "none";
+    q.setAttribute("aria-activedescendant", shown[act] ? "o-" + shown[act].id : "");
+    var on = list.querySelector('[aria-selected="true"]');
+    if (on) on.scrollIntoView({ block: "nearest" });
 }
 function filter() {
     var t = q.value.trim().toLowerCase();
-    shown = B.filter(function (b) {
-        return (
-            !t || b.name.indexOf(t) > -1 || g(b, "sub").toLowerCase().indexOf(t) > -1
-        );
-    });
+    shown = t
+        ? B.filter(function (b) {
+              return b.name.indexOf(t) > -1 || g(b, "sub").toLowerCase().indexOf(t) > -1;
+          })
+        : all
+          ? B.slice()
+          : [];
     act = 0;
     draw();
 }
-function ghHtml(b) {
-    var s = 7,
-        gr = "",
-        i;
-    for (i = 0; i < 154; i++) {
-        s = (s * 9301 + 49297) % 233280;
-        var r = s / 233280;
-        gr +=
-            '<i class="l' +
-            (r < 0.35 ? 0 : r < 0.6 ? 1 : r < 0.8 ? 2 : r < 0.93 ? 3 : 4) +
-            '" style="animation-delay:' +
-            Math.floor(i / 7) * 30 +
-            'ms"></i>';
+
+/* ============ MUSIC (Spotify look) ============ */
+function spFmt(s) {
+    return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+}
+function spStop() {
+    clearInterval(window.spT);
+    if (window.spA) {
+        window.spA.pause();
+        window.spA = null;
     }
+}
+
+/* --- Pencarian lagu: buang versi slowed/sped up, cocokkan artis --- */
+var SP_BAD = /slowed|sped|speed up|reverb|nightcore|8d audio/i;
+
+function spParse(s) {
+    var p = s.split("|");
+    return { t: p[0].trim(), a: (p[1] || "").trim() };
+}
+function spPick(items, a, name, artist) {
+    var good = items.filter(function (x) {
+        return !SP_BAD.test(name(x));
+    });
+    if (!a) return good[0] || null;
+    return (
+        good.filter(function (x) {
+            return artist(x).toLowerCase().indexOf(a.toLowerCase()) > -1;
+        })[0] || null
+    );
+}
+
+/* --- Spotify login (PKCE) --- */
+var SP_ID = "921ce8ecc1c64aa6904740d91c22ec93";
+var SP_REDIR = location.origin + location.pathname;
+var SP_SCOPE =
+    "streaming user-read-email user-read-private user-modify-playback-state user-read-playback-state";
+
+function b64(buf) {
+    return btoa(String.fromCharCode.apply(null, new Uint8Array(buf)))
+        .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+async function spLogin() {
+    var v = b64(crypto.getRandomValues(new Uint8Array(32)));
+    localStorage.setItem("spVer", v);
+    var c = b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)));
+    location.href =
+        "https://accounts.spotify.com/authorize?" +
+        new URLSearchParams({
+            client_id: SP_ID,
+            response_type: "code",
+            redirect_uri: SP_REDIR,
+            scope: SP_SCOPE,
+            code_challenge_method: "S256",
+            code_challenge: c,
+        });
+}
+function spSave(d) {
+    localStorage.setItem(
+        "spTok",
+        JSON.stringify({
+            at: d.access_token,
+            rt: d.refresh_token || JSON.parse(localStorage.getItem("spTok") || "{}").rt,
+            exp: Date.now() + d.expires_in * 1000,
+        }),
+    );
+}
+async function spToken() {
+    var t = JSON.parse(localStorage.getItem("spTok") || "null");
+    if (!t) return null;
+    if (Date.now() < t.exp - 60000) return t.at;
+    var r = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+            grant_type: "refresh_token",
+            refresh_token: t.rt,
+            client_id: SP_ID,
+        }),
+    });
+    var d = await r.json();
+    if (!d.access_token) {
+        localStorage.removeItem("spTok");
+        return null;
+    }
+    spSave(d);
+    return d.access_token;
+}
+async function spCallback() {
+    var c = new URLSearchParams(location.search).get("code");
+    if (!c) return false;
+    var r = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+            grant_type: "authorization_code",
+            code: c,
+            redirect_uri: SP_REDIR,
+            client_id: SP_ID,
+            code_verifier: localStorage.getItem("spVer") || "",
+        }),
+    });
+    var d = await r.json();
+    history.replaceState(null, "", location.pathname);
+    if (d.access_token) {
+        spSave(d);
+        return true;
+    }
+    return false;
+}
+
+function musicHtml(b) {
+    return (
+        '<div class="p-top"><button class="x" id="xb" aria-label="Tutup panel">×</button></div>' +
+        '<div class="sp">' +
+        '<div class="sp-head"><div class="sp-cover" id="sp-cover">♪</div><div>' +
+        "<small>" + g(b, "sub") + "</small><h2>" + b.title + "</h2>" +
+        '<p id="sp-count">Albert</p></div></div>' +
+        '<div class="sp-ctl"><button class="sp-play" id="sp-pp" aria-label="Play">▶</button>' +
+        '<button class="sp-login" id="sp-login">' +
+        (lang == "id" ? "Login Spotify Premium (lagu penuh)" : "Log in with Spotify Premium (full songs)") +
+        "</button></div>" +
+        '<ul class="sp-list" id="sp-list"><li class="sp-msg">' +
+        (lang == "id" ? "Memuat lagu…" : "Loading songs…") + "</li></ul>" +
+        '<div class="sp-bar" id="sp-bar"><div class="sp-now"><b id="sp-nt">–</b><small id="sp-na"></small></div>' +
+        '<div class="sp-prog"><span id="sp-c">0:00</span><div class="sp-track" id="sp-tr"><i id="sp-f"></i></div><span id="sp-e">0:30</span></div></div>' +
+        "</div>"
+    );
+}
+
+/* --- Preview 30 detik (iTunes) untuk semua pengunjung --- */
+function initMusic(b) {
+    spStop();
+    document.getElementById("sp-login").addEventListener("click", spLogin);
+    if (localStorage.getItem("spTok")) {
+        document.getElementById("sp-login").style.display = "none";
+        return initMusicFull(b);
+    }
+    var audio = new Audio(),
+        data = [],
+        idx = -1,
+        list = document.getElementById("sp-list"),
+        pp = document.getElementById("sp-pp");
+    window.spA = audio;
+
+    function get(s) {
+        var p = spParse(s);
+        return fetch(
+            "https://itunes.apple.com/search?media=music&entity=song&limit=15&term=" +
+                encodeURIComponent(p.t + " " + p.a),
+        )
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                var ok = (d.results || []).filter(function (x) { return x.previewUrl; });
+                return spPick(
+                    ok,
+                    p.a,
+                    function (x) { return x.trackName; },
+                    function (x) { return x.artistName; },
+                );
+            })
+            .catch(function () { return null; });
+    }
+    function paint() {
+        var rows = list.querySelectorAll(".sp-row");
+        rows.forEach(function (r, i) {
+            r.classList.toggle("on", i == idx);
+            r.classList.toggle("pl", i == idx && !audio.paused);
+        });
+        pp.textContent = audio.paused ? "▶" : "❚❚";
+    }
+    function play(i) {
+        idx = i;
+        var t = data[i];
+        audio.src = t.previewUrl;
+        audio.play().catch(function () {});
+        document.getElementById("sp-nt").textContent = t.trackName;
+        document.getElementById("sp-na").textContent = t.artistName;
+        document.getElementById("sp-bar").classList.add("show");
+        paint();
+    }
+
+    Promise.all(b.tracks.map(get)).then(function (res) {
+        if (window.spA !== audio) return; /* panel sudah ditutup */
+        data = res.filter(Boolean);
+        if (!data.length) {
+            list.innerHTML =
+                '<li class="sp-msg">' +
+                (lang == "id" ? "Lagu gagal dimuat." : "Could not load songs.") + "</li>";
+            return;
+        }
+        document.getElementById("sp-count").textContent =
+            "Albert · " + data.length + (lang == "id" ? " lagu" : " songs");
+        document.getElementById("sp-cover").innerHTML =
+            '<img src="' + data[0].artworkUrl100.replace("100x100", "300x300") + '" alt="">';
+        list.innerHTML = data
+            .map(function (t, i) {
+                return (
+                    '<li class="sp-row" data-i="' + i + '">' +
+                    '<span class="sp-n">' + (i + 1) + "</span>" +
+                    '<span class="sp-ic"><img src="' + t.artworkUrl100 + '" alt="" loading="lazy"></span>' +
+                    '<span class="sp-t"><b>' + t.trackName + "</b><small>" + t.artistName + "</small></span>" +
+                    '<span class="sp-d">0:30</span>' +
+                    '<a class="sp-l" href="' + t.trackViewUrl + '" target="_blank" rel="noreferrer" aria-label="Apple Music">↗</a>' +
+                    "</li>"
+                );
+            })
+            .join("");
+    });
+
+    list.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        var li = e.target.closest(".sp-row");
+        if (!li) return;
+        var i = +li.dataset.i;
+        if (i == idx) {
+            audio.paused ? audio.play() : audio.pause();
+        } else play(i);
+    });
+    pp.addEventListener("click", function () {
+        if (!data.length) return;
+        if (idx < 0) play(0);
+        else audio.paused ? audio.play() : audio.pause();
+    });
+    document.getElementById("sp-tr").addEventListener("click", function (e) {
+        if (idx < 0 || !audio.duration) return;
+        var r = this.getBoundingClientRect();
+        audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+    });
+    audio.addEventListener("timeupdate", function () {
+        if (!audio.duration) return;
+        document.getElementById("sp-c").textContent = spFmt(Math.floor(audio.currentTime));
+        document.getElementById("sp-f").style.width =
+            (audio.currentTime / audio.duration) * 100 + "%";
+    });
+    audio.addEventListener("play", paint);
+    audio.addEventListener("pause", paint);
+    audio.addEventListener("ended", function () {
+        play((idx + 1) % data.length);
+    });
+}
+
+/* --- Lagu penuh (Spotify Web Playback SDK, Premium) --- */
+function initMusicFull(b) {
+    var me = {
+            pause: function () {
+                if (player) player.disconnect();
+            },
+        },
+        list = document.getElementById("sp-list"),
+        pp = document.getElementById("sp-pp"),
+        data = [],
+        idx = -1,
+        dev = null,
+        player = null,
+        paused = true,
+        pos = 0,
+        dur = 0,
+        last = 0;
+    window.spA = me;
+
+    function api(path, opt) {
+        return spToken().then(function (t) {
+            opt = opt || {};
+            opt.headers = { Authorization: "Bearer " + t, "Content-Type": "application/json" };
+            return fetch("https://api.spotify.com/v1" + path, opt);
+        });
+    }
+    function msg(t) {
+        list.innerHTML = '<li class="sp-msg">' + t + "</li>";
+    }
+    function paint() {
+        list.querySelectorAll(".sp-row").forEach(function (r, i) {
+            r.classList.toggle("on", i == idx);
+            r.classList.toggle("pl", i == idx && !paused);
+        });
+        pp.textContent = paused ? "▶" : "❚❚";
+        if (idx < 0 || !data[idx]) return;
+        document.getElementById("sp-nt").textContent = data[idx].name;
+        document.getElementById("sp-na").textContent = data[idx].artist;
+        document.getElementById("sp-e").textContent = spFmt(Math.floor(dur / 1000));
+        document.getElementById("sp-bar").classList.add("show");
+    }
+    function play(i) {
+        if (!dev) return;
+        player.activateElement();
+        api("/me/player/play?device_id=" + dev, {
+            method: "PUT",
+            body: JSON.stringify({
+                uris: data.map(function (t) { return t.uri; }),
+                offset: { position: i },
+            }),
+        });
+    }
+
+    Promise.all(
+        b.tracks.map(function (s) {
+            var p = spParse(s);
+            var query = "track:" + p.t + (p.a ? " artist:" + p.a : "");
+            return api("/search?type=track&limit=10&q=" + encodeURIComponent(query))
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    var t =
+                        d.tracks &&
+                        spPick(
+                            d.tracks.items,
+                            p.a,
+                            function (x) { return x.name; },
+                            function (x) {
+                                return x.artists.map(function (a) { return a.name; }).join(" ");
+                            },
+                        );
+                    return (
+                        t && {
+                            uri: t.uri,
+                            name: t.name,
+                            artist: t.artists[0].name,
+                            img: t.album.images[t.album.images.length - 1].url,
+                            big: t.album.images[0].url,
+                            ms: t.duration_ms,
+                            url: t.external_urls.spotify,
+                        }
+                    );
+                })
+                .catch(function () { return null; });
+        }),
+    ).then(function (res) {
+        if (window.spA !== me) return;
+        data = res.filter(Boolean);
+        if (!data.length) {
+            msg(
+                lang == "id"
+                    ? "Login kedaluwarsa atau akun belum didaftarkan."
+                    : "Session expired or account not allowlisted.",
+            );
+            localStorage.removeItem("spTok");
+            return;
+        }
+        document.getElementById("sp-count").textContent =
+            "Albert · " + data.length + (lang == "id" ? " lagu" : " songs");
+        document.getElementById("sp-cover").innerHTML =
+            '<img src="' + data[0].big + '" alt="">';
+        list.innerHTML = data
+            .map(function (t, i) {
+                return (
+                    '<li class="sp-row" data-i="' + i + '"><span class="sp-n">' + (i + 1) + "</span>" +
+                    '<span class="sp-ic"><img src="' + t.img + '" alt="" loading="lazy"></span>' +
+                    '<span class="sp-t"><b>' + t.name + "</b><small>" + t.artist + "</small></span>" +
+                    '<span class="sp-d">' + spFmt(Math.round(t.ms / 1000)) + "</span>" +
+                    '<a class="sp-l" href="' + t.url + '" target="_blank" rel="noreferrer" aria-label="Spotify">↗</a></li>'
+                );
+            })
+            .join("");
+    });
+
+    var s = document.createElement("script");
+    function boot() {
+        player = new Spotify.Player({
+            name: "Albert Portfolio",
+            getOAuthToken: function (cb) { spToken().then(cb); },
+            volume: 0.8,
+        });
+        player.addListener("ready", function (e) { dev = e.device_id; });
+        player.addListener("account_error", function () {
+            msg(lang == "id" ? "Akun ini bukan Premium." : "This account is not Premium.");
+        });
+        player.addListener("authentication_error", function () {
+            localStorage.removeItem("spTok");
+            msg("Login gagal, coba lagi.");
+        });
+        player.addListener("player_state_changed", function (st) {
+            if (!st) return;
+            paused = st.paused;
+            pos = st.position;
+            dur = st.duration;
+            last = Date.now();
+            var u = st.track_window.current_track.uri;
+            idx = data.findIndex(function (t) { return t.uri == u; });
+            paint();
+        });
+        player.connect();
+    }
+    if (window.Spotify) boot();
+    else {
+        window.onSpotifyWebPlaybackSDKReady = boot;
+        s.src = "https://sdk.scdn.co/spotify-player.js";
+        document.body.appendChild(s);
+    }
+
+    window.spT = setInterval(function () {
+        if (!dur) return;
+        var p = paused ? pos : pos + (Date.now() - last);
+        document.getElementById("sp-c").textContent = spFmt(Math.floor(p / 1000));
+        document.getElementById("sp-f").style.width = Math.min(100, (p / dur) * 100) + "%";
+    }, 500);
+
+    list.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        var li = e.target.closest(".sp-row");
+        if (!li) return;
+        var i = +li.dataset.i;
+        if (i == idx) {
+            player.activateElement();
+            player.togglePlay();
+        } else play(i);
+    });
+    pp.addEventListener("click", function () {
+        if (!data.length || !dev) return;
+        if (idx < 0) play(0);
+        else {
+            player.activateElement();
+            player.togglePlay();
+        }
+    });
+    document.getElementById("sp-tr").addEventListener("click", function (e) {
+        if (idx < 0 || !dur) return;
+        var r = this.getBoundingClientRect();
+        player.seek(((e.clientX - r.left) / r.width) * dur);
+    });
+}
+
+/* ============ GITHUB PANEL ============ */
+function ghHtml(b) {
     var u = "https://github.com/" + b.user;
     var rp = b.repos
         .map(function (p, j) {
             return (
-                '<article class="gh-repo"><div class="gh-rt"><a href="' +
-                u +
-                "/" +
-                p[0] +
-                '" target="_blank" rel="noreferrer">' +
-                p[0] +
+                '<article class="gh-repo"><div class="gh-rt"><a href="' + u + "/" + p[0] +
+                '" target="_blank" rel="noreferrer">' + p[0] +
                 '</a><span class="gh-pub">Public</span></div><p>' +
                 (lang == "id" ? ID.github.rd[j] : p[1]) +
-                '</p><div class="gh-rm"><span><i class="gh-dot" style="background:' +
-                p[3] +
-                '"></i>' +
-                p[2] +
-                "</span><span>★ " +
-                p[4] +
-                // "</span><span>⑂ " +
-                // p[5] +
-                "</span></div></article>"
+                '</p><div class="gh-rm"><span><i class="gh-dot" style="background:' + p[3] +
+                '"></i>' + p[2] + "</span><span>★ " + p[4] + "</span></div></article>"
             );
         })
         .join("");
     return (
         '<div class="p-top"><button class="x" id="xb" aria-label="Tutup panel">×</button></div>' +
-        '<div class="gh-head"><div class="gh-av">' +
-        avInGit() +
-        '</div><div><div class="gh-name">Alberto</div><div class="gh-user">' +
-        b.user +
+        '<div class="gh-head"><div class="gh-av">' + avInGit() +
+        '</div><div><div class="gh-name">Alberto</div><div class="gh-user">' + b.user +
         "</div></div></div>" +
-        '<p class="gh-bio">' +
-        // UI[lang].bio +
-        "</p>" +
-        '<a class="gh-btn" href="' +
-        u +
-        '" target="_blank" rel="noreferrer">Follow</a>' +
+        '<p class="gh-bio"></p>' +
+        '<a class="gh-btn" href="' + u + '" target="_blank" rel="noreferrer">Follow</a>' +
         '<div class="gh-stats"><span><b>33</b> repositories</span><span><b>14</b> followers</span><span><b>21</b> following</span></div>' +
-        '<h3 class="gh-h">Pinned</h3><div class="gh-repos">' +
-        rp +
-        "</div>" +
-        '<h3 class="gh-h">' + '<p class="gh-total" id="gh-total"></p>' + '</h3>' +
+        '<h3 class="gh-h">Pinned</h3><div class="gh-repos">' + rp + "</div>" +
+        '<h3 class="gh-h"><p class="gh-total" id="gh-total"></p></h3>' +
         '<div class="gh-box">' +
         '<img class="gh-img" src="https://ghchart.rshah.org/39d353/godspeed28" alt="GitHub contributions" loading="lazy">' +
         '<div class="gh-leg"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div>' +
-        '</div>' +
+        "</div>" +
         '<a class="gh-btn go" style="margin-top:20px" href="' + u + '" target="_blank" rel="noreferrer">' +
-        UI[lang].open +
-        "</a>"
+        UI[lang].open + "</a>"
     );
 }
 function loadContrib() {
@@ -423,48 +809,39 @@ function loadContrib() {
             var n = d.total && d.total[y];
             el.textContent = n != null ? n + " contributions in " + y : "";
         })
-        .catch(function () { });
+        .catch(function () {});
 }
+
+/* ============ ICONS ============ */
 var ICO_COPY =
     '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' +
     '<rect x="9" y="9" width="13" height="13" rx="2"></rect>' +
     '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 var ICO_OK =
     '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' +
-    '<path d="M20 6 9 17l-5-5"></path></svg>'; var ICO_COPY =
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' +
-        '<rect x="9" y="9" width="13" height="13" rx="2"></rect>' +
-        '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
-var ICO_OK =
-    '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' +
     '<path d="M20 6 9 17l-5-5"></path></svg>';
+
+/* ============ PANEL ============ */
 function sel(id) {
     var b = B.filter(function (x) {
         return x.id == id;
     })[0];
     if (!b) return;
+    spStop();
     cur = id;
     var h =
         '<div class="p-top"><button class="x" id="xb" aria-label="Tutup panel">×</button></div>' +
         (b.id == "about"
             ? '<div class="gh-av" style="margin-bottom:14px">' + avIn() + "</div>"
             : "") +
-        '<p class="eyebrow">' +
-        g(b, "sub") +
-        "</p><h2>" +
-        b.title +
-        '</h2><p class="desc">' +
-        g(b, "desc") +
-        "</p>";
+        '<p class="eyebrow">' + g(b, "sub") + "</p><h2>" + b.title +
+        '</h2><p class="desc">' + g(b, "desc") + "</p>";
     if (b.gh) h = ghHtml(b);
+    if (b.music) h = musicHtml(b);
     if (b.skills)
         h +=
             '<div class="chips">' +
-            b.skills
-                .map(function (s) {
-                    return "<span>" + s + "</span>";
-                })
-                .join("") +
+            b.skills.map(function (s) { return "<span>" + s + "</span>"; }).join("") +
             "</div>";
     if (b.projects)
         h +=
@@ -472,35 +849,15 @@ function sel(id) {
             b.projects
                 .map(function (p, j) {
                     var im = p[4]
-                        ? '<img class="shot" src="' +
-                        p[4] +
-                        '" alt="' +
-                        p[1] +
-                        '" loading="lazy">'
+                        ? '<img class="shot" src="' + p[4] + '" alt="' + p[1] + '" loading="lazy">'
                         : '<div class="shot">' + p[1] + "</div>";
                     var lk =
-                        (p[5]
-                            ? '<a href="' +
-                            p[5] +
-                            '" target="_blank" rel="noreferrer">Demo ↗</a>'
-                            : "") +
-                        (p[6]
-                            ? '<a href="' +
-                            p[6] +
-                            '" target="_blank" rel="noreferrer">Repo ↗</a>'
-                            : "");
+                        (p[5] ? '<a href="' + p[5] + '" target="_blank" rel="noreferrer">Demo ↗</a>' : "") +
+                        (p[6] ? '<a href="' + p[6] + '" target="_blank" rel="noreferrer">Repo ↗</a>' : "");
                     return (
-                        '<article class="proj">' +
-                        im +
-                        "<small>" +
-                        p[0] +
-                        "</small><h3>" +
-                        p[1] +
-                        "</h3><p>" +
-                        ((g(b, "pd") || [])[j] || p[3]) +
-                        '</p><span class="stack">' +
-                        p[2] +
-                        "</span>" +
+                        '<article class="proj">' + im + "<small>" + p[0] + "</small><h3>" + p[1] +
+                        "</h3><p>" + ((g(b, "pd") || [])[j] || p[3]) +
+                        '</p><span class="stack">' + p[2] + "</span>" +
                         (lk ? '<div class="links">' + lk + "</div>" : "") +
                         "</article>"
                     );
@@ -510,37 +867,24 @@ function sel(id) {
     if (b.items)
         h +=
             '<ul class="d">' +
-            g(b, "items")
-                .map(function (s) {
-                    return "<li>" + s + "</li>";
-                })
-                .join("") +
+            g(b, "items").map(function (s) { return "<li>" + s + "</li>"; }).join("") +
             "</ul>";
     if (b.acts)
         h +=
             '<div class="acts">' +
             g(b, "acts")
                 .map(function (a) {
-                    return (
-                        '<a href="' +
-                        a[1] +
-                        '" target="_blank" rel="noreferrer">' +
-                        a[0] +
-                        "</a>"
-                    );
+                    return '<a href="' + a[1] + '" target="_blank" rel="noreferrer">' + a[0] + "</a>";
                 })
                 .join("") +
             "</div>";
     if (b.copy)
         h +=
-            '<div class="acts"><button id="cp">' +
-            ICO_COPY +
-            "<span>" +
-            UI[lang].copy +
-            "</span></button></div>";
+            '<div class="acts"><button id="cp">' + ICO_COPY + "<span>" +
+            UI[lang].copy + "</span></button></div>";
     panel.classList.toggle("gh", !!b.gh);
     panel.innerHTML = h;
-    panel.innerHTML = h;
+    if (b.music) initMusic(b);
     if (b.gh) loadContrib();
     panel.scrollTop = 0;
     panel.classList.add("open");
@@ -569,12 +913,18 @@ function sel(id) {
 }
 function close() {
     if (!cur) return;
+    spStop();
     cur = null;
     panel.classList.remove("open");
     shade.classList.remove("open");
     q.focus({ preventScroll: true });
 }
-q.addEventListener("input", filter);
+
+/* ============ EVENTS ============ */
+q.addEventListener("input", function () {
+    all = false; /* mulai mengetik: mode "semua" mati, hasil mengikuti pencarian */
+    filter();
+});
 q.addEventListener("keydown", function (e) {
     if (e.key == "ArrowDown") {
         e.preventDefault();
@@ -618,12 +968,13 @@ function ui() {
         e.textContent = UI[lang][e.dataset.t];
     });
     document.getElementById("lg").textContent = lang == "id" ? "EN" : "ID";
+    q.placeholder = UI[lang].ph;
     filter();
 }
 function store(k, v) {
     try {
         localStorage.setItem(k, v);
-    } catch (x) { }
+    } catch (x) {}
 }
 document.addEventListener("keydown", function (e) {
     var t = e.target && e.target.tagName;
@@ -662,6 +1013,9 @@ try {
         st = localStorage.getItem("theme");
     if (sl == "en" || sl == "id") lang = sl;
     if (st == "light" || st == "dark") root.dataset.theme = st;
-} catch (x) { }
+} catch (x) {}
 ui();
 draw();
+spCallback().then(function (ok) {
+    if (ok) sel("music");
+});
