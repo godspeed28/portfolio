@@ -527,7 +527,7 @@ $("#tm").onclick = () => { const r = document.documentElement;
   r.dataset.theme = dark ? "light" : "dark"; try{ localStorage.setItem("admin-theme", r.dataset.theme); }catch{} };
 try{ const t = localStorage.getItem("admin-theme"); if(t) document.documentElement.dataset.theme = t; }catch{}
 (async () => {
-//   try{ if(!(await fetch("/api/session")).ok) throw 0; }catch{ location.replace("login.html"); return; }
+  try{ if(!(await fetch("/api/session")).ok) throw 0; }catch{ location.replace("login.html"); return; }
   try{
     const r = await fetch("/api/content");
     if(r.ok){ const d = await r.json(); if(!(d && d.projects && d.meta)) throw 0; S = d; mig(); READY = true; }
