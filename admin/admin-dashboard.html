@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0e6;--panel:#fbf8f1;--card:#ffffffa6;--line:#d9d2c2;--text:#171c26;--muted:#5d6672;--accent:#8a5f12;--accent2:#c98a1b;--accent-bg:#ecdcb4;--btn:#171c26;--btn-text:#f4f0e6;--ok:#2f7d4a;--bad:#b3392f;--side:248px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1422;--panel:#101c2d;--card:#101c2d99;--line:#26384d;--text:#edf1e9;--muted:#9fb0c0;--accent:#d5ad65;--accent2:#f0cf94;--accent-bg:#d5ad6522;--btn:#d5ad65;--btn-text:#1a1409;--ok:#5cc383;--bad:#ef7b70}}
+:root[data-theme="dark"]{--bg:#0b1422;--panel:#101c2d;--card:#101c2d99;--line:#26384d;--text:#edf1e9;--muted:#9fb0c0;--accent:#d5ad65;--accent2:#f0cf94;--accent-bg:#d5ad6522;--btn:#d5ad65;--btn-text:#1a1409;--ok:#5cc383;--bad:#ef7b70}
+
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:400 15px/1.55 Manrope,system-ui,sans-serif;min-width:320px;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:"DM Mono",monospace}
+
+.app{height:100%;display:grid;grid-template-columns:var(--side) minmax(0,1fr);transition:grid-template-columns .2s}
+.app.mini{--side:68px}
+.side{display:flex;flex-direction:column;background:var(--panel);border-right:1px dashed var(--line);min-height:0;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px dashed var(--line);font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.brand b{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px dashed var(--accent);border-radius:10px;color:var(--accent)}
+.nav{flex:1;overflow:auto;padding:10px 10px 16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.grp{margin:14px 10px 6px;font:500 12px "DM Mono",monospace;color:var(--muted);white-space:nowrap;overflow:hidden}
+.nav a{position:relative;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;transition:background .15s,color .15s}
+.nav a:hover{background:var(--accent-bg);color:var(--text)}
+.nav a[aria-current="page"]{background:var(--accent-bg);color:var(--accent)}
+.nav a[aria-current="page"]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;border-left:2px solid var(--accent)}
+.bdg{margin-left:auto;font:500 11px "DM Mono",monospace;border:1px dashed var(--accent);color:var(--accent);border-radius:20px;padding:0 7px}
+.app.mini .grp,.app.mini .lbl,.app.mini .bdg,.app.mini .brand span,.app.mini .me div{display:none}
+.me{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px dashed var(--line);overflow:hidden;white-space:nowrap}
+.av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.me small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+
+.main{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
+.top{display:flex;align-items:center;gap:10px;padding:12px clamp(14px,3vw,28px);border-bottom:1px dashed var(--line)}
+.ib{display:inline-grid;place-items:center;width:36px;height:36px;border:1px dashed var(--line);border-radius:10px;background:var(--card);cursor:pointer;flex:none}
+.ib:hover{border-color:var(--accent)}
+.crumb,.sv{font:500 13px "DM Mono",monospace;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--text);font-weight:500}
+.sv{margin-left:auto;color:var(--ok)}
+.srch{display:flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:0 12px;height:36px;background:var(--bg);min-width:0;width:min(220px,30vw)}
+.srch:focus-within{border-style:solid;border-color:var(--accent)}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text);font:500 14px "DM Mono",monospace}
+#tm .sun{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tm .sun{display:block}:root:not([data-theme="light"]) #tm .moon{display:none}}
+:root[data-theme="dark"] #tm .sun{display:block}
+:root[data-theme="dark"] #tm .moon{display:none}
+:root[data-theme="light"] #tm .sun{display:none}
+:root[data-theme="light"] #tm .moon{display:block}
+
+.view{overflow:auto;padding:clamp(16px,3vw,32px);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.view>*{max-width:1000px;margin-inline:auto}
+.view>*+*{margin-top:14px}
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.045em;font-weight:800}
+.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:var(--btn);color:var(--btn-text);font-weight:800;font-size:14px;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--text);border:1px dashed var(--line)}
+.btn.danger{background:var(--bad);color:#fff}
+.card{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(10px);min-width:0}
+.card>h2,.ch h2{font-size:15px;font-weight:800}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.st small{display:block;color:var(--muted);font-size:13px}
+.st b{display:block;font-size:30px;letter-spacing:-.04em;line-height:1.2;margin-top:4px}
+.tgl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.steps{margin:10px 0 0 18px;color:var(--muted);font-size:14px}
+.steps li+li{margin-top:6px}
+.steps code,.sub code{font:500 13px "DM Mono",monospace;color:var(--text)}
+
+.tw{overflow-x:auto;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th{text-align:left;font:500 12px "DM Mono",monospace;color:var(--muted);padding:8px 10px;border-bottom:1px dashed var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px dashed var(--line);white-space:nowrap}
+td.tr{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+td.act{text-align:right;width:1%}
+tbody tr:hover{background:var(--accent-bg)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border:1px dashed currentColor;border-radius:20px;padding:0 10px;font:500 12px "DM Mono",monospace}
+.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}
+.empty{padding:18px 10px;color:var(--muted);text-align:center;display:none}
+.ra{display:inline-grid;place-items:center;width:30px;height:30px;border:1px dashed var(--line);border-radius:8px;background:none;cursor:pointer;margin-left:4px}
+.ra:hover{border-color:var(--accent);color:var(--accent)}
+.ra.d:hover{border-color:var(--bad);color:var(--bad)}
+
+.fm{display:grid;gap:12px;margin-top:12px}
+.fm.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fm label{display:grid;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+.fm input,.fm select,.fm textarea{width:100%;font:500 15px Manrope,system-ui,sans-serif;color:var(--text);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;outline:0}
+.fm input[type=color]{padding:3px;height:42px}
+.fm textarea{min-height:92px;resize:vertical}
+.fm input:focus,.fm textarea:focus{border-style:solid;border-color:var(--accent)}
+.fm [aria-invalid="true"]{border-style:solid;border-color:var(--bad)}
+.fe{color:var(--bad);font-size:12px}
+.fa{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.fm.two .fa,.fm.two .wide{grid-column:1/-1}
+.sw{position:relative;width:42px;height:24px;flex:none;border:1px dashed var(--line);border-radius:20px;background:var(--bg);cursor:pointer;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.sw[aria-checked="true"]{border-color:var(--accent)}
+.sw[aria-checked="true"]::after{transform:translateX(18px);background:var(--accent)}
+.code{width:100%;min-height:360px;font:400 12.5px/1.5 "DM Mono",monospace;color:var(--text);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px;resize:vertical;white-space:pre;overflow:auto}
+
+dialog{margin:auto;width:min(520px,92vw);max-height:90vh;overflow:auto;background:var(--panel);color:var(--text);border:1px dashed var(--accent);border-radius:18px;padding:22px;box-shadow:0 30px 80px -20px #0008}
+dialog::backdrop{background:#040a1488}
+dialog[open]{animation:pop .2s both}
+dialog h2{font-size:20px;letter-spacing:-.03em}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.toast{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--btn);color:var(--btn-text);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:60}
+.toast.on{opacity:1;transform:none}
+
+.scrim{display:none}
+@media (max-width:820px){
+  .app,.app.mini{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:0 auto 0 0;width:268px;transform:translateX(-100%);transition:transform .22s;box-shadow:0 0 40px #0006}
+  .app.mini .grp,.app.mini .lbl,.app.mini .bdg,.app.mini .brand span,.app.mini .me div{display:revert}
+  .app.open .side{transform:none}
+  .app.open .scrim{display:block;position:fixed;inset:0;background:#040a1488;z-index:20}
+  .fm.two{grid-template-columns:minmax(0,1fr)}
+  .crumb,.srch{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 12.5h4M9 10.5v4M16 12h.01M18 14h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <aside class="side" aria-label="Menu utama">
+    <div class="brand"><b class="mono">A</b><span>Portfolio CMS</span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="me"><span class="av">AK</span><div><strong>Albert Kolin</strong><small>Pemilik situs</small></div></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="top">
+      <button class="ib" id="burger" type="button" aria-label="Buka atau tutup menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <p class="crumb">admin / <b id="crumb">ringkasan</b></p>
+      <span class="sv" id="sv">tersimpan otomatis</span>
+      <label class="srch"><svg class="i"><use href="#i-search"/></svg><input id="gs" placeholder="cari di tabel…" aria-label="Cari di tabel"></label>
+      <button class="ib" id="tm" type="button" aria-label="Ganti tema"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+      <button class="ib" id="out" type="button" aria-label="Keluar" title="Keluar"><svg class="i"><use href="#i-out"/></svg></button>
+    </header>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+<dialog id="dlg" aria-label="Dialog"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== PENJAGA LOGIN (demo, hanya sisi browser) ===== */
+const REQUIRE_LOGIN = true;
+const authed = () => { try{ return sessionStorage.getItem("auth") || localStorage.getItem("auth"); }catch{ return null; } };
+document.documentElement.style.visibility = "hidden"; /* sesi diperiksa server, lihat bagian bawah */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const gp = (o, p) => p.split(".").reduce((a, k) => a?.[k], o);
+const sp = (o, p, v) => { const k = p.split("."), l = k.pop(); (k.length ? gp(o, k.join(".")) : o)[l] = v; };
+
+/* ===== DATA AWAL (dari data.js situs Anda) ===== */
+const DEF = {
+  on: { about:true, skills:true, projects:true, experience:true, certs:true, music:true, github:true, steam:true, contact:true, cv:true },
+  meta: {
+    about:   { subEn:"About me", subId:"Tentang saya",
+      descEn:"Hello! I'm 22 years old and originally from East Nusa Tenggara, Indonesia. I am currently an Informatics Engineering student with a strong interest in software development, particularly Full Stack Web Development. I focus on building modern, responsive, and scalable web applications, covering everything from frontend development to backend engineering. I enjoy exploring technologies such as Laravel, JavaScript, REST APIs, and MySQL to create well-structured, efficient, and practical digital solutions that address real-world problems. For me, every project is an opportunity to keep learning, improve my skills, and build technology that makes a positive impact.",
+      descId:"Halo! Saya berusia 22 tahun dan berasal dari Nusa Tenggara Timur (NTT). Saat ini, saya merupakan mahasiswa Teknik Informatika yang memiliki minat besar dalam bidang pengembangan perangkat lunak, khususnya Full Stack Web Development. Saya berfokus membangun aplikasi web modern, responsif, dan scalable, mulai dari pengembangan frontend hingga backend. Saya senang mengeksplorasi teknologi seperti Laravel, JavaScript, REST API, dan MySQL untuk menciptakan solusi digital yang terstruktur, efisien, dan bermanfaat dalam menyelesaikan permasalahan nyata. Bagi saya, setiap proyek adalah kesempatan untuk terus belajar, mengembangkan kemampuan, dan menciptakan teknologi yang memberikan dampak positif." },
+    skills:  { subEn:"Skills and technologies", subId:"Keahlian dan teknologi", descEn:"The languages, frameworks, and tools I work with.", descId:"Bahasa, framework, dan tools yang saya gunakan." },
+    projects:{ subEn:"Selected projects", subId:"Proyek pilihan", descEn:"A selection of things I’ve built.", descId:"Beberapa hal yang pernah saya buat." },
+    experience:{ subEn:"Experience and collaboration", subId:"Pengalaman dan kolaborasi", descEn:"Where I’ve worked and the teams I’ve been part of.", descId:"Tempat saya bekerja dan tim yang pernah saya ikuti." },
+    cv:      { subEn:"Resume", subId:"Resume", descEn:"My resume with education, projects and experience.", descId:"Resume saya berisi pendidikan, proyek, dan pengalaman." },
+    certs:   { subEn:"Certificates and achievements", subId:"Sertifikat dan pencapaian", descEn:"Courses, certifications, and awards.", descId:"Kursus, sertifikasi, dan penghargaan." },
+    music:   { subEn:"What I listen", subId:"Apa yang saya dengarkan" },
+    github:  { subEn:"Profile and repositories", subId:"Profil dan repositori" },
+    steam:   { subEn:"Games and activity", subId:"Game dan aktivitas", descEn:"What I’ve been playing lately.", descId:"Game yang belakangan saya mainkan." },
+    contact: { subEn:"Get in touch", subId:"Hubungi saya", descEn:"Open to projects, internships and full-time roles. Reach out any time.", descId:"Terbuka untuk proyek, magang, dan kerja penuh waktu. Silakan hubungi kapan saja." }
+  },
+  about: { title:"Albert Kolin",
+    items:[{en:"Full Stack Developer",id:"Full Stack Developer"},{en:"Dian Nuswantoro University",id:"Universitas Dian Nuswantoro"},{en:"Bina Karya Catholic Vocational High School, Larantuka",id:"SMK Swasta Katolik Bina Karya Larantuka"}],
+    acts:[{label:"Email",url:"https://mail.google.com/mail/?view=cm&to=albertog4taz28@gmail.com"},{label:"GitHub",url:"https://github.com/godspeed28"}] },
+  skills: ["HTML","CSS","JavaScript","Tailwind CSS","Bootstrap","Next.js","React","Node.js","PHP","Laravel","CodeIgniter","Filament","MySQL","Git"].map(name => ({name})),
+  projects: [
+    { cat:"Website", title:"KATA Software Indonesia", stack:"Next.js, Laravel, Filament", descEn:"Company profile website and API for KATA Software Indonesia.", descId:"Website company profile dan API untuk KATA Software Indonesia.", img:"img/pr/kata.png", demo:"https://katasoftwareindonesia.cloud", repo:"" },
+    { cat:"Web application", title:"Spin Cycle Laundry", stack:"CodeIgniter, MySQL", descEn:"Laundry pickup and delivery system with a customer site and an admin dashboard.", descId:"Sistem laundry pickup dan delivery dengan situs pelanggan dan dashboard admin.", img:"img/pr/spin-cycle.png", demo:"", repo:"https://github.com/godspeed28/spin-cycle" },
+    { cat:"Web application", title:"Public Relations Information System", stack:"Laravel, Filament, Livewire", descEn:"Web-based PTSP news portal and admin dashboard for agenda, media archive, and news publishing.", descId:"Portal berita PTSP Jawa Tengah berbasis web serta dashboard admin untuk agenda, arsip media, dan penerbitan berita.", img:"img/pr/ptsp.png", demo:"", repo:"" }
+  ],
+  experience: [
+    { en:"B.Sc. in Computer Science · Dian Nuswantoro University · 2023 – Present", id:"S.Kom. Teknik Informatika · Universitas Dian Nuswantoro · 2023 – Sekarang" },
+    { en:"Web Developer (Freelance) · Kata Software Indonesia · 2025 · Built company profile websites and APIs using Next.js, Laravel, and Filament", id:"Web Developer (Freelance) · Kata Software Indonesia · 2025 · Membangun website company profile dan API menggunakan Next.js, Laravel, dan Filament" },
+    { en:"Web Developer (Intern) · DPMPTSP of Central Java Province · Oct – Nov 2026 · Developed a web-based Public Relations Information System using Laravel, Filament, and Livewire", id:"Web Developer (Magang) · DPMPTSP Provinsi Jawa Tengah · Okt – Nov 2026 · Mengembangkan Sistem Informasi Humas PTSP berbasis web menggunakan Laravel, Filament, dan Livewire" }
+  ],
+  cv: { file:"/files/cv-albert.pdf" },
+  certs: [
+    { en:"IBM Machine Learning Professional Certificate · IBM via Coursera · 6 Courses · 29 Nov 2025", id:"IBM Machine Learning Professional Certificate · IBM via Coursera · 6 Kursus · 29 Nov 2025", url:"https://www.coursera.org/account/accomplishments/professional-cert/H6EQODYLBT5J" },
+    { en:"Official IMPHNEN Membership Certificate · IMPHNEN Community, East Nusa Tenggara · 30 Nov 2026", id:"Sertifikat Resmi Anggota IMPHNEN · Komunitas IMPHNEN, Nusa Tenggara Timur · 30 Nov 2026", url:"https://imphnen.dev/sertifikat/abe_kolin" }
+  ],
+  music: { title:"blue hour", tracks:[
+    ["For All the Dreams That Wings Could Fly","Themilo"],["The Coffeeshop Where We First Met Right at the Corner","Hermione"],["Unpleasant Path","Enamore"],["Remembering Sunday","All time low"],
+    ["your head as my favourite bookstore","eleventwelfth"],["Penghujung Cerita","Murphy Radio"],["Graduation Song","Murphy Radio"],["another night awake with you on my mind","eleventwelfth"],
+    ["Whispers of your death","Counterparts"],["Snooze","SZA"],["So far away(Live at the GRAMMY Museum)","Avenged Sevenfold"],["Merra","COLORCODE"],
+    ["If it Means A Lot To You","A day to remember"],["Watching over the Garden Wall With You","For When You Can't Breathe"]].map(([title, artist]) => ({title, artist})) },
+  github: { user:"godspeed28", repos:[
+    { name:"portfolio", descEn:"", descId:"", lang:"JavaScript", color:"#f1e05a", stars:5 },
+    { name:"javascript", descEn:"", descId:"", lang:"JavaScript", color:"#f1e05a", stars:4 },
+    { name:"php", descEn:"", descId:"", lang:"PHP", color:"#4f5d95", stars:4 },
+    { name:"pbo", descEn:"Repository for Object-Oriented Programming Course", descId:"Repo untuk Mata Kuliah Pemrograman Berorientasi Objek", lang:"Java", color:"#b07219", stars:4 } ] },
+  steam: { api:"https://steam-proxy.albertog4taz28.workers.dev/" },
+  contact: { items:[{id:"Email · albertog4taz28@gmail.com",en:""},{id:"WhatsApp · +62 812 3626 2924",en:""},{id:"Berdomisili di Indonesia",en:""}] }
+};
+let S = null;
+let READY = false, pt;
+if(!S || !S.projects || !S.meta) S = structuredClone(DEF);
+const mig = () => { for(const k of ["experience", "cv"]){ if(!S[k]) S[k] = structuredClone(DEF[k]); if(!S.meta[k]) S.meta[k] = structuredClone(DEF.meta[k]); if(S.on[k] === undefined) S.on[k] = true; } }; mig();
+function save(){
+  if(!READY) return false; clearTimeout(pt); $("#sv").textContent = "menyimpan…"; pt = setTimeout(push, 700);
+  return true;
+}
+
+/* ===== STRUKTUR HALAMAN ===== */
+const SEC = { about:{l:"Profil",i:"user"}, skills:{l:"Skills",i:"bolt"}, projects:{l:"Proyek",i:"box"}, experience:{l:"Pengalaman",i:"box"}, certs:{l:"Sertifikat",i:"award"},
+  music:{l:"Musik",i:"music",nd:1}, github:{l:"GitHub",i:"code",nd:1}, steam:{l:"Steam",i:"game"}, contact:{l:"Kontak",i:"mail"}, cv:{l:"CV",i:"download"} };
+const ONE = { about:[["about.title","Nama / judul","text"]], music:[["music.title","Judul playlist","text"]],
+  github:[["github.user","Username GitHub","text"]], steam:[["steam.api","URL API proxy Steam","url"]] };
+const CS = { about:["aboutItems","aboutActs"], skills:["skills"], projects:["projects"], experience:["experience"], cv:[], certs:["certs"], music:["tracks"], github:["repos"], contact:["contactItems"] };
+/* field: [kunci, label, tipe (text|area|url|path|num|color), wajib] */
+const COLL = {
+  aboutItems:{ t:"Daftar singkat (pendidikan, peran)", p:"about.items", c:["en","id"], f:[["en","Teks (EN)","text",1],["id","Teks (ID)","text",1]] },
+  aboutActs: { t:"Tombol tautan (Email, GitHub)", p:"about.acts", c:["label","url"], f:[["label","Label","text",1],["url","URL","url",1]] },
+  experience:{ t:"Pengalaman", p:"experience", c:["en","id"], f:[["en","Teks (EN)","area",1],["id","Teks (ID)","area",1]] },
+  skills:    { t:"Skill", p:"skills", c:["name"], f:[["name","Nama skill","text",1]] },
+  projects:  { t:"Proyek", p:"projects", c:["title","cat","stack"], f:[["cat","Kategori","text",1],["title","Judul","text",1],["stack","Stack","text",1],["descEn","Deskripsi (EN)","area",1],["descId","Deskripsi (ID)","area",0],["img","Gambar proyek (unggah)","img",0],["demo","Link demo","url",0],["repo","Link repo","url",0]] },
+  certs:     { t:"Sertifikat", p:"certs", c:["en","url"], f:[["en","Judul & detail (EN)","area",1],["id","Judul & detail (ID)","area",1],["url","Link verifikasi","url",0]] },
+  tracks:    { t:"Lagu", p:"music.tracks", c:["title","artist"], f:[["title","Judul lagu","text",1],["artist","Artis utama","text",1]] },
+  repos:     { t:"Repositori pinned", p:"github.repos", c:["name","lang","stars"], f:[["name","Nama repo","text",1],["descEn","Deskripsi (EN)","text",0],["descId","Deskripsi (ID)","text",0],["lang","Bahasa","text",1],["color","Warna bahasa","color",0],["stars","Bintang","num",0]] },
+  contactItems:{ t:"Info kontak", p:"contact.items", c:["id","en"], f:[["id","Teks (ID)","text",1],["en","Teks (EN, boleh kosong)","text",0]] }
+};
+const COUNT = () => ({ about:S.about.items.length, skills:S.skills.length, projects:S.projects.length, experience:S.experience.length, cv:"", certs:S.certs.length,
+  music:S.music.tracks.length, github:S.github.repos.length, steam:"", contact:S.contact.items.length });
+
+const NAV = [{g:"Utama"},{id:"home",l:"Ringkasan",i:"home"},{g:"Konten situs"},
+  ...Object.entries(SEC).map(([id, s]) => ({ id, l:s.l, i:s.i })),{g:"Hasil"},{id:"export",l:"Ekspor data.js",i:"download"}];
+const LABEL = Object.fromEntries(NAV.filter(n => n.id).map(n => [n.id, n.l]));
+
+/* ===== KOMPONEN ===== */
+const inp = (p, l, t) => { const v = esc(gp(S, p));
+  return `<label>${l}${t === "area" ? `<textarea data-b="${p}">${v}</textarea>` : `<input data-b="${p}" type="${t === "url" ? "url" : "text"}" value="${v}">`}</label>`; };
+function metaCard(id){
+  const nd = SEC[id].nd, b = "meta." + id + ".";
+  return `<div class="card"><h2>Judul & deskripsi halaman</h2><div class="fm two">
+    ${inp(b + "subEn", "Subjudul (EN)")}${inp(b + "subId", "Subjudul (ID)")}
+    ${nd ? "" : inp(b + "descEn", "Deskripsi (EN)", "area") + inp(b + "descId", "Deskripsi (ID)", "area")}</div></div>`;
+}
+function coll(k){
+  const c = COLL[k], a = gp(S, c.p), lab = x => c.f.find(f => f[0] === x)[1].replace(/,.*/, "");
+  return `<div class="card"><div class="ch"><h2>${c.t} <span class="mono sub">(${a.length})</span></h2>
+    <button class="btn" data-add="${k}">${ico("plus")}Tambah</button></div>
+    <div class="tw"><table><thead><tr>${c.c.map(x => `<th>${lab(x)}</th>`).join("")}<th></th></tr></thead><tbody>
+    ${a.map((r, i) => `<tr>${c.c.map(x => `<td class="tr">${esc(r[x])}</td>`).join("")}<td class="act">
+      <button class="ra" data-a="up" data-k="${k}" data-i="${i}" aria-label="Naikkan">${ico("up")}</button>
+      <button class="ra" data-a="down" data-k="${k}" data-i="${i}" aria-label="Turunkan">${ico("down")}</button>
+      <button class="ra" data-a="edit" data-k="${k}" data-i="${i}" aria-label="Ubah">${ico("edit")}</button>
+      <button class="ra d" data-a="del" data-k="${k}" data-i="${i}" aria-label="Hapus">${ico("trash")}</button></td></tr>`).join("")}
+    </tbody></table>${a.length ? `<p class="empty">Tidak ada data yang cocok.</p>` : `<p class="empty" style="display:block">Belum ada data. Klik “Tambah”.</p>`}</div></div>`;
+}
+function section(id){
+  const s = SEC[id];
+  return `<div class="vh"><div><h1>${s.l}</h1><p class="sub">Isi bagian “${s.l}” di situs. Perubahan tersimpan otomatis di browser ini.</p></div>
+    <label class="tgl">Tampilkan di situs<button class="sw" role="switch" data-on="${id}" aria-checked="${!!S.on[id]}" aria-label="Tampilkan ${s.l}"></button></label></div>
+    ${(ONE[id] || []).length ? `<div class="card"><h2>Pengaturan dasar</h2><div class="fm">${ONE[id].map(o => inp(o[0], o[1], o[2])).join("")}</div></div>` : ""}
+    ${metaCard(id)}${id === "cv" ? cvCard() : ""}${(CS[id] || []).map(coll).join("")}`;
+}
+
+/* ===== SERVER (CMS) ===== */
+async function push(){
+  try{
+    const r = await fetch("/api/content", { method:"PUT", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ state:S, js:gen() }) });
+    if(r.status === 401) return location.replace("login.html");
+    if(!r.ok) throw 0;
+    $("#sv").textContent = "tersimpan " + new Date().toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit" });
+  }catch{ $("#sv").textContent = "gagal menyimpan"; toast("Gagal menyimpan. Periksa koneksi."); }
+}
+async function up(blob, name){
+  const r = await fetch("/api/upload?name=" + encodeURIComponent(name), { method:"POST", headers:{ "Content-Type":blob.type }, body:blob });
+  if(!r.ok) throw 0; return (await r.json()).url;
+}
+async function upImg(f){
+  const bmp = await createImageBitmap(f), k = Math.min(1, 1200 / bmp.width), c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return up(await new Promise(ok => c.toBlob(ok, "image/webp", .85)), "project");
+}
+/* ===== UPLOAD & PAKET ===== */
+function cvCard(){
+  const f = S.cv.file || "";
+  return `<div class="card"><h2>File CV (PDF)</h2><div class="fm"><p class="sub">${f ? (f.startsWith("data:") ? "File terunggah, siap diekspor." : "Saat ini: <code>" + esc(f) + "</code>") : "Belum ada file."}</p>
+    <input type="file" id="cvf" accept="application/pdf" aria-label="Unggah CV (PDF)">
+    <div><button class="btn danger" data-cvclr>Hapus file</button></div></div></div>`;
+}
+const readImg = file => new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const k = Math.min(1, 1200 / im.width), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/webp", .82)); };
+  im.onerror = () => no(); im.src = u; });
+let ASSETS = [];
+const MEXT = { "image/webp":"webp", "image/jpeg":"jpg", "image/png":"png", "application/pdf":"pdf" };
+const slug = x => String(x).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "file";
+function asset(v, dir, name){
+  if(!/^data:/.test(v || "")) return v || "";
+  const ext = MEXT[v.slice(5, v.indexOf(";"))] || "bin"; let p = dir + "/" + slug(name) + "." + ext, n = 2;
+  while(ASSETS.some(a => a.p === p)) p = dir + "/" + slug(name) + "-" + (n++) + "." + ext;
+  ASSETS.push({ p, v }); return p;
+}
+const d2b = u => { const s = atob(u.split(",")[1]), a = new Uint8Array(s.length); for(let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+const CRCT = (() => { const t = []; for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = -1; for(const x of b) c = CRCT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+function zip(files){
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  for(const f of files){
+    const n = enc.encode(f.p), c = crc32(f.b), L = f.b.length, h = new DataView(new ArrayBuffer(30)), d = new DataView(new ArrayBuffer(46));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, c, true); h.setUint32(18, L, true); h.setUint32(22, L, true); h.setUint16(26, n.length, true);
+    d.setUint32(0, 0x02014b50, true); d.setUint16(4, 20, true); d.setUint16(6, 20, true); d.setUint16(8, 0x0800, true); d.setUint16(14, 0x21, true);
+    d.setUint32(16, c, true); d.setUint32(20, L, true); d.setUint32(24, L, true); d.setUint16(28, n.length, true); d.setUint32(42, off, true);
+    parts.push(h.buffer, n, f.b); cen.push(d.buffer, n); off += 30 + n.length + L;
+  }
+  const sz = cen.reduce((a, x) => a + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, sz, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, e.buffer], { type:"application/zip" });
+}
+
+/* ===== EKSPOR: hasilkan var B dan var ID seperti di script situs ===== */
+function gen(){
+  ASSETS = []; const m = S.meta, B = [], D = {};
+  const link = (r, en) => esc(en ? r.en : r.id) + (r.url ? ` · <a href='${r.url.replace(/'/g, "%27")}' target='_blank' rel='noopener noreferrer'>${en ? "Verify certificate" : "Verifikasi sertifikat"} →</a>` : "");
+  const add = (key, id, b, d) => { if(!S.on[key]) return; B.push(Object.assign({ id, name:id }, b)); D[id] = d; };
+  add("about", "about", { title:S.about.title, sub:m.about.subEn, desc:m.about.descEn, items:S.about.items.map(x => x.en), acts:S.about.acts.map(x => [x.label, x.url]) },
+    { sub:m.about.subId, desc:m.about.descId, items:S.about.items.map(x => x.id) });
+  add("skills", "skills", { title:"Skills", sub:m.skills.subEn, desc:m.skills.descEn, skills:S.skills.map(x => x.name) }, { sub:m.skills.subId, desc:m.skills.descId });
+  add("projects", "projects", { title:"Projects", sub:m.projects.subEn, desc:m.projects.descEn, projects:S.projects.map(p => [p.cat, p.title, p.stack, p.descEn, asset(p.img, "img/pr", p.title), p.demo, p.repo]) },
+    { sub:m.projects.subId, desc:m.projects.descId, pd:S.projects.map(p => p.descId) });
+  add("experience", "experience", { title:"Experience", sub:m.experience.subEn, desc:m.experience.descEn, items:S.experience.map(x => x.en) },
+    { sub:m.experience.subId, desc:m.experience.descId, items:S.experience.map(x => x.id) });
+  add("certs", "certificates", { title:"Certificates", sub:m.certs.subEn, desc:m.certs.descEn, items:S.certs.map(r => link(r, true)) },
+    { sub:m.certs.subId, desc:m.certs.descId, items:S.certs.map(r => link(r, false)) });
+  add("music", "music", { title:S.music.title, sub:m.music.subEn, desc:"", music:true, tracks:S.music.tracks.map(t => t.title + " | " + t.artist) }, { sub:m.music.subId });
+  add("github", "github", { title:"GitHub", sub:m.github.subEn, gh:true, user:S.github.user, desc:"", repos:S.github.repos.map(r => [r.name, r.descEn, r.lang, r.color, +r.stars || 0, 1]) },
+    { sub:m.github.subId, rd:S.github.repos.map(r => r.descId) });
+  add("steam", "steam", { title:"Steam", steam:true, api:S.steam.api, sub:m.steam.subEn, desc:m.steam.descEn }, { sub:m.steam.subId, desc:m.steam.descId });
+  const ci = S.contact.items, en = ci.some(x => x.en);
+  add("contact", "contact", Object.assign({ title:"Contact", form:true, sub:m.contact.subEn, desc:m.contact.descEn }, en ? { items:ci.map(x => x.en || x.id) } : {}),
+    { sub:m.contact.subId, desc:m.contact.descId, items:ci.map(x => x.id) });
+  const cf = S.cv.file ? (S.cv.file.startsWith("data:") ? "/" + asset(S.cv.file, "files", "cv-albert") : S.cv.file) : "";
+  add("cv", "cv", Object.assign({ title:"CV", sub:m.cv.subEn, desc:m.cv.descEn, items:["Format: PDF"] }, cf ? { acts:[["Open CV", cf]] } : {}),
+    Object.assign({ sub:m.cv.subId, desc:m.cv.descId }, cf ? { acts:[["Buka CV", cf]] } : {}));
+  return "/* data.js — dihasilkan oleh Portfolio CMS */\nvar B = " + JSON.stringify(B, null, 4) + ";\nvar ID = " + JSON.stringify(D, null, 4) + ";\n";
+}
+
+/* ===== HALAMAN ===== */
+function home(){
+  const n = COUNT(), on = Object.keys(SEC).filter(k => S.on[k]).length;
+  return `<div class="vh"><div><h1>Ringkasan</h1><p class="sub">Kelola isi portofolio, lalu ekspor sebagai <code>data.js</code>.</p></div>
+    <a class="btn" href="#export">${ico("download")}Ekspor data.js</a></div>
+  <div class="stats">
+    <div class="card st"><small>Bagian tampil</small><b>${on}/${Object.keys(SEC).length}</b></div>
+    <div class="card st"><small>Skill</small><b>${n.skills}</b></div>
+    <div class="card st"><small>Proyek</small><b>${n.projects}</b></div>
+    <div class="card st"><small>Sertifikat</small><b>${n.certs}</b></div>
+    <div class="card st"><small>Lagu</small><b>${n.music}</b></div>
+  </div>
+  <div class="card"><h2>Bagian situs</h2><div class="tw"><table><thead><tr><th>Bagian</th><th>Isi</th><th>Status</th><th></th></tr></thead><tbody>
+    ${Object.entries(SEC).map(([id, s]) => `<tr><td>${s.l}</td><td class="mono">${n[id] === "" ? "—" : n[id] + " item"}</td>
+      <td><span class="pill ${S.on[id] ? "ok" : "bad"}">${S.on[id] ? "tampil" : "disembunyikan"}</span></td><td class="act"><a class="ra" href="#${id}" aria-label="Ubah ${s.l}">${ico("edit")}</a></td></tr>`).join("")}
+  </tbody></table></div></div>
+  <div class="card"><h2>Alur kerja</h2><ol class="steps">
+    <li>Ubah konten di menu sebelah kiri. Data tersimpan otomatis di browser ini.</li>
+    <li>Buka <b>Ekspor data.js</b>, lalu unduh atau salin kodenya.</li>
+    <li>Di situs, hapus blok <code>var B = [...]</code> dan <code>var ID = {...}</code> lama, lalu muat <code>data.js</code> sebelum script utama.</li></ol></div>`;
+}
+function exp(){
+  return `<div class="vh"><div><h1>Ekspor data.js</h1><p class="sub">Berisi <code>var B</code> dan <code>var ID</code> dengan format yang sama seperti di situs Anda.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" data-copy>Salin</button><button class="btn" data-dl>${ico("download")}Unduh data.js</button></div></div>
+  <div class="card"><textarea class="code" id="code" readonly aria-label="Kode data.js">${esc(gen())}</textarea></div>
+  <div class="card"><h2>Cara memasang</h2><ol class="steps">
+    <li>Simpan sebagai <code>data.js</code> di folder yang sama dengan halaman portofolio.</li>
+    <li>Hapus <code>var B = [...]</code> dan <code>var ID = {...}</code> di script lama. Jangan dibiarkan dua-duanya, karena yang terakhir dimuat akan menimpa.</li>
+    <li>Tambahkan <code>&lt;script src="data.js"&gt;&lt;/script&gt;</code> sebelum script utama.</li></ol>
+    ${ASSETS.length ? `<p class="sub" style="margin-top:12px">Berkas unggahan: <code>${ASSETS.map(a => esc(a.p)).join("</code>, <code>")}</code>. Paket .zip sudah berisi data.js dan semua berkas ini dengan struktur folder yang benar.</p>` : ""}<p class="sub" style="margin-top:12px">Bagian lain di situs (foto, UI, kunci Spotify/EmailJS, angka statistik GitHub) tidak diubah oleh panel ini.</p></div>
+  <div class="card"><div class="ch"><div><h2>Kembalikan data awal</h2><p class="sub">Menghapus semua perubahan di browser ini.</p></div><button class="btn danger" data-reset>Reset</button></div></div>`;
+}
+
+/* ===== ROUTER ===== */
+const app = $("#app"), view = $("#view");
+function drawNav(){
+  const n = COUNT();
+  $("#nav").innerHTML = NAV.map(x => x.g ? `<p class="grp">${x.g}</p>` :
+    `<a href="#${x.id}" data-id="${x.id}">${ico(x.i)}<span class="lbl">${x.l}</span>${n[x.id] ? `<span class="bdg">${n[x.id]}</span>` : ""}</a>`).join("");
+}
+function go(keep){
+  const h = location.hash.slice(1), id = (h === "export" || SEC[h]) ? h : "home", top = keep === true ? view.scrollTop : 0;
+  view.innerHTML = id === "home" ? home() : id === "export" ? exp() : section(id);
+  view.scrollTop = top; $("#gs").value = "";
+  drawNav();
+  const a = document.querySelector(`.nav a[data-id="${id}"]`); if(a) a.setAttribute("aria-current", "page");
+  $("#crumb").textContent = LABEL[id].toLowerCase();
+  document.title = LABEL[id] + " — Admin Portofolio";
+  app.classList.remove("open");
+}
+addEventListener("hashchange", () => go()); go();
+
+/* ===== DIALOG: tambah/ubah/hapus ===== */
+const dlg = $("#dlg");
+function openItem(k, idx){
+  const c = COLL[k], arr = gp(S, c.p), r = idx == null ? {} : arr[idx];
+  const pic = {}; c.f.forEach(f => { if(f[2] === "img") pic[f[0]] = r[f[0]] || ""; });
+  dlg.innerHTML = `<h2>${idx == null ? "Tambah" : "Ubah"} ${c.t.toLowerCase()}</h2><form class="fm" id="fm" novalidate>
+    ${c.f.map(f => { const v = f[2] === "img" ? "" : esc(r[f[0]] ?? (f[2] === "color" ? "#6e7681" : ""));
+      return `<label>${f[1]}${f[3] ? " *" : ""}${f[2] === "area" ? `<textarea name="${f[0]}">${v}</textarea>`
+        : `<input name="${f[0]}" type="${{url:"url",num:"number",color:"color",img:"file"}[f[2]] || "text"}" ${f[2] === "num" ? 'min="0"' : ""} ${f[2] === "img" ? 'accept="image/*"' : ""} value="${v}" autocomplete="off">`}
+        <span class="fe" data-e="${f[0]}"></span></label>`; }).join("")}
+    <div class="fa"><button class="btn alt" type="button" id="fc">Batal</button><button class="btn" type="submit">Simpan</button></div></form>`;
+  dlg.showModal();
+  $("#fc").onclick = () => dlg.close();
+  c.f.forEach(f => {
+    if(f[2] !== "img") return;
+    const i = $('#fm [name="' + f[0] + '"]'), box = document.createElement("div"), key = f[0];
+    const show = () => { const v = pic[key]; box.innerHTML = v
+      ? `<img alt="" src="${esc(v)}" style="max-width:100%;max-height:140px;border-radius:8px;margin-top:8px;display:block" onerror="this.remove()"><small class="sub">${v.startsWith("data:") ? "Gambar baru (siap diekspor)" : esc(v)}</small> <button type="button" class="btn alt" data-x>Hapus gambar</button>`
+      : `<small class="sub">Belum ada gambar.</small>`; };
+    i.closest("label").after(box); show();
+    i.onchange = async () => { const fl = i.files[0]; if(!fl) return; try{ pic[key] = await upImg(fl); show(); }catch{ toast("File bukan gambar yang valid"); } i.value = ""; };
+    box.onclick = ev => { if(ev.target.closest("[data-x]")){ pic[key] = ""; show(); } };
+  });
+  $("#fm").onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target)), err = {}; c.f.forEach(f => { if(f[2] === "img") d[f[0]] = pic[f[0]] || ""; });
+    c.f.forEach(f => {
+      const v = (d[f[0]] || "").trim(); d[f[0]] = v;
+      if(f[3] && !v) err[f[0]] = "Wajib diisi.";
+      else if(v && f[2] === "url" && !/^https:\/\/\S+$/.test(v)) err[f[0]] = "Gunakan URL yang diawali https://.";
+      else if(v && f[2] === "num"){ if(!(+v >= 0)) err[f[0]] = "Isi angka 0 atau lebih."; else d[f[0]] = +v; }
+    });
+    e.target.querySelectorAll("[data-e]").forEach(s => { const m = err[s.dataset.e] || ""; s.textContent = m;
+      s.parentElement.querySelector("input,textarea").setAttribute("aria-invalid", !!m); });
+    if(Object.keys(err).length){ e.target.querySelector('[aria-invalid="true"]').focus(); return; }
+    idx == null ? arr.push(d) : (arr[idx] = d);
+    save(); dlg.close(); go(true); toast("Data disimpan");
+  };
+}
+function confirmBox(msg, ok, label){
+  dlg.innerHTML = `<h2>Yakin?</h2><p class="sub" style="margin-top:8px">${msg}</p>
+    <div class="fa" style="margin-top:18px"><button class="btn alt" id="fc">Batal</button><button class="btn danger" id="fy">${label}</button></div>`;
+  dlg.showModal(); $("#fc").onclick = () => dlg.close();
+  $("#fy").onclick = () => { dlg.close(); ok(); };
+}
+dlg.addEventListener("click", e => { const r = dlg.getBoundingClientRect();
+  if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); });
+
+/* ===== EVENT ===== */
+let tt; function toast(m){ const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2000); }
+view.addEventListener("input", e => { const el = e.target.closest("[data-b]"); if(el){ sp(S, el.dataset.b, el.value); save(); } });
+view.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]"); if(add) return openItem(add.dataset.add);
+  const a = e.target.closest("[data-a]");
+  if(a){
+    const k = a.dataset.k, i = +a.dataset.i, arr = gp(S, COLL[k].p);
+    if(a.dataset.a === "edit") return openItem(k, i);
+    if(a.dataset.a === "del") return confirmBox("Item ini akan dihapus dari daftar.", () => { arr.splice(i, 1); save(); go(true); toast("Item dihapus"); }, "Hapus");
+    const j = a.dataset.a === "up" ? i - 1 : i + 1;
+    if(j >= 0 && j < arr.length){ [arr[i], arr[j]] = [arr[j], arr[i]]; save(); go(true); }
+    return;
+  }
+  const sw = e.target.closest("[data-on]");
+  if(sw){ S.on[sw.dataset.on] = !S.on[sw.dataset.on]; sw.setAttribute("aria-checked", S.on[sw.dataset.on]); save(); drawNav(); return; }
+  if(e.target.closest("[data-copy]")){ const t = $("#code").value;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Kode disalin"), () => { $("#code").select(); toast("Tekan Ctrl+C untuk menyalin"); }); return; }
+  if(e.target.closest("[data-dl]")){ const u = URL.createObjectURL(new Blob([$("#code").value], { type:"text/javascript" }));
+    const l = document.createElement("a"); l.href = u; l.download = "data.js"; l.click(); URL.revokeObjectURL(u); toast("data.js diunduh"); return; }
+  if(e.target.closest("[data-reset]")) confirmBox("Semua perubahan di browser ini akan hilang dan data kembali ke awal.", () => { S = structuredClone(DEF); save(); go(); toast("Data dikembalikan"); }, "Reset");
+});
+$("#gs").addEventListener("input", e => { const t = e.target.value.trim().toLowerCase();
+  view.querySelectorAll(".tw").forEach(w => { let n = 0;
+    w.querySelectorAll("tbody tr").forEach(r => { const ok = r.textContent.toLowerCase().includes(t); r.hidden = !ok; n += ok; });
+    const em = w.querySelector(".empty"); if(em && w.querySelectorAll("tbody tr").length){ em.textContent = "Tidak ada data yang cocok."; em.style.display = n ? "none" : "block"; } }); });
+$("#burger").onclick = () => matchMedia("(max-width:820px)").matches ? app.classList.toggle("open") : app.classList.toggle("mini");
+$("#scrim").onclick = () => app.classList.remove("open");
+view.addEventListener("change", e => { if(e.target.id !== "cvf") return; const fl = e.target.files[0]; if(!fl) return;
+  if(fl.type !== "application/pdf") return toast("Pilih file PDF");
+  if(fl.size > 2.5 * 1048576) return toast("Ukuran PDF maksimal 2,5 MB");
+  up(fl, "cv").then(u => { S.cv.file = u; save(); toast("CV diunggah"); go(true); }).catch(() => toast("Gagal mengunggah CV")); });
+view.addEventListener("click", e => {
+  if(e.target.closest("[data-cvclr]")){ S.cv.file = ""; save(); go(true); toast("File CV dihapus"); return; }
+  if(e.target.closest("[data-zip]")){ const fl = [{ p:"data.js", b:new TextEncoder().encode($("#code").value) }, ...ASSETS.map(a => ({ p:a.p, b:d2b(a.v) }))];
+    const u = URL.createObjectURL(zip(fl)), l = document.createElement("a"); l.href = u; l.download = "portfolio-files.zip"; l.click(); URL.revokeObjectURL(u); toast("Paket diunduh"); } });
+addEventListener("keydown", e => { if(e.key === "Escape") app.classList.remove("open"); });
+$("#out").onclick = () => fetch("/api/logout", { method:"POST" }).finally(() => location.replace("login.html"));
+$("#tm").onclick = () => { const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark"; try{ localStorage.setItem("admin-theme", r.dataset.theme); }catch{} };
+try{ const t = localStorage.getItem("admin-theme"); if(t) document.documentElement.dataset.theme = t; }catch{}
+(async () => {
+  try{ if(!(await fetch("/api/session")).ok) throw 0; }catch{ location.replace("login.html"); return; }
+  try{
+    const r = await fetch("/api/content");
+    if(r.ok){ const d = await r.json(); if(!(d && d.projects && d.meta)) throw 0; S = d; mig(); READY = true; }
+    else if(r.status === 404) READY = true;
+    else throw 0;
+  }catch{ toast("Gagal memuat data dari server. Muat ulang halaman."); }
+  go(); document.documentElement.style.visibility = "";
+})();
+</script>
+</body>
+</html>
