@@ -165,7 +165,7 @@ dialog h2{font-size:20px;letter-spacing:-.03em}
   <div class="main">
     <header class="top">
       <button class="ib" id="burger" type="button" aria-label="Buka atau tutup menu"><svg class="i"><use href="#i-menu"/></svg></button>
-      <p class="crumb">admin / <b id="crumb">ringkasan</b></p>
+      <p class="crumb">admin / <b id="crumb">dashboard</b></p>
       <span class="sv" id="sv">tersimpan otomatis</span>
       <label class="srch"><svg class="i"><use href="#i-search"/></svg><input id="gs" placeholder="cari di tabel…" aria-label="Cari di tabel"></label>
       <button class="ib" id="tm" type="button" aria-label="Ganti tema"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
@@ -266,7 +266,7 @@ const COLL = {
 const COUNT = () => ({ about:S.about.items.length, skills:S.skills.length, projects:S.projects.length, experience:S.experience.length, cv:"", certs:S.certs.length,
   music:S.music.tracks.length, github:S.github.repos.length, steam:"", contact:S.contact.items.length });
 
-const NAV = [{g:"Utama"},{id:"home",l:"Ringkasan",i:"home"},{g:"Konten situs"},
+const NAV = [{g:"Utama"},{id:"home",l:"Dashboard",i:"home"},{g:"Konten situs"},
   ...Object.entries(SEC).map(([id, s]) => ({ id, l:s.l, i:s.i })),{g:"Hasil"},{id:"export",l:"Ekspor data.js",i:"download"}];
 const LABEL = Object.fromEntries(NAV.filter(n => n.id).map(n => [n.id, n.l]));
 
@@ -385,7 +385,7 @@ function gen(){
 /* ===== HALAMAN ===== */
 function home(){
   const n = COUNT(), on = Object.keys(SEC).filter(k => S.on[k]).length;
-  return `<div class="vh"><div><h1>Ringkasan</h1><p class="sub">Kelola isi portofolio, lalu ekspor sebagai <code>data.js</code>.</p></div>
+  return `<div class="vh"><div><h1>Dashboard</h1><p class="sub">Kelola isi portofolio, lalu ekspor sebagai <code>data.js</code>.</p></div>
     <a class="btn" href="#export">${ico("download")}Ekspor data.js</a></div>
   <div class="stats">
     <div class="card st"><small>Bagian tampil</small><b>${on}/${Object.keys(SEC).length}</b></div>
