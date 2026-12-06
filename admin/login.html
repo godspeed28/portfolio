@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
 <style>
-:root{--bg:#f4f0e6;--panel:#fbf8f1;--card:#ffffffa6;--line:#d9d2c2;--text:#171c26;--muted:#5d6672;--accent:#8a5f12;--accent2:#c98a1b;--accent-bg:#ecdcb4;--btn:#171c26;--btn-text:#f4f0e6;--bad:#b3392f;
+:root{--bg:#f4f0e6;--panel:#fbf8f1;--card:#ffffffa6;--line:#a89c80;--text:#171c26;--muted:#5d6672;--accent:#8a5f12;--accent2:#c98a1b;--accent-bg:#ecdcb4;--btn:#171c26;--btn-text:#f4f0e6;--bad:#b3392f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1422;--panel:#101c2d;--card:#101c2d99;--line:#26384d;--text:#edf1e9;--muted:#9fb0c0;--accent:#d5ad65;--accent2:#f0cf94;--accent-bg:#d5ad6522;--btn:#d5ad65;--btn-text:#1a1409;--bad:#ef7b70}}
 :root[data-theme="dark"]{--bg:#0b1422;--panel:#101c2d;--card:#101c2d99;--line:#26384d;--text:#edf1e9;--muted:#9fb0c0;--accent:#d5ad65;--accent2:#f0cf94;--accent-bg:#d5ad6522;--btn:#d5ad65;--btn-text:#1a1409;--bad:#ef7b70}
@@ -58,6 +58,7 @@ label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -72,7 +73,7 @@ label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
 
 <main>
   <section class="box">
-    <h1>Masuk</h1>
+    <h1>Login</h1>
     <p class="sub">Hi, godspeed28</p>
     <form id="f" novalidate>
       <label>Email
@@ -84,7 +85,7 @@ label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
       </label>
       
       <p class="err" id="err" role="alert"></p>
-      <button class="btn" id="go" type="submit">Masuk</button>
+      <button class="btn" id="go" type="submit">Login</button>
     </form>
     <p class="demo" id="demo">Mode demo: admin@contoh.id / admin123</p>
   </section>
@@ -125,7 +126,7 @@ f.addEventListener("submit", async e => {
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Format email tidak valid.", "fe");
   if(!password) return fail("Isi kata sandi Anda.", "fp");
 
-  go.disabled = true; go.textContent = "Memeriksa…";
+  go.disabled = true; go.textContent = "Memverifikasi…";
   try{
     let ok, token = "demo";
     if(AUTH_ENDPOINT){
@@ -136,11 +137,11 @@ f.addEventListener("submit", async e => {
       await new Promise(r => setTimeout(r, 500));
       ok = email === DEMO.email && password === DEMO.password;
     }
-    if(!ok){ go.disabled = false; go.textContent = "Masuk"; return fail("Email atau kata sandi salah.", "fe", "fp"); }
+    if(!ok){ go.disabled = false; go.textContent = "Login"; return fail("Email atau kata sandi salah.", "fe", "fp"); }
     
     location.replace(NEXT);
   }catch{
-    go.disabled = false; go.textContent = "Masuk";
+    go.disabled = false; go.textContent = "Login";
     fail("Tidak dapat terhubung ke server. Coba lagi nanti.");
   }
 });

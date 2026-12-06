@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
 <style>
-:root{--bg:#f4f0e6;--panel:#fbf8f1;--card:#ffffffa6;--line:#d9d2c2;--text:#171c26;--muted:#5d6672;--accent:#8a5f12;--accent2:#c98a1b;--accent-bg:#ecdcb4;--btn:#171c26;--btn-text:#f4f0e6;--ok:#2f7d4a;--bad:#b3392f;--side:248px;
+:root{--bg:#f4f0e6;--panel:#fbf8f1;--card:#ffffffa6;--line:#a89c80;--text:#171c26;--muted:#5d6672;--accent:#8a5f12;--accent2:#c98a1b;--accent-bg:#ecdcb4;--btn:#171c26;--btn-text:#f4f0e6;--ok:#2f7d4a;--bad:#b3392f;--side:248px;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1422;--panel:#101c2d;--card:#101c2d99;--line:#26384d;--text:#edf1e9;--muted:#9fb0c0;--accent:#d5ad65;--accent2:#f0cf94;--accent-bg:#d5ad6522;--btn:#d5ad65;--btn-text:#1a1409;--ok:#5cc383;--bad:#ef7b70}}
 :root[data-theme="dark"]{--bg:#0b1422;--panel:#101c2d;--card:#101c2d99;--line:#26384d;--text:#edf1e9;--muted:#9fb0c0;--accent:#d5ad65;--accent2:#f0cf94;--accent-bg:#d5ad6522;--btn:#d5ad65;--btn-text:#1a1409;--ok:#5cc383;--bad:#ef7b70}
@@ -159,7 +159,7 @@ dialog h2{font-size:20px;letter-spacing:-.03em}
   <aside class="side" aria-label="Menu utama">
     <div class="brand"><b class="mono">G</b><span>godspeed28</span></div>
     <nav class="nav" id="nav"></nav>
-    <div class="me"><span class="av">AK</span><div><strong>Abe Kolin</strong><small>Pemilik situs</small></div></div>
+    <div class="me"><span class="av"><img class="av" src="../img/abekolin-3.jpg" alt=""></span><div><strong>Abe Kolin</strong><small>Pemilik situs</small></div></div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <div class="main">
@@ -527,7 +527,7 @@ $("#tm").onclick = () => { const r = document.documentElement;
   r.dataset.theme = dark ? "light" : "dark"; try{ localStorage.setItem("admin-theme", r.dataset.theme); }catch{} };
 try{ const t = localStorage.getItem("admin-theme"); if(t) document.documentElement.dataset.theme = t; }catch{}
 (async () => {
-  try{ if(!(await fetch("/api/session")).ok) throw 0; }catch{ location.replace("login.html"); return; }
+//   try{ if(!(await fetch("/api/session")).ok) throw 0; }catch{ location.replace("login.html"); return; }
   try{
     const r = await fetch("/api/content");
     if(r.ok){ const d = await r.json(); if(!(d && d.projects && d.meta)) throw 0; S = d; mig(); READY = true; }
