@@ -9,7 +9,8 @@ var B = [
         "items": [
             "Full Stack Developer",
             "Dian Nuswantoro University",
-            "Bina Karya Catholic Vocational High School, Larantuka"
+            "Bina Karya Catholic Vocational High School, Larantuka",
+            "St. Gabriel Catholic Junior High School, Larantuka"
         ],
         "acts": [
             [
@@ -42,7 +43,9 @@ var B = [
             "CodeIgniter",
             "Filament",
             "MySQL",
-            "Git"
+            "Git",
+            "Docker",
+            "Python"
         ]
     },
     {
@@ -82,6 +85,18 @@ var B = [
         ]
     },
     {
+        "id": "experience",
+        "name": "experience",
+        "title": "Experience",
+        "sub": "Experience and collaboration",
+        "desc": "Where I’ve worked and the teams I’ve been part of.",
+        "items": [
+            "B.Sc. in Computer Science · Dian Nuswantoro University · 2023 – Present",
+            "Web Developer (Freelance) · Kata Software Indonesia · 2025 · Built company profile websites and APIs using Next.js, Laravel, and Filament",
+            "Web Developer (Intern) · DPMPTSP of Central Java Province · Oct – Nov 2026 · Developed a web-based Public Relations Information System using Laravel, Filament, and Livewire"
+        ]
+    },
+    {
         "id": "certificates",
         "name": "certificates",
         "title": "Certificates",
@@ -114,7 +129,10 @@ var B = [
             "Merra | COLORCODE",
             "If it Means A Lot To You | A day to remember",
             "Watching over the Garden Wall With You | For When You Can't Breathe",
-            "test | test"
+            "circus | Altare.alt",
+            "Saturn | SZA",
+            "Kiss it better | Rihanna",
+            "Tarot | .Feast"
         ]
     },
     {
@@ -176,6 +194,22 @@ var B = [
         "form": true,
         "sub": "Get in touch",
         "desc": "Open to projects, internships and full-time roles. Reach out any time."
+    },
+    {
+        "id": "cv",
+        "name": "cv",
+        "title": "CV",
+        "sub": "Resume",
+        "desc": "My resume with education, projects and experience.",
+        "items": [
+            "Format PDF"
+        ],
+        "acts": [
+            [
+                "Open CV",
+                "https://ggdulduyp5pb1b7c.public.blob.vercel-storage.com/uploads/cv-wFZRycZ7SKoiAG9KaXJsq5qRwAfsow.pdf"
+            ]
+        ]
     }
 ];
 var ID = {
@@ -185,7 +219,8 @@ var ID = {
         "items": [
             "Full Stack Developer",
             "Universitas Dian Nuswantoro",
-            "SMK Swasta Katolik Bina Karya Larantuka"
+            "SMK Swasta Katolik Bina Karya Larantuka",
+            "SMPK St. Gabriel Larantuka"
         ]
     },
     "skills": {
@@ -199,6 +234,15 @@ var ID = {
             "Website company profile dan API untuk KATA Software Indonesia.",
             "Sistem laundry pickup dan delivery dengan situs pelanggan dan dashboard admin.",
             "Portal berita PTSP Jawa Tengah berbasis web serta dashboard admin untuk agenda, arsip media, dan penerbitan berita."
+        ]
+    },
+    "experience": {
+        "sub": "Pengalaman dan kolaborasi",
+        "desc": "Tempat saya bekerja dan tim yang pernah saya ikuti.",
+        "items": [
+            "S.Kom. Teknik Informatika · Universitas Dian Nuswantoro · 2023 – Sekarang",
+            "Web Developer (Freelance) · Kata Software Indonesia · 2025 · Membangun website company profile dan API menggunakan Next.js, Laravel, dan Filament",
+            "Web Developer (Magang) · DPMPTSP Provinsi Jawa Tengah · Okt – Nov 2026 · Mengembangkan Sistem Informasi Humas PTSP berbasis web menggunakan Laravel, Filament, dan Livewire"
         ]
     },
     "certificates": {
@@ -228,10 +272,16 @@ var ID = {
     "contact": {
         "sub": "Hubungi saya",
         "desc": "Terbuka untuk proyek, magang, dan kerja penuh waktu. Silakan hubungi kapan saja.",
-        "items": [
-            "Email · albertog4taz28@gmail.com",
-            "WhatsApp · +62 812 3626 2924",
-            "Berdomisili di Indonesia"
+        "items": []
+    },
+    "cv": {
+        "sub": "Resume",
+        "desc": "Resume saya berisi pendidikan, proyek, dan pengalaman.",
+        "acts": [
+            [
+                "Buka CV",
+                "https://ggdulduyp5pb1b7c.public.blob.vercel-storage.com/uploads/cv-wFZRycZ7SKoiAG9KaXJsq5qRwAfsow.pdf"
+            ]
         ]
     }
 };
