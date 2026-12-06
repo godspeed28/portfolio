@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Login - godspeed28</title>
+<script>
+/* Jika sesi masih valid, jangan tampilkan login: arahkan ke dashboard */
+document.documentElement.style.visibility = "hidden";
+function cekSesi(){
+  fetch("/api/session", { cache: "no-store" })
+    .then(r => { if(r.ok) location.replace("admin-dashboard.html"); else document.documentElement.style.visibility = ""; })
+    .catch(() => { document.documentElement.style.visibility = ""; });
+}
+cekSesi();
+addEventListener("pageshow", e => { if(e.persisted) cekSesi(); });
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">

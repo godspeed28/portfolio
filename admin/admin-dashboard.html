@@ -179,8 +179,6 @@ dialog h2{font-size:20px;letter-spacing:-.03em}
 
 <script>
 /* ===== PENJAGA LOGIN (demo, hanya sisi browser) ===== */
-const REQUIRE_LOGIN = true;
-const authed = () => { try{ return sessionStorage.getItem("auth") || localStorage.getItem("auth"); }catch{ return null; } };
 document.documentElement.style.visibility = "hidden"; /* sesi diperiksa server, lihat bagian bawah */
 
 const $ = s => document.querySelector(s);
@@ -536,6 +534,12 @@ try{ const t = localStorage.getItem("admin-theme"); if(t) document.documentEleme
   }catch{ toast("Gagal memuat data dari server. Muat ulang halaman."); }
   go(); document.documentElement.style.visibility = "";
 })();
+/* Halaman dipulihkan dari cache (tombol Back): cek ulang sesi */
+addEventListener("pageshow", e => {
+  if(e.persisted) fetch("/api/session", { cache: "no-store" })
+    .then(r => { if(!r.ok) location.replace("login.html"); })
+    .catch(() => location.replace("login.html"));
+});
 </script>
 </body>
 </html>
