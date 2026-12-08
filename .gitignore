@@ -1,0 +1,19 @@
+# Rahasia (paling penting)
+.env
+.env.*
+!.env.example
+
+# Dependensi
+node_modules/
+
+# Folder lokal Vercel (berisi token dan ID proyek)
+.vercel/
+
+# Pengaturan editor dan sistem operasi
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Log
+*.log
+npm-debug.log*
