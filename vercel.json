@@ -1,13 +1,28 @@
 {
-    "headers": [
-        {
-            "source": "/admin/(.*)",
-            "headers": [
-                {
-                    "key": "X-Robots-Tag",
-                    "value": "noindex"
-                }
-            ]
-        }
-    ]
+  "redirects": [
+    { "source": "/admin/login.html", "destination": "/login", "permanent": true },
+    { "source": "/admin/admin-dashboard.html", "destination": "/dashboard", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/login", "destination": "/admin/login.html" },
+    { "source": "/dashboard", "destination": "/admin/admin-dashboard.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+      ]
+    },
+    {
+      "source": "/(login|dashboard)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
+  ]
 }
