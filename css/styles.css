@@ -444,20 +444,7 @@ main { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .art{opacity:.7}
 }
 
-/* tema star field */
-:root[data-theme="dark"] .wrap::after{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:
-    radial-gradient(1px 1px at 20px 30px,#fff,transparent),
-    radial-gradient(1px 1px at 90px 120px,#f0cf94,transparent),
-    radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),
-    radial-gradient(1px 1px at 200px 180px,#fff,transparent);
-  background-size:240px 220px;
-  opacity: 0.3;
-  animation:twinkle 5s ease-in-out infinite alternate;
-}
-@keyframes twinkle{from{opacity:.4}to{opacity:.3}}
-/* end tema star field */
+
 
 body::before{opacity:.9}
 .pal::before{border-color:color-mix(in srgb,var(--accent2) 65%,transparent)}
